@@ -9,6 +9,7 @@ from flask_cors import CORS
 from werkzeug.utils import secure_filename
 
 from . import store
+from . import fuseki
 from .config import DEGREE_LEVELS, POLICY, PROFILES
 from .extract import extract_pdf
 from .mapping import suggest
@@ -169,6 +170,12 @@ def post_run(analysis_id: str):
             "mappings": relevant,
         }
         result = evaluate(analysis, role)
+        ttl = result.pop("_ttl", None)
+        if ttl:
+            try:
+                fuseki.push_graph(f"urn:kbr:analysis:{analysis_id}:{role}", ttl)
+            except Exception as exc:  # noqa: BLE001
+                result["warnings"].append(f"Gagal menyimpan ke Fuseki: {exc}")
         result["report"] = build_report(analysis, result)
         store.save_run(analysis_id, role, result, result["report"])
         results.append({
@@ -189,6 +196,20 @@ def get_report(analysis_id: str):
     if report is None:
         return _json_error("Laporan belum tersedia.", 404)
     return app.response_class(report, mimetype="text/markdown; charset=utf-8")
+
+
+@app.get("/api/analyses/<analysis_id>/graph")
+def get_graph(analysis_id: str):
+    role = request.args.get("role")
+    if not role:
+        return _json_error("role wajib diisi.")
+    if not fuseki.enabled():
+        return _json_error("Fuseki tidak dikonfigurasi (set FUSEKI_URL).", 404)
+    try:
+        ttl = fuseki.export_graph(f"urn:kbr:analysis:{analysis_id}:{role}")
+    except Exception as exc:  # noqa: BLE001
+        return _json_error(f"Graph tidak ditemukan: {exc}", 404)
+    return app.response_class(ttl, mimetype="text/turtle; charset=utf-8")
 
 
 @app.post("/evaluate")
@@ -229,6 +250,12 @@ def legacy_evaluate():
         "mappings": mappings,
     }
     result = evaluate(analysis, role)
+    ttl = result.pop("_ttl", None)
+    if ttl:
+        try:
+            fuseki.push_graph(f"urn:kbr:evaluate:{datetime.utcnow().strftime('%Y%m%d%H%M%S')}", ttl)
+        except Exception:
+            pass
     report = build_report(analysis, result)
     return jsonify({
         "reportMarkdown": report,

@@ -20,6 +20,48 @@ python -m backend.app
 Server berjalan di `http://127.0.0.1:8000`. Frontend memakai URL ini secara default
 atau melalui `VITE_API_BASE_URL`.
 
+## Fuseki (opsional)
+
+Backend memakai penyimpanan berkas di `analyses/` sebagai sumber utama. Jika Fuseki
+tersedia, setiap evaluasi juga dicerminkan ke named graph.
+
+1. Unduh Apache Jena Fuseki 6.x, ekstrak, lalu jalankan:
+
+```bash
+mkdir db
+fuseki-server --update --loc=db /kbr
+```
+
+2. Set variabel lingkungan sebelum menjalankan backend:
+
+```env
+FUSEKI_URL=http://127.0.0.1:3030
+FUSEKI_DATASET=kbr
+```
+
+3. Muat TBox + ABox O*NET:
+
+```bash
+python -m scripts.load_fuseki
+```
+
+4. Jalankan evaluasi seperti biasa. Named graph yang terbentuk:
+
+- `urn:kbr:onet` — TBox 0.3.0 + ABox O*NET
+- `urn:kbr:analysis:{id}:{role}` — graf analisis + hasil inferensi
+
+5. Ekspor graf: `GET /api/analyses/{id}/graph?role=...`
+
+Contoh query:
+
+```sparql
+SELECT * WHERE {
+  GRAPH <urn:kbr:analysis:an-20261117-caff57:15-1252.00> {
+    ?s a <https://example.org/ontology/curriculum-onet#AssessmentSubstantial> .
+  }
+} LIMIT 20
+```
+
 ## Endpoint
 
 | Method | Path | Fungsi |

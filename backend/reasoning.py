@@ -10,6 +10,7 @@ from rdflib import Graph, Literal, Namespace, RDF, RDFS, URIRef, XSD
 
 from .config import ABOX, POLICY, TBOX, EVIDENCE_LEVEL
 from .mapping import catalog_for_role
+from . import fuseki
 
 ONT = Namespace("https://example.org/ontology/curriculum-onet#")
 KB = Namespace("https://example.org/kb/onet/")
@@ -273,7 +274,14 @@ def evaluate(analysis: dict, role: str) -> dict:
         warnings.append("Tidak ada CPMK; hasil didominasi InsufficientEvidence.")
     warnings.append("Pemetaan bukti belum divalidasi penuh; status Accepted berasal dari usulan otomatis.")
 
-    return {
+    ttl = None
+    if fuseki.enabled():
+        for local, classes in markers.items():
+            for class_name in classes:
+                g.add((EX[local], RDF.type, ONT[class_name]))
+        ttl = g.serialize(format="turtle")
+
+    result = {
         "role": code,
         "run": str(run),
         "profile": profile_id,
@@ -304,3 +312,6 @@ def evaluate(analysis: dict, role: str) -> dict:
         "warnings": warnings,
         "markers": {k: sorted(v) for k, v in markers.items() if k.startswith("assess") or k.startswith("run")},
     }
+    if ttl:
+        result["_ttl"] = ttl
+    return result

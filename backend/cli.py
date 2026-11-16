@@ -39,6 +39,7 @@ def main() -> None:
         "mappings": suggestions,
     }
     result = evaluate(analysis, args.role)
+    result.pop("_ttl", None)
     print(json.dumps({
         "role": result["role"],
         "verdict": result["verdict"],

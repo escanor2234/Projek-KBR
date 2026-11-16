@@ -75,10 +75,32 @@ React (5 layar) → Flask → PyMuPDF (ekstraksi)
                         → frame closed-world
                         → Pellet (SWRL R1–R8)
                         → metrik & verdict
-                        → Fuseki/berkas (rencana: named graph)
+                        → Fuseki (named graph, opsional)
 ```
 
 Gambar arsitektur: `docs/img/fig1-arsitektur.png`. Detail: `Rencana-Proyek-KBR.md`.
+
+## Fuseki
+
+Backend berjalan tanpa Fuseki (penyimpanan `analyses/`). Untuk mencerminkan setiap
+analisis ke Fuseki:
+
+```bash
+mkdir db
+fuseki-server --update --loc=db /kbr
+```
+
+```env
+FUSEKI_URL=http://127.0.0.1:3030
+FUSEKI_DATASET=kbr
+```
+
+```bash
+python -m scripts.load_fuseki
+```
+
+Named graph: `urn:kbr:onet` dan `urn:kbr:analysis:{id}:{role}`.
+Ekspor: `GET /api/analyses/{id}/graph?role=...`.
 
 ## API ringkas
 

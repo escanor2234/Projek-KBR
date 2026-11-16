@@ -330,6 +330,8 @@ sequenceDiagram
 
 Query aplikasi selalu menyertakan `GRAPH` yang sesuai. Uji isolasi menjadi gerbang P4.
 
+Implementasi saat ini: backend menyimpan analisis sebagai berkas di `analyses/`. Jika `FUSEKI_URL` diatur, setiap evaluasi juga dicerminkan ke named graph `urn:kbr:analysis:{id}:{role}`, dan TBox+ABox dimuat ke `urn:kbr:onet` melalui `python -m scripts.load_fuseki`.
+
 ### 7.5 Deployment
 
 | Komponen | Port | Proses |
