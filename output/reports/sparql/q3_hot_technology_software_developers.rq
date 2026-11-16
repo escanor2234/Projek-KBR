@@ -1,0 +1,8 @@
+PREFIX ces: <https://example.org/ontology/curriculum-onet#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# Alat Hot Technology untuk Software Developers (15-1252.00)
+SELECT ?alat WHERE {
+  ?occ ces:onetSocCode "15-1252.00" ; ces:hasRequirement ?r .
+  ?r ces:forSoftware ?t ; ces:isHotTechnology true .
+  ?t rdfs:label ?alat .
+} ORDER BY ?alat

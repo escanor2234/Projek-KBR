@@ -1,0 +1,8 @@
+PREFIX ces: <https://example.org/ontology/curriculum-onet#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# 10 elemen Knowledge terpenting untuk Data Scientists (15-2051.00), mengabaikan yang Not Relevant
+SELECT ?kode ?pengetahuan ?importance ?level WHERE {
+  ?occ ces:onetSocCode "15-2051.00" ; ces:hasRequirement ?r .
+  ?r ces:forElement ?e ; ces:importanceValue ?importance ; ces:levelValue ?level ; ces:notRelevant false .
+  ?e a ces:KnowledgeElement ; ces:onetElementId ?kode ; rdfs:label ?pengetahuan .
+} ORDER BY DESC(?importance) LIMIT 10
