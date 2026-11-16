@@ -29,7 +29,7 @@ hasil inferensi untuk menentukan status dan metrik.
 
 ## Catatan
 
-- SWRL berada di luar OWL 2 DL; TBox tetap divalidasi pada level SROIQ(D) (rencana).
+- SWRL berada di luar OWL 2 DL; TBox divalidasi pada subset tanpa SWRL dengan ROBOT (OWL 2 DL).
 - Fakta yang membutuhkan negasi-sebagai-kegagalan disiapkan sebagai frame tertutup:
   `evidenceCount`, `maxEvidenceLevel`, `hasPracticumEvidence`, `hasAssessmentEvidence`,
   `extractionQuality`, `toolEvidenceCount`.

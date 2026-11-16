@@ -84,7 +84,7 @@ Pellet menyatakan ontologi konsisten.
 
 - Pemetaan otomatis belum divalidasi ahli; angka WCR/UCR bersifat indikatif.
 - Ekstraksi CPMK masih heuristic; koreksi manusia diperlukan.
-- Validasi profil SROIQ(D) dengan ROBOT belum dijalankan.
+- Validasi profil OWL 2 DL dijalankan pada subset TBox tanpa SWRL; aturan SWRL berada di luar profil.
 - Ground truth ahli belum tersedia; protokol dan template sudah disiapkan.
 
 ## 5. Diskusi
@@ -93,7 +93,7 @@ Hasil rendah bukan kegagalan sistem, melainkan cerminan bukti yang belum terpeta
 
 ## 6. Kesimpulan
 
-Expert system berbasis ontologi dan SWRL dapat dibangun untuk menilai keselarasan kurikulum IT. Kontribusi utamanya adalah pemisahan pengetahuan ahli, fakta, dan aturan, serta jejak keputusan sampai halaman dokumen. Pekerjaan lanjut: validasi profil DL, ground truth ahli, dan penyempurnaan pemetaan.
+Expert system berbasis ontologi dan SWRL dapat dibangun untuk menilai keselarasan kurikulum IT. Kontribusi utamanya adalah pemisahan pengetahuan ahli, fakta, dan aturan, serta jejak keputusan sampai halaman dokumen. Pekerjaan lanjut: ground truth ahli, penyempurnaan pemetaan, dan diseminasi.
 
 ## Referensi
 

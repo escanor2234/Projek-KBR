@@ -14,7 +14,7 @@ menghitung WCR, UCR, DAI, HTCI beserta verdict per peran target.
 | Backend Flask | Selesai (unggah, ekstraksi, pemetaan, evaluasi, laporan) |
 | Frontend | Landing, evaluasi manual, halaman unggah `/unggah` |
 | Pengujian | 22 test frontend, 6 test backend |
-| Validasi profil OWL 2 DL | Belum (ROBOT/OWL API) |
+| Validasi profil OWL 2 DL | Selesai (ROBOT, subset tanpa SWRL) |
 | Ground truth & artikel | Belum |
 
 ## Struktur
@@ -114,7 +114,7 @@ Gambar arsitektur: `docs/img/fig1-arsitektur.png`. Detail: `Rencana-Proyek-KBR.m
 
 - Pemetaan otomatis belum tervalidasi pakar. Status `Accepted` berasal dari ambang skor;
   validasi manual tersedia lewat endpoint mappings.
-- Validasi profil OWL 2 DL belum dijalankan; konsistensi diperiksa Pellet.
+- Validasi profil OWL 2 DL dijalankan pada subset tanpa SWRL (ROBOT); aturan SWRL berada di luar profil.
 - PDF hasil pindai tidak didukung.
 - Verdict bersifat relatif terhadap peran target, bukan penilaian akreditasi.
 

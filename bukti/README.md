@@ -2,7 +2,7 @@
 
 | Butir | Bukti | Status |
 | --- | --- | --- |
-| A. KB/ontology SROIQ(D) | `ontology/curriculum-onet-0.3.0.ttl`, `bukti/A_tbox_0.3.0_checks.csv` | Konstruksi lengkap; validasi profil DL (ROBOT) belum |
+| A. KB/ontology SROIQ(D) | `ontology/curriculum-onet-0.3.0.ttl`, `ontology/curriculum-onet-0.3.0-dl.ttl`, `bukti/A_profil_dl.txt` | Valid OWL 2 DL pada subset tanpa SWRL |
 | B. Task | `Rencana-Proyek-KBR.md` (T1–T9), README | Selesai |
 | C. Tools | Protégé/OWL, Pellet, Flask, PyMuPDF, React; `backend/`, `frontend/` | Selesai |
 | D. SWRL | `rules/swrl-r1-r8.ttl`, `bukti/D_swrl_r1_r8.ttl`, `bukti/D_pellet_log.txt` | 11 aturan, terbukti via Pellet |

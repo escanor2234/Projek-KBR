@@ -1,0 +1,1823 @@
+@prefix ces: <https://example.org/ontology/curriculum-onet#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:modified a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+<https://example.org/ontology/curriculum-onet> a owl:Ontology ;
+    dcterms:description "TBox untuk sistem pakar evaluasi keselarasan kurikulum IT terhadap standar kompetensi O*NET 31.0. Berisi skema kelas, properti, dan kosakata terkendali; data O*NET dimuat sebagai ABox oleh skrip terpisah. Rumus metrik dan aturan R1-R8 berada di rule engine SWRL."@id ;
+    dcterms:modified "2026-11-16"^^xsd:date ;
+    dcterms:title "Ontologi Evaluasi Kurikulum Akademik Berbasis Kompetensi O*NET"@id ;
+    owl:versionIRI <https://example.org/ontology/curriculum-onet/0.3.0> ;
+    owl:versionInfo "0.3.0" ;
+    ces:onetRelease "O*NET 31.0" .
+
+ces:AbilityElement a owl:Class ;
+    rdfs:label "Ability Element"@en,
+        "Elemen Kemampuan"@id ;
+    rdfs:comment "Kemampuan kognitif/HOTS. Sumber: abilities.csv (fase pengayaan, belum dinilai di MVP)."@id ;
+    rdfs:subClassOf ces:OnetElement .
+
+ces:AmbangPemetaanV1 a owl:NamedIndividual,
+        ces:ReviewPolicy ;
+    rdfs:label "Ambang pemetaan v1"@id ;
+    ces:autoAcceptMin 0.85 ;
+    ces:pendingMin 0.65 .
+
+ces:AssessmentCriticalGap a owl:Class ;
+    rdfs:label "Assessment Critical Gap"@id ;
+    rdfs:comment "Kelas hasil inferensi aturan SWRL."@id .
+
+ces:AssessmentFullyCovered a owl:Class ;
+    rdfs:label "Assessment Fully Covered"@id ;
+    rdfs:comment "Kelas hasil inferensi aturan SWRL."@id .
+
+ces:AssessmentHotTechGap a owl:Class ;
+    rdfs:label "Assessment Hot Tech Gap"@id ;
+    rdfs:comment "Kelas hasil inferensi aturan SWRL."@id .
+
+ces:AssessmentInsufficientEvidence a owl:Class ;
+    rdfs:label "Assessment Insufficient Evidence"@id ;
+    rdfs:comment "Kelas hasil inferensi aturan SWRL."@id .
+
+ces:AssessmentIntroductory a owl:Class ;
+    rdfs:label "Assessment Introductory"@id ;
+    rdfs:comment "Kelas hasil inferensi aturan SWRL."@id .
+
+ces:AssessmentNotCovered a owl:Class ;
+    rdfs:label "Assessment Not Covered"@id ;
+    rdfs:comment "Kelas hasil inferensi aturan SWRL."@id .
+
+ces:AssessmentPartial a owl:Class ;
+    rdfs:label "Assessment Partial"@id ;
+    rdfs:comment "Kelas hasil inferensi aturan SWRL."@id .
+
+ces:AssessmentSubstantial a owl:Class ;
+    rdfs:label "Assessment Substantial"@id ;
+    rdfs:comment "Kelas hasil inferensi aturan SWRL."@id .
+
+ces:EssentialSkillElement a owl:Class ;
+    rdfs:label "Essential Skill Element"@en,
+        "Elemen Keterampilan Dasar"@id ;
+    rdfs:comment "Sumber: essential_skills.csv (fase pengayaan)."@id ;
+    rdfs:subClassOf ces:SkillElement .
+
+ces:FrameworkONET a owl:NamedIndividual,
+        ces:CompetencyFramework ;
+    rdfs:label "O*NET"@en,
+        "O*NET"@id .
+
+ces:IndComplexProjectRubric a owl:NamedIndividual,
+        ces:EvidenceIndicator ;
+    rdfs:label "Complex project with rubric-based assessment and tiered prerequisites"@en,
+        "Proyek kompleks + asesmen berbasis rubrik + prasyarat bertingkat"@id ;
+    rdfs:comment "Nilai default dapat disesuaikan melalui validasi kaprodi."@id ;
+    ces:estimatedLevelMax 6.0 ;
+    ces:estimatedLevelMin 6.0 .
+
+ces:IndIndependentProject a owl:NamedIndividual,
+        ces:EvidenceIndicator ;
+    rdfs:label "Independent project"@en,
+        "Proyek mandiri/tim"@id ;
+    rdfs:comment "Nilai default dapat disesuaikan melalui validasi kaprodi."@id ;
+    ces:estimatedLevelMax 5.0 ;
+    ces:estimatedLevelMin 5.0 .
+
+ces:IndIntroMention a owl:NamedIndividual,
+        ces:EvidenceIndicator ;
+    rdfs:label "Introductory mention only"@en,
+        "Hanya disebut sebagai topik pengantar"@id ;
+    rdfs:comment "Nilai default dapat disesuaikan melalui validasi kaprodi."@id ;
+    ces:estimatedLevelMax 2.0 ;
+    ces:estimatedLevelMin 1.0 .
+
+ces:IndStructuredPracticum a owl:NamedIndividual,
+        ces:EvidenceIndicator ;
+    rdfs:label "Structured practicum"@en,
+        "Praktikum terstruktur"@id ;
+    rdfs:comment "Nilai default dapat disesuaikan melalui validasi kaprodi."@id ;
+    ces:estimatedLevelMax 4.0 ;
+    ces:estimatedLevelMin 4.0 .
+
+ces:IndTheoryWithExercise a owl:NamedIndividual,
+        ces:EvidenceIndicator ;
+    rdfs:label "Theory with exercises/case studies"@en,
+        "Teori + latihan soal/studi kasus"@id ;
+    rdfs:comment "Nilai default dapat disesuaikan melalui validasi kaprodi."@id ;
+    ces:estimatedLevelMax 3.0 ;
+    ces:estimatedLevelMin 3.0 .
+
+ces:KebijakanDefaultS1 a owl:NamedIndividual,
+        ces:EvaluationPolicy ;
+    rdfs:label "Kebijakan default S1"@id ;
+    ces:daiTarget 0.8 ;
+    ces:htciTarget 60.0 ;
+    ces:maxCriticalGap 0 ;
+    ces:ucrTarget 60.0 ;
+    ces:wcrTarget 70.0 .
+
+ces:KnowledgeRequirement a owl:Class ;
+    rdfs:label "Knowledge Requirement"@en,
+        "Kebutuhan Pengetahuan"@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom ces:KnowledgeElement ;
+            owl:onProperty ces:forElement ],
+        ces:ElementRequirement .
+
+ces:LexAnalisis a owl:NamedIndividual,
+        ces:TermLexicon ;
+    rdfs:label "analisis data"@id ;
+    ces:term "analisis data"@id ;
+    ces:termLanguage "id" .
+
+ces:LexBasisData a owl:NamedIndividual,
+        ces:TermLexicon ;
+    rdfs:label "basis data"@id ;
+    ces:term "basis data"@id ;
+    ces:termLanguage "id" .
+
+ces:LexJaringan a owl:NamedIndividual,
+        ces:TermLexicon ;
+    rdfs:label "jaringan"@id ;
+    ces:term "jaringan"@id ;
+    ces:termLanguage "id" .
+
+ces:LexKeamanan a owl:NamedIndividual,
+        ces:TermLexicon ;
+    rdfs:label "keamanan"@id ;
+    ces:term "keamanan"@id ;
+    ces:termLanguage "id" .
+
+ces:LexMachineLearning a owl:NamedIndividual,
+        ces:TermLexicon ;
+    rdfs:label "machine learning"@id ;
+    ces:term "machine learning"@id ;
+    ces:termLanguage "id" .
+
+ces:LexPemrograman a owl:NamedIndividual,
+        ces:TermLexicon ;
+    rdfs:label "pemrograman"@id ;
+    ces:term "pemrograman"@id ;
+    ces:termLanguage "id" .
+
+ces:LexSql a owl:NamedIndividual,
+        ces:TermLexicon ;
+    rdfs:label "sql"@id ;
+    ces:term "sql"@id ;
+    ces:termLanguage "id" .
+
+ces:LexStatistika a owl:NamedIndividual,
+        ces:TermLexicon ;
+    rdfs:label "statistika"@id ;
+    ces:term "statistika"@id ;
+    ces:termLanguage "id" .
+
+ces:NeedsReviewMapping a owl:Class ;
+    rdfs:label "Pemetaan Perlu Tinjauan"@id .
+
+ces:NotReady a owl:NamedIndividual,
+        ces:ReadinessVerdict ;
+    rdfs:label "Belum siap"@id .
+
+ces:PracticumEvidence a owl:Class ;
+    rdfs:label "Practicum Evidence"@en,
+        "Bukti Praktikum"@id ;
+    rdfs:subClassOf ces:LearningEvidence .
+
+ces:ProfilInformatika2024 a owl:NamedIndividual,
+        ces:ProgramProfile ;
+    rdfs:label "Informatika S1"@id ;
+    ces:hasTargetOccupation <https://example.org/kb/onet/occupation/15-1211.00>,
+        <https://example.org/kb/onet/occupation/15-1242.00>,
+        <https://example.org/kb/onet/occupation/15-1252.00> ;
+    ces:occupationPriority 1 ;
+    ces:profileDegreeLevel ces:DegreeS1 .
+
+ces:ProfilSainsData2024 a owl:NamedIndividual,
+        ces:ProgramProfile ;
+    rdfs:label "Sains Data S1"@id ;
+    ces:hasTargetOccupation <https://example.org/kb/onet/occupation/15-2041.00>,
+        <https://example.org/kb/onet/occupation/15-2051.00>,
+        <https://example.org/kb/onet/occupation/15-2051.01> ;
+    ces:occupationPriority 1 ;
+    ces:profileDegreeLevel ces:DegreeS1 .
+
+ces:ProfilSistemInformasi2024 a owl:NamedIndividual,
+        ces:ProgramProfile ;
+    rdfs:label "Sistem Informasi S1"@id ;
+    ces:hasTargetOccupation <https://example.org/kb/onet/occupation/15-1211.00>,
+        <https://example.org/kb/onet/occupation/15-1242.00>,
+        <https://example.org/kb/onet/occupation/15-2051.01> ;
+    ces:occupationPriority 1 ;
+    ces:profileDegreeLevel ces:DegreeS1 .
+
+ces:ProfilTeknologiInformasi2024 a owl:NamedIndividual,
+        ces:ProgramProfile ;
+    rdfs:label "Teknologi Informasi S1"@id ;
+    ces:hasTargetOccupation <https://example.org/kb/onet/occupation/15-1212.00>,
+        <https://example.org/kb/onet/occupation/15-1244.00>,
+        <https://example.org/kb/onet/occupation/15-1252.00> ;
+    ces:occupationPriority 1 ;
+    ces:profileDegreeLevel ces:DegreeS1 .
+
+ces:ProjectEvidence a owl:Class ;
+    rdfs:label "Project Evidence"@en,
+        "Bukti Proyek"@id ;
+    rdfs:subClassOf ces:LearningEvidence .
+
+ces:Ready a owl:NamedIndividual,
+        ces:ReadinessVerdict ;
+    rdfs:label "Siap"@id .
+
+ces:ReadyWithImprovements a owl:NamedIndividual,
+        ces:ReadinessVerdict ;
+    rdfs:label "Siap dengan perbaikan"@id .
+
+ces:RuleSpecR1 a owl:NamedIndividual,
+        ces:RuleSpec ;
+    rdfs:label "R1"@id ;
+    ces:ruleCode "R1" ;
+    ces:ruleDescription "Tidak ada bukti relevan" ;
+    ces:ruleSeverity "tinggi" .
+
+ces:RuleSpecR2a a owl:NamedIndividual,
+        ces:RuleSpec ;
+    rdfs:label "R2a"@id ;
+    ces:ruleCode "R2a" ;
+    ces:ruleDescription "Hanya pengantar tanpa praktikum/asesmen" ;
+    ces:ruleSeverity "sedang" .
+
+ces:RuleSpecR2b a owl:NamedIndividual,
+        ces:RuleSpec ;
+    rdfs:label "R2b"@id ;
+    ces:ruleCode "R2b" ;
+    ces:ruleDescription "Praktikum atau asesmen terbatas" ;
+    ces:ruleSeverity "sedang" .
+
+ces:RuleSpecR2c a owl:NamedIndividual,
+        ces:RuleSpec ;
+    rdfs:label "R2c"@id ;
+    ces:ruleCode "R2c" ;
+    ces:ruleDescription "Praktikum dan asesmen, level belum memadai" ;
+    ces:ruleSeverity "rendah" .
+
+ces:RuleSpecR3 a owl:NamedIndividual,
+        ces:RuleSpec ;
+    rdfs:label "R3"@id ;
+    ces:ruleCode "R3" ;
+    ces:ruleDescription "Praktikum, asesmen, level memadai" ;
+    ces:ruleSeverity "rendah" .
+
+ces:RuleSpecR4 a owl:NamedIndividual,
+        ces:RuleSpec ;
+    rdfs:label "R4"@id ;
+    ces:ruleCode "R4" ;
+    ces:ruleDescription "Bukti tidak memadai" ;
+    ces:ruleSeverity "tinggi" .
+
+ces:RuleSpecR5 a owl:NamedIndividual,
+        ces:RuleSpec ;
+    rdfs:label "R5"@id ;
+    ces:ruleCode "R5" ;
+    ces:ruleDescription "IM tinggi dan C_i rendah" ;
+    ces:ruleSeverity "tinggi" .
+
+ces:RuleSpecR6 a owl:NamedIndividual,
+        ces:RuleSpec ;
+    rdfs:label "R6"@id ;
+    ces:ruleCode "R6" ;
+    ces:ruleDescription "Hot Technology tidak tercakup" ;
+    ces:ruleSeverity "sedang" .
+
+ces:RuleSpecR7 a owl:NamedIndividual,
+        ces:RuleSpec ;
+    rdfs:label "R7"@id ;
+    ces:ruleCode "R7" ;
+    ces:ruleDescription "Job Zone melebihi jenjang" ;
+    ces:ruleSeverity "sedang" .
+
+ces:RuleSpecR8 a owl:NamedIndividual,
+        ces:RuleSpec ;
+    rdfs:label "R8"@id ;
+    ces:ruleCode "R8" ;
+    ces:ruleDescription "Pemetaan perlu tinjauan" ;
+    ces:ruleSeverity "sedang" .
+
+ces:RunJobZoneWarning a owl:Class ;
+    rdfs:label "Peringatan Job Zone"@id .
+
+ces:SkillRequirement a owl:Class ;
+    rdfs:label "Skill Requirement"@en,
+        "Kebutuhan Keterampilan"@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom ces:SkillElement ;
+            owl:onProperty ces:forElement ],
+        ces:ElementRequirement .
+
+ces:TopicEvidence a owl:Class ;
+    rdfs:label "Topic Evidence"@en,
+        "Bukti Topik Materi"@id ;
+    rdfs:comment "Topik/materi mingguan pada RPS."@id ;
+    rdfs:subClassOf ces:LearningEvidence .
+
+ces:TransferableSkillElement a owl:Class ;
+    rdfs:label "Transferable Skill Element"@en,
+        "Elemen Keterampilan Terapan"@id ;
+    rdfs:comment "Sumber: transferable_skills.csv."@id ;
+    rdfs:subClassOf ces:SkillElement .
+
+ces:WorkActivityRequirement a owl:Class ;
+    rdfs:label "Work Activity Requirement"@en,
+        "Kebutuhan Aktivitas Kerja"@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom ces:WorkActivityElement ;
+            owl:onProperty ces:forElement ],
+        ces:ElementRequirement .
+
+ces:WorkStyleElement a owl:Class ;
+    rdfs:label "Work Style Element"@en,
+        "Elemen Gaya Kerja"@id ;
+    rdfs:comment "Aspek sikap/gaya kerja. Sumber: work_styles.csv (fase pengayaan, belum dinilai di MVP)."@id ;
+    rdfs:subClassOf ces:OnetElement .
+
+ces:advisoryNote a owl:DatatypeProperty ;
+    rdfs:label "advisory note"@en ;
+    rdfs:comment "Mis. peringatan Job Zone (R7)."@id ;
+    rdfs:domain ces:EvaluationResult ;
+    rdfs:range rdf:PlainLiteral .
+
+ces:alphaCalibration a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "alpha calibration"@en ;
+    rdfs:comment "Pengali kalibrasi L_req = alpha x LV. Default 0.7."@id ;
+    rdfs:domain ces:EvaluationRun ;
+    rdfs:range ces:UnitInterval .
+
+ces:analysisId a owl:DatatypeProperty ;
+    rdfs:label "ID analisis"@id ;
+    rdfs:domain ces:Analysis ;
+    rdfs:range xsd:string .
+
+ces:assessesSoftware a owl:ObjectProperty ;
+    rdfs:label "menilai software"@id ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range ces:SoftwareTool .
+
+ces:assessmentInstrument a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "assessment instrument"@en ;
+    rdfs:domain ces:AssessmentEvidence ;
+    rdfs:range rdf:PlainLiteral .
+
+ces:autoAcceptMin a owl:DatatypeProperty ;
+    rdfs:label "ambang auto-accept"@id ;
+    rdfs:domain ces:ReviewPolicy ;
+    rdfs:range xsd:decimal .
+
+ces:bloomLevel a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "Bloom level"@en ;
+    rdfs:comment "Tingkat Bloom dari kata kerja operasional CPMK; dipakai menggeser estimasi L_curr."@id ;
+    rdfs:domain ces:CourseLearningOutcome ;
+    rdfs:range ces:BloomScale .
+
+ces:contributesToProgramOutcome a owl:ObjectProperty ;
+    rdfs:label "contributes to program outcome"@en ;
+    rdfs:comment "CPMK berkontribusi pada CPL."@id ;
+    rdfs:domain ces:CourseLearningOutcome ;
+    rdfs:range ces:ProgramLearningOutcome .
+
+ces:courseName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "course name"@en ;
+    rdfs:domain ces:Course ;
+    rdfs:range rdf:PlainLiteral .
+
+ces:coverageValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "coverage value (C_i)"@en ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range ces:UnitInterval .
+
+ces:creditPractice a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "credit practice (SKS praktikum)"@en ;
+    rdfs:domain ces:Course ;
+    rdfs:range xsd:integer .
+
+ces:creditTheory a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "credit theory (SKS teori)"@en ;
+    rdfs:domain ces:Course ;
+    rdfs:range xsd:integer .
+
+ces:currentLevel a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "current level (L_curr)"@en ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range ces:LevelScale .
+
+ces:curriculumYear a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "curriculum year"@en ;
+    rdfs:domain ces:Curriculum ;
+    rdfs:range xsd:integer .
+
+ces:dai a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "DAI (%)"@en ;
+    rdfs:domain ces:EvaluationResult ;
+    rdfs:range ces:PercentValue .
+
+ces:daiTarget a owl:DatatypeProperty ;
+    rdfs:label "target DAI"@id ;
+    rdfs:domain ces:EvaluationPolicy ;
+    rdfs:range xsd:decimal .
+
+ces:denotesElement a owl:ObjectProperty ;
+    rdfs:label "menunjuk elemen"@id ;
+    rdfs:domain ces:TermLexicon ;
+    rdfs:range ces:CompetencyElement .
+
+ces:denotesSoftware a owl:ObjectProperty ;
+    rdfs:label "menunjuk software"@id ;
+    rdfs:domain ces:TermLexicon ;
+    rdfs:range ces:SoftwareTool .
+
+ces:depthRatio a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "depth ratio (L_curr / L_req)"@en ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range xsd:decimal .
+
+ces:equivalentCredit a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "equivalent credit"@en ;
+    rdfs:comment "SKS ekuivalen = weeksCovered / totalWeeks x totalCredit. Bisa dihitung ulang oleh kode."@id ;
+    rdfs:domain ces:LearningEvidence ;
+    rdfs:range xsd:decimal .
+
+ces:estimatedLevelMax a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "estimated level (max)"@en ;
+    rdfs:domain ces:EvidenceIndicator ;
+    rdfs:range ces:LevelScale .
+
+ces:estimatedLevelMin a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "estimated level (min)"@en ;
+    rdfs:domain ces:EvidenceIndicator ;
+    rdfs:range ces:LevelScale .
+
+ces:evidenceConfidenceScore a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "evidence confidence score (%)"@en ;
+    rdfs:domain ces:EvaluationResult ;
+    rdfs:range ces:PercentValue .
+
+ces:evidenceCount a owl:DatatypeProperty ;
+    rdfs:label "jumlah bukti"@id ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range xsd:integer .
+
+ces:evidenceText a owl:DatatypeProperty ;
+    rdfs:label "evidence text"@en ;
+    rdfs:comment "Kutipan teks asli dari RPS/silabus."@id ;
+    rdfs:domain ces:LearningEvidence ;
+    rdfs:range rdf:PlainLiteral .
+
+ces:explanation a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "explanation"@en ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range rdf:PlainLiteral .
+
+ces:extractionQuality a owl:DatatypeProperty ;
+    rdfs:label "kualitas ekstraksi"@id ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range xsd:integer .
+
+ces:firedRuleCode a owl:DatatypeProperty ;
+    rdfs:label "fired rule code"@en ;
+    rdfs:comment "Kode aturan yang menyala (R1, R2a, R2b, R2c, R3, R4, R5, R6, R7, R8). Boleh lebih dari satu. Logika aturan berada di rule engine, bukan di ontologi."@id ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range xsd:string .
+
+ces:hasAssessment a owl:ObjectProperty ;
+    rdfs:label "has assessment"@en ;
+    rdfs:domain ces:EvaluationRun ;
+    rdfs:range ces:CoverageAssessment ;
+    owl:inverseOf ces:belongsToRun .
+
+ces:hasAssessmentEvidence a owl:DatatypeProperty ;
+    rdfs:label "ada asesmen"@id ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range xsd:boolean .
+
+ces:hasCourse a owl:ObjectProperty ;
+    rdfs:label "has course"@en ;
+    rdfs:domain ces:Curriculum ;
+    rdfs:range ces:Course ;
+    owl:inverseOf ces:inCurriculum .
+
+ces:hasEvidence a owl:ObjectProperty ;
+    rdfs:label "memiliki bukti"@id ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range ces:LearningEvidence ;
+    owl:propertyChainAxiom [ a rdf:List ;
+            rdf:first ces:basedOnMapping ;
+            rdf:rest [ a rdf:List ;
+                    rdf:first ces:mapsEvidence ;
+                    rdf:rest () ] ] .
+
+ces:hasEvidenceStrength a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has evidence strength"@en ;
+    rdfs:domain ces:MappingCandidate ;
+    rdfs:range ces:EvidenceStrength .
+
+ces:hasGapFinding a owl:ObjectProperty ;
+    rdfs:label "has gap finding"@en ;
+    rdfs:domain ces:EvaluationRun ;
+    rdfs:range ces:GapFinding ;
+    owl:inverseOf ces:findingInRun .
+
+ces:hasIndicator a owl:ObjectProperty ;
+    rdfs:label "has indicator"@en ;
+    rdfs:comment "Indikator kedalaman yang terpenuhi oleh bukti ini (boleh lebih dari satu; sistem memakai yang tertinggi)."@id ;
+    rdfs:domain ces:LearningEvidence ;
+    rdfs:range ces:EvidenceIndicator .
+
+ces:hasJobZone a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has job zone"@en ;
+    rdfs:comment "Zona pekerjaan sebuah occupation."@id ;
+    rdfs:domain ces:OnetOccupation ;
+    rdfs:range ces:JobZone .
+
+ces:hasLearningOutcome a owl:ObjectProperty ;
+    rdfs:label "has learning outcome"@en ;
+    rdfs:domain ces:Course ;
+    rdfs:range ces:CourseLearningOutcome ;
+    owl:inverseOf ces:outcomeOfCourse .
+
+ces:hasOutcomeAspect a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has outcome aspect"@en ;
+    rdfs:domain ces:LearningOutcome ;
+    rdfs:range ces:OutcomeAspect .
+
+ces:hasPracticumEvidence a owl:DatatypeProperty ;
+    rdfs:label "ada praktikum"@id ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range xsd:boolean .
+
+ces:hasPrerequisite a owl:AsymmetricProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has prerequisite"@en ;
+    rdfs:domain ces:Course ;
+    rdfs:range ces:Course .
+
+ces:hasProfile a owl:ObjectProperty ;
+    rdfs:label "memiliki profil"@id ;
+    rdfs:domain ces:EvaluationRun ;
+    rdfs:range ces:ProgramProfile .
+
+ces:hasProgramOutcome a owl:ObjectProperty ;
+    rdfs:label "has program outcome"@en ;
+    rdfs:domain ces:Curriculum ;
+    rdfs:range ces:ProgramLearningOutcome .
+
+ces:hasRecommendation a owl:ObjectProperty ;
+    rdfs:label "has recommendation"@en ;
+    rdfs:domain ces:GapFinding ;
+    rdfs:range ces:Recommendation .
+
+ces:hasResult a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has result"@en ;
+    rdfs:domain ces:EvaluationRun ;
+    rdfs:range ces:EvaluationResult ;
+    owl:inverseOf ces:resultOfRun .
+
+ces:hasReviewStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has review status"@en ;
+    rdfs:domain ces:MappingCandidate ;
+    rdfs:range ces:ReviewStatus .
+
+ces:hasRubric a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "has rubric"@en ;
+    rdfs:domain ces:AssessmentEvidence ;
+    rdfs:range xsd:boolean .
+
+ces:hasRuleSpec a owl:ObjectProperty ;
+    rdfs:label "menggunakan aturan"@id ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range ces:RuleSpec .
+
+ces:hasTargetOccupation a owl:ObjectProperty ;
+    rdfs:label "target okupasi"@id ;
+    rdfs:domain ces:ProgramProfile ;
+    rdfs:range ces:OnetOccupation .
+
+ces:hasVerdict a owl:ObjectProperty ;
+    rdfs:label "memiliki verdict"@id ;
+    rdfs:domain ces:EvaluationResult ;
+    rdfs:range ces:ReadinessVerdict .
+
+ces:htci a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "HTCI (%)"@en ;
+    rdfs:domain ces:EvaluationResult ;
+    rdfs:range ces:PercentValue .
+
+ces:htciTarget a owl:DatatypeProperty ;
+    rdfs:label "target HTCI"@id ;
+    rdfs:domain ces:EvaluationPolicy ;
+    rdfs:range xsd:decimal .
+
+ces:importanceThreshold a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "importance threshold"@en ;
+    rdfs:comment "Ambang IM minimal elemen masuk WCR. Default 3.0."@id ;
+    rdfs:domain ces:EvaluationRun ;
+    rdfs:range ces:ImportanceScale .
+
+ces:importanceValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "importance value (IM)"@en ;
+    rdfs:comment "Data Value skala IM, 1.00-5.00. Nilai mentah, tanpa normalisasi."@id ;
+    rdfs:domain ces:ElementRequirement ;
+    rdfs:range ces:ImportanceScale .
+
+ces:isHotTechnology a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "is hot technology"@en ;
+    rdfs:domain ces:SoftwareRequirement ;
+    rdfs:range xsd:boolean .
+
+ces:isInDemand a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "is in demand"@en ;
+    rdfs:domain ces:SoftwareRequirement ;
+    rdfs:range xsd:boolean .
+
+ces:isTargetOccupation a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "is target occupation"@en ;
+    rdfs:comment "Penanda subset pekerjaan yang dievaluasi (sekitar 8-10 peran inti)."@id ;
+    rdfs:domain ces:OnetOccupation ;
+    rdfs:range xsd:boolean .
+
+ces:jobZoneNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "job zone number"@en ;
+    rdfs:domain ces:JobZone ;
+    rdfs:range xsd:integer .
+
+ces:knowledgeIndex a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "knowledge index (%)"@en ;
+    rdfs:domain ces:EvaluationResult ;
+    rdfs:range ces:PercentValue .
+
+ces:levelValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "level value (LV)"@en ;
+    rdfs:comment "Data Value skala LV, 0.00-7.00. Nilai mentah; kalibrasi alpha dilakukan di EvaluationRun."@id ;
+    rdfs:domain ces:ElementRequirement ;
+    rdfs:range ces:LevelScale .
+
+ces:maxCriticalGap a owl:DatatypeProperty ;
+    rdfs:label "maksimum critical gap"@id ;
+    rdfs:domain ces:EvaluationPolicy ;
+    rdfs:range xsd:integer .
+
+ces:maxEvidenceLevel a owl:DatatypeProperty ;
+    rdfs:label "level bukti maksimum"@id ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range xsd:decimal .
+
+ces:maxToleratedJobZone a owl:DatatypeProperty ;
+    rdfs:label "Job Zone maksimum"@id ;
+    rdfs:domain ces:DegreeLevel ;
+    rdfs:range xsd:integer .
+
+ces:notRelevant a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "not relevant"@en ;
+    rdfs:comment "Opsional, penanda O*NET (kolom Not Relevant pada baris skala LV): true jika elemen dinilai tidak relevan untuk occupation ini. Requirement tetap disimpan agar dapat ditelusuri; perlakuannya dalam evaluasi diputuskan oleh aturan, bukan oleh data."@id ;
+    rdfs:domain ces:ElementRequirement ;
+    rdfs:range xsd:boolean .
+
+ces:occupationPriority a owl:DatatypeProperty ;
+    rdfs:label "prioritas okupasi"@id ;
+    rdfs:domain ces:ProgramProfile ;
+    rdfs:range xsd:integer .
+
+ces:onetRelease a owl:AnnotationProperty ;
+    rdfs:label "O*NET release"@en ;
+    rdfs:comment "Versi rilis database O*NET yang menjadi sumber data ontologi ini."@id .
+
+ces:onetReleaseUsed a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "O*NET release used"@en ;
+    rdfs:comment "Wajib dicatat untuk reproduksibilitas, mis. 'O*NET 31.0'."@id ;
+    rdfs:domain ces:EvaluationRun ;
+    rdfs:range xsd:string .
+
+ces:outcomeCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "outcome code"@en ;
+    rdfs:domain ces:LearningOutcome ;
+    rdfs:range xsd:string .
+
+ces:outcomeText a owl:DatatypeProperty ;
+    rdfs:label "outcome text"@en ;
+    rdfs:domain ces:LearningOutcome ;
+    rdfs:range rdf:PlainLiteral .
+
+ces:pageNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "page number"@en ;
+    rdfs:comment "Nomor halaman PDF tempat bukti ditemukan (provenance wajib, plan 5.3). Jika bukti melewati beberapa halaman, isi halaman awal."@id ;
+    rdfs:domain ces:LearningEvidence ;
+    rdfs:range xsd:positiveInteger .
+
+ces:pendingMin a owl:DatatypeProperty ;
+    rdfs:label "ambang pending"@id ;
+    rdfs:domain ces:ReviewPolicy ;
+    rdfs:range xsd:decimal .
+
+ces:priorityRank a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "priority rank"@en ;
+    rdfs:comment "1 = prioritas tertinggi."@id ;
+    rdfs:domain ces:GapFinding ;
+    rdfs:range xsd:integer .
+
+ces:profileDegreeLevel a owl:ObjectProperty ;
+    rdfs:label "jenjang profil"@id ;
+    rdfs:domain ces:ProgramProfile ;
+    rdfs:range ces:DegreeLevel .
+
+ces:programName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "program name"@en ;
+    rdfs:domain ces:Curriculum ;
+    rdfs:range rdf:PlainLiteral .
+
+ces:providesEvidence a owl:ObjectProperty ;
+    rdfs:label "provides evidence"@en ;
+    rdfs:domain ces:Course ;
+    rdfs:range ces:LearningEvidence ;
+    owl:inverseOf ces:providedBy .
+
+ces:recommendSuppress a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "recommend suppress"@en ;
+    rdfs:comment "Opsional, penanda O*NET untuk estimasi berpresisi rendah, jika kolomnya tersedia."@id ;
+    rdfs:domain ces:ElementRequirement ;
+    rdfs:range xsd:boolean .
+
+ces:recommendationText a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "recommendation text"@en ;
+    rdfs:domain ces:Recommendation ;
+    rdfs:range rdf:PlainLiteral .
+
+ces:requiredLevel a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "required level (L_req)"@en ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range ces:LevelScale .
+
+ces:requiresElement a owl:ObjectProperty ;
+    rdfs:label "membutuhkan elemen"@id ;
+    rdfs:domain ces:Occupation ;
+    rdfs:range ces:CompetencyElement ;
+    owl:propertyChainAxiom [ a rdf:List ;
+            rdf:first ces:hasRequirement ;
+            rdf:rest [ a rdf:List ;
+                    rdf:first ces:forElement ;
+                    rdf:rest () ] ] .
+
+ces:requiresHumanReview a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "requires human review"@en ;
+    rdfs:domain ces:CoverageStatus ;
+    rdfs:range xsd:boolean .
+
+ces:reviewNote a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "review note"@en ;
+    rdfs:domain ces:MappingCandidate ;
+    rdfs:range rdf:PlainLiteral .
+
+ces:reviewedBy a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "reviewed by"@en ;
+    rdfs:domain ces:MappingCandidate ;
+    rdfs:range xsd:string .
+
+ces:ruleCode a owl:DatatypeProperty ;
+    rdfs:label "kode aturan"@id ;
+    rdfs:domain ces:RuleSpec ;
+    rdfs:range xsd:string .
+
+ces:ruleDescription a owl:DatatypeProperty ;
+    rdfs:label "deskripsi aturan"@id ;
+    rdfs:domain ces:RuleSpec ;
+    rdfs:range rdf:PlainLiteral .
+
+ces:ruleSeverity a owl:DatatypeProperty ;
+    rdfs:label "severitas aturan"@id ;
+    rdfs:domain ces:RuleSpec ;
+    rdfs:range xsd:string .
+
+ces:runTimestamp a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "run timestamp"@en ;
+    rdfs:domain ces:EvaluationRun ;
+    rdfs:range xsd:dateTime .
+
+ces:sampleSize a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "sample size (N)"@en ;
+    rdfs:comment "Opsional, jika kolom N tersedia di CSV."@id ;
+    rdfs:domain ces:ElementRequirement ;
+    rdfs:range xsd:integer .
+
+ces:semester a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "semester"@en ;
+    rdfs:domain ces:Course ;
+    rdfs:range xsd:integer .
+
+ces:similarityScore a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "similarity score"@en ;
+    rdfs:domain ces:MappingCandidate ;
+    rdfs:range ces:UnitInterval .
+
+ces:skillIndex a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "skill index (%)"@en ;
+    rdfs:domain ces:EvaluationResult ;
+    rdfs:range ces:PercentValue .
+
+ces:sourceFileName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "source file name"@en ;
+    rdfs:comment "Nama file PDF sumber bukti (provenance wajib, plan 5.3)."@id ;
+    rdfs:domain ces:LearningEvidence ;
+    rdfs:range xsd:string .
+
+ces:sourceReference a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "source reference"@en ;
+    rdfs:comment "Mis. 'RPS IF301 minggu 5'."@id ;
+    rdfs:domain ces:LearningEvidence ;
+    rdfs:range xsd:string .
+
+ces:startWeek a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "start week"@en ;
+    rdfs:domain ces:LearningEvidence ;
+    rdfs:range xsd:integer .
+
+ces:statusValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "status value"@en ;
+    rdfs:comment "Nilai C_i baku untuk sebuah status cakupan."@id ;
+    rdfs:domain ces:CoverageStatus ;
+    rdfs:range ces:UnitInterval .
+
+ces:subOutcomeOf a owl:ObjectProperty ;
+    rdfs:label "sub outcome of"@en ;
+    rdfs:domain ces:SubCourseLearningOutcome ;
+    rdfs:range ces:CourseLearningOutcome .
+
+ces:supportsOutcome a owl:ObjectProperty ;
+    rdfs:label "supports outcome"@en ;
+    rdfs:domain ces:LearningEvidence ;
+    rdfs:range ces:CourseLearningOutcome .
+
+ces:targetCourse a owl:ObjectProperty ;
+    rdfs:label "target course"@en ;
+    rdfs:comment "Mata kuliah yang diusulkan diubah (opsional)."@id ;
+    rdfs:domain ces:Recommendation ;
+    rdfs:range ces:Course .
+
+ces:targetsDegreeLevel a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "targets degree level"@en ;
+    rdfs:domain ces:Curriculum ;
+    rdfs:range ces:DegreeLevel .
+
+ces:targetsJobZone a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "targets job zone"@en ;
+    rdfs:comment "Job Zone yang disasar sebuah jenjang (D3->3, D4->4, S1->4)."@id ;
+    rdfs:domain ces:DegreeLevel ;
+    rdfs:range ces:JobZone .
+
+ces:taskId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "task ID"@en ;
+    rdfs:domain ces:TaskStatement ;
+    rdfs:range xsd:string .
+
+ces:taskImportance a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "task importance"@en ;
+    rdfs:domain ces:TaskRequirement ;
+    rdfs:range ces:ImportanceScale .
+
+ces:taskRelevance a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "task relevance (%)"@en ;
+    rdfs:domain ces:TaskRequirement ;
+    rdfs:range ces:PercentValue .
+
+ces:taskType a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "task type"@en ;
+    rdfs:comment "Core atau Supplemental."@id ;
+    rdfs:domain ces:TaskStatement ;
+    rdfs:range xsd:string .
+
+ces:term a owl:DatatypeProperty ;
+    rdfs:label "istilah"@id ;
+    rdfs:domain ces:TermLexicon ;
+    rdfs:range rdf:PlainLiteral .
+
+ces:termLanguage a owl:DatatypeProperty ;
+    rdfs:label "bahasa istilah"@id ;
+    rdfs:domain ces:TermLexicon ;
+    rdfs:range xsd:string .
+
+ces:toolEvidenceCount a owl:DatatypeProperty ;
+    rdfs:label "jumlah bukti software"@id ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range xsd:integer .
+
+ces:totalCredit a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "total credit (SKS)"@en ;
+    rdfs:comment "SKS total satu mata kuliah (teori + praktikum)."@id ;
+    rdfs:domain ces:Course ;
+    rdfs:range xsd:integer .
+
+ces:totalCredits a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "total credits (SKS lulus)"@en ;
+    rdfs:comment "Total SKS lulus satu kurikulum (bukan SKS mata kuliah; lihat totalCredit)."@id ;
+    rdfs:domain ces:Curriculum ;
+    rdfs:range xsd:integer .
+
+ces:totalWeeks a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "total weeks"@en ;
+    rdfs:comment "Jumlah minggu efektif per semester (umumnya 16)."@id ;
+    rdfs:domain ces:Course ;
+    rdfs:range xsd:integer .
+
+ces:ucr a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "UCR (%)"@en ;
+    rdfs:comment "C_i >= 0.5."@id ;
+    rdfs:domain ces:EvaluationResult ;
+    rdfs:range ces:PercentValue .
+
+ces:ucrTarget a owl:DatatypeProperty ;
+    rdfs:label "target UCR"@id ;
+    rdfs:domain ces:EvaluationPolicy ;
+    rdfs:range xsd:decimal .
+
+ces:ucrTouched a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "UCR touched (%)"@en ;
+    rdfs:comment "C_i > 0."@id ;
+    rdfs:domain ces:EvaluationResult ;
+    rdfs:range ces:PercentValue .
+
+ces:usesMappingMethod a owl:ObjectProperty ;
+    rdfs:label "uses mapping method"@en ;
+    rdfs:domain ces:MappingCandidate ;
+    rdfs:range ces:MappingMethod .
+
+ces:wcr a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "WCR (%)"@en ;
+    rdfs:domain ces:EvaluationResult ;
+    rdfs:range ces:PercentValue .
+
+ces:wcrTarget a owl:DatatypeProperty ;
+    rdfs:label "target WCR"@id ;
+    rdfs:domain ces:EvaluationPolicy ;
+    rdfs:range xsd:decimal .
+
+ces:weeksCovered a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "weeks covered"@en ;
+    rdfs:comment "Jumlah minggu topik diajarkan."@id ;
+    rdfs:domain ces:LearningEvidence ;
+    rdfs:range xsd:integer .
+
+ces:Accepted a owl:NamedIndividual,
+        ces:ReviewStatus ;
+    rdfs:label "Accepted"@en,
+        "Diterima"@id ;
+    rdfs:comment "Disetujui pakar atau otomatis dipakai."@id .
+
+ces:AddTopicToCourse a owl:NamedIndividual,
+        ces:RecommendationType ;
+    rdfs:label "Add Topic To Course"@en,
+        "Tambah Materi pada Mata Kuliah"@id .
+
+ces:Analysis a owl:Class ;
+    rdfs:label "Analisis"@id ;
+    rdfs:comment "Sesi unggah kurikulum."@id .
+
+ces:AspectAttitude a owl:NamedIndividual,
+        ces:OutcomeAspect ;
+    rdfs:label "Attitude"@en,
+        "Sikap"@id .
+
+ces:AspectGeneralSkill a owl:NamedIndividual,
+        ces:OutcomeAspect ;
+    rdfs:label "General Skill"@en,
+        "Keterampilan Umum"@id .
+
+ces:AspectKnowledge a owl:NamedIndividual,
+        ces:OutcomeAspect ;
+    rdfs:label "Knowledge"@en,
+        "Pengetahuan"@id .
+
+ces:AspectSpecificSkill a owl:NamedIndividual,
+        ces:OutcomeAspect ;
+    rdfs:label "Specific Skill"@en,
+        "Keterampilan Khusus"@id .
+
+ces:AutoCandidate a owl:NamedIndividual,
+        ces:ReviewStatus ;
+    rdfs:label "Auto Candidate"@en,
+        "Kandidat Otomatis"@id ;
+    rdfs:comment "Similarity > 0.85."@id .
+
+ces:BloomScale a rdfs:Datatype ;
+    rdfs:label "BloomScale"@en ;
+    rdfs:comment "Tingkat taksonomi Bloom: 1 (mengingat) sampai 6 (mencipta)."@id ;
+    owl:equivalentClass [ a rdfs:Datatype ;
+            owl:onDatatype xsd:integer ;
+            owl:withRestrictions ( [ xsd:minInclusive 1 ] [ xsd:maxInclusive 6 ] ) ] .
+
+ces:CompetencyGap a owl:NamedIndividual,
+        ces:GapType ;
+    rdfs:label "Competency Gap"@en,
+        "Kesenjangan Kompetensi"@id ;
+    rdfs:comment "Elemen tidak tercakup (R1)."@id .
+
+ces:CreateNewElective a owl:NamedIndividual,
+        ces:RecommendationType ;
+    rdfs:label "Create New Elective"@en,
+        "Buat Mata Kuliah Pilihan Baru"@id .
+
+ces:CriticalGap a owl:NamedIndividual,
+        ces:GapType ;
+    rdfs:label "Critical Gap"@en,
+        "Kesenjangan Kritis"@id ;
+    rdfs:comment "IM >= 4.0 dan C_i <= 0.25 (R5)."@id .
+
+ces:DegreeD3 a owl:NamedIndividual,
+        ces:DegreeLevel ;
+    rdfs:label "Diploma 3 (D3)"@en,
+        "Diploma 3 (D3)"@id ;
+    ces:maxToleratedJobZone 3 ;
+    ces:targetsJobZone ces:JobZone3 .
+
+ces:DegreeD4 a owl:NamedIndividual,
+        ces:DegreeLevel ;
+    rdfs:label "Applied Bachelor (D4)"@en,
+        "Sarjana Terapan (D4)"@id ;
+    ces:maxToleratedJobZone 4 ;
+    ces:targetsJobZone ces:JobZone4 .
+
+ces:DepthGap a owl:NamedIndividual,
+        ces:GapType ;
+    rdfs:label "Depth Gap"@en,
+        "Kesenjangan Kedalaman"@id ;
+    rdfs:comment "Tercakup tetapi L_curr < L_req (R2)."@id .
+
+ces:DirectEvidence a owl:NamedIndividual,
+        ces:EvidenceStrength ;
+    rdfs:label "Direct Evidence"@en,
+        "Bukti Langsung"@id ;
+    rdfs:comment "CPMK/topik menyebut kompetensi secara eksplisit."@id .
+
+ces:ElementMappingCandidate a owl:Class ;
+    rdfs:label "Element Mapping Candidate"@en,
+        "Kandidat Pemetaan ke Elemen"@id ;
+    rdfs:comment "Pemetaan bukti ke elemen kompetensi O*NET."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass ces:CompetencyElement ;
+            owl:onProperty ces:mapsToElement ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        ces:MappingCandidate .
+
+ces:EmbeddingSimilarity a owl:NamedIndividual,
+        ces:MappingMethod ;
+    rdfs:label "Embedding Similarity"@en,
+        "Kemiripan Embedding"@id .
+
+ces:FullyCovered a owl:NamedIndividual,
+        ces:CoverageStatus ;
+    rdfs:label "Fully Covered"@en,
+        "Tercakup Penuh"@id ;
+    rdfs:comment "R3: tuntas, dipraktikkan, diuji, L_curr >= L_req."@id ;
+    ces:requiresHumanReview false ;
+    ces:statusValue 1.00 .
+
+ces:HotTechGap a owl:NamedIndividual,
+        ces:GapType ;
+    rdfs:label "Hot Technology Gap"@en,
+        "Kesenjangan Teknologi Mutakhir"@id ;
+    rdfs:comment "Software Hot Technology absen dari silabus (R6)."@id .
+
+ces:InsufficientEvidence a owl:NamedIndividual,
+        ces:CoverageStatus ;
+    rdfs:label "Insufficient Evidence"@en,
+        "Bukti Tidak Memadai"@id ;
+    rdfs:comment "R4: hanya nama mata kuliah tanpa RPS/CPMK; sistem tidak boleh mengasumsikan materi diajarkan."@id ;
+    ces:requiresHumanReview true ;
+    ces:statusValue 0.00 .
+
+ces:InsufficientEvidenceStrength a owl:NamedIndividual,
+        ces:EvidenceStrength ;
+    rdfs:label "Insufficient Evidence (strength)"@en,
+        "Bukti Tidak Memadai (tingkat bukti)"@id ;
+    rdfs:comment "Hanya ada nama mata kuliah tanpa RPS/CPMK. Berbeda dari CoverageStatus InsufficientEvidence (hasil penilaian, R4)."@id .
+
+ces:Introductory a owl:NamedIndividual,
+        ces:CoverageStatus ;
+    rdfs:label "Introductory"@en,
+        "Pengantar"@id ;
+    rdfs:comment "R2a: sebatas pengantar tanpa latihan terapan (rho < 0.5)."@id ;
+    ces:requiresHumanReview false ;
+    ces:statusValue 0.25 .
+
+ces:JobZone1 a owl:NamedIndividual,
+        ces:JobZone ;
+    rdfs:label "Job Zone 1"@en,
+        "Job Zone 1"@id ;
+    rdfs:comment "Little or no preparation"@en ;
+    ces:jobZoneNumber 1 .
+
+ces:JobZone2 a owl:NamedIndividual,
+        ces:JobZone ;
+    rdfs:label "Job Zone 2"@en,
+        "Job Zone 2"@id ;
+    rdfs:comment "Some preparation"@en ;
+    ces:jobZoneNumber 2 .
+
+ces:JobZone5 a owl:NamedIndividual,
+        ces:JobZone ;
+    rdfs:label "Job Zone 5"@en,
+        "Job Zone 5"@id ;
+    rdfs:comment "Extensive preparation"@en ;
+    ces:jobZoneNumber 5 .
+
+ces:KeywordMatch a owl:NamedIndividual,
+        ces:MappingMethod ;
+    rdfs:label "Keyword Match"@en,
+        "Pencocokan Kata Kunci"@id .
+
+ces:KnowledgeElement a owl:Class ;
+    rdfs:label "Knowledge Element"@en,
+        "Elemen Pengetahuan"@id ;
+    rdfs:comment "Area pengetahuan teori, mis. Computers and Electronics (2.C.3.a). Sumber: knowledge.csv."@id ;
+    rdfs:subClassOf ces:OnetElement .
+
+ces:ManualMapping a owl:NamedIndividual,
+        ces:MappingMethod ;
+    rdfs:label "Manual Mapping"@en,
+        "Pemetaan Manual"@id .
+
+ces:NamedEntityMatch a owl:NamedIndividual,
+        ces:MappingMethod ;
+    rdfs:label "Named Entity Match"@en,
+        "Pencocokan Entitas Bernama"@id .
+
+ces:NotCovered a owl:NamedIndividual,
+        ces:CoverageStatus ;
+    rdfs:label "Not Covered"@en,
+        "Tidak Tercakup"@id ;
+    rdfs:comment "R1: tidak ada bukti CPL/CPMK/materi relevan."@id ;
+    ces:requiresHumanReview false ;
+    ces:statusValue 0.00 .
+
+ces:Partial a owl:NamedIndividual,
+        ces:CoverageStatus ;
+    rdfs:label "Partial"@en,
+        "Sebagian"@id ;
+    rdfs:comment "R2b: dibahas dengan praktikum terbatas / asesmen belum memenuhi."@id ;
+    ces:requiresHumanReview false ;
+    ces:statusValue 0.50 .
+
+ces:PendingReview a owl:NamedIndividual,
+        ces:ReviewStatus ;
+    rdfs:label "Pending Review"@en,
+        "Menunggu Tinjauan"@id ;
+    rdfs:comment "0.65 <= similarity <= 0.85; perlu validasi kaprodi/dosen."@id .
+
+ces:Rejected a owl:NamedIndividual,
+        ces:ReviewStatus ;
+    rdfs:label "Rejected"@en,
+        "Ditolak"@id ;
+    rdfs:comment "Similarity < 0.65 atau ditolak pakar."@id .
+
+ces:RelatedEvidence a owl:NamedIndividual,
+        ces:EvidenceStrength ;
+    rdfs:label "Related Evidence"@en,
+        "Bukti Terkait"@id ;
+    rdfs:comment "Topik berkaitan, tetapi ketercapaian kompetensi belum jelas."@id .
+
+ces:SoftwareMappingCandidate a owl:Class ;
+    rdfs:label "Software Mapping Candidate"@en,
+        "Kandidat Pemetaan ke Software"@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass ces:SoftwareTool ;
+            owl:onProperty ces:mapsToSoftware ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        ces:MappingCandidate .
+
+ces:SubCourseLearningOutcome a owl:Class ;
+    rdfs:label "Sub Course Learning Outcome (Sub-CPMK)"@en,
+        "Sub-CPMK"@id ;
+    rdfs:subClassOf ces:CourseLearningOutcome .
+
+ces:Substantial a owl:NamedIndividual,
+        ces:CoverageStatus ;
+    rdfs:label "Substantial"@en,
+        "Substansial"@id ;
+    rdfs:comment "R2c: cakupan kuat, bukti asesmen proyek belum lengkap."@id ;
+    ces:requiresHumanReview false ;
+    ces:statusValue 0.75 .
+
+ces:ThesaurusMatch a owl:NamedIndividual,
+        ces:MappingMethod ;
+    rdfs:label "Thesaurus Match"@en,
+        "Pencocokan Tesaurus"@id .
+
+ces:ToolUsageEvidence a owl:Class ;
+    rdfs:label "Tool Usage Evidence"@en,
+        "Bukti Penggunaan Tools"@id ;
+    rdfs:comment "Software/bahasa pemrograman yang dipakai di praktikum. Dasar perhitungan HTCI."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass ces:SoftwareTool ;
+            owl:onProperty ces:usesSoftware ],
+        ces:LearningEvidence .
+
+ces:UpdatePracticumSoftware a owl:NamedIndividual,
+        ces:RecommendationType ;
+    rdfs:label "Update Practicum Software"@en,
+        "Perbarui Software Praktikum"@id .
+
+ces:WorkActivityElement a owl:Class ;
+    rdfs:label "Work Activity Element"@en,
+        "Elemen Aktivitas Kerja"@id ;
+    rdfs:comment "Aktivitas kerja umum O*NET (Content Model 4.A), mis. Interacting With Computers. Memiliki Importance/Level. Sumber: work_activities.csv."@id ;
+    rdfs:subClassOf ces:OnetElement .
+
+ces:assessesRequirement a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "assesses requirement"@en ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range ces:Requirement .
+
+ces:basedOnMapping a owl:ObjectProperty ;
+    rdfs:label "based on mapping"@en ;
+    rdfs:comment "Jejak bukti: kandidat pemetaan yang dipakai sebagai dasar penilaian (traceability)."@id ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range ces:MappingCandidate .
+
+ces:concernsRequirement a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "concerns requirement"@en ;
+    rdfs:domain ces:GapFinding ;
+    rdfs:range ces:Requirement .
+
+ces:courseCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "course code"@en ;
+    rdfs:domain ces:Course ;
+    rdfs:range xsd:string .
+
+ces:evaluatesCurriculum a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "evaluates curriculum"@en ;
+    rdfs:domain ces:EvaluationRun ;
+    rdfs:range ces:Curriculum .
+
+ces:forSoftware a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "for software"@en ;
+    rdfs:domain ces:SoftwareRequirement ;
+    rdfs:range ces:SoftwareTool .
+
+ces:forTask a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "for task"@en ;
+    rdfs:domain ces:TaskRequirement ;
+    rdfs:range ces:TaskStatement .
+
+ces:hasCoverageStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has coverage status"@en ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range ces:CoverageStatus .
+
+ces:hasGapType a owl:ObjectProperty ;
+    rdfs:label "has gap type"@en ;
+    rdfs:domain ces:GapFinding ;
+    rdfs:range ces:GapType .
+
+ces:hasRecommendationType a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has recommendation type"@en ;
+    rdfs:domain ces:Recommendation ;
+    rdfs:range ces:RecommendationType .
+
+ces:isMappedBy a owl:ObjectProperty ;
+    rdfs:label "is mapped by"@en ;
+    rdfs:domain ces:LearningEvidence ;
+    rdfs:range ces:MappingCandidate .
+
+ces:mapsToElement a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "maps to element"@en ;
+    rdfs:domain ces:ElementMappingCandidate ;
+    rdfs:range ces:CompetencyElement .
+
+ces:mapsToSoftware a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "maps to software"@en ;
+    rdfs:domain ces:SoftwareMappingCandidate ;
+    rdfs:range ces:SoftwareTool .
+
+ces:onetElementId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "O*NET element ID"@en ;
+    rdfs:comment "Contoh: 2.C.3.a. Kunci unik."@id ;
+    rdfs:domain ces:OnetElement ;
+    rdfs:range xsd:string .
+
+ces:onetSocCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "O*NET-SOC code"@en ;
+    rdfs:comment "Contoh: 15-1252.00. Kunci unik."@id ;
+    rdfs:domain ces:OnetOccupation ;
+    rdfs:range xsd:string .
+
+ces:outcomeOfCourse a owl:ObjectProperty ;
+    rdfs:label "outcome of course"@en ;
+    rdfs:domain ces:CourseLearningOutcome ;
+    rdfs:range ces:Course .
+
+ces:providedBy a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "provided by"@en ;
+    rdfs:domain ces:LearningEvidence ;
+    rdfs:range ces:Course .
+
+ces:targetsOccupation a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "targets occupation"@en ;
+    rdfs:comment "Jangkar O*NET untuk run."@id ;
+    rdfs:domain ces:EvaluationRun ;
+    rdfs:range ces:OnetOccupation .
+
+ces:usesFramework a owl:ObjectProperty ;
+    rdfs:label "uses framework"@en ;
+    rdfs:comment "Kerangka kompetensi yang dipakai run. Run berbasis O*NET saja cukup mengisi FrameworkONET."@id ;
+    rdfs:domain ces:EvaluationRun ;
+    rdfs:range ces:CompetencyFramework .
+
+ces:usesSoftware a owl:ObjectProperty ;
+    rdfs:label "uses software"@en ;
+    rdfs:domain ces:ToolUsageEvidence ;
+    rdfs:range ces:SoftwareTool .
+
+ces:AssessmentEvidence a owl:Class ;
+    rdfs:label "Assessment Evidence"@en,
+        "Bukti Asesmen"@id ;
+    rdfs:comment "Instrumen asesmen (ujian, rubrik tugas/proyek)."@id ;
+    rdfs:subClassOf ces:LearningEvidence .
+
+ces:JobZone3 a owl:NamedIndividual,
+        ces:JobZone ;
+    rdfs:label "Job Zone 3"@en,
+        "Job Zone 3"@id ;
+    rdfs:comment "Medium preparation"@en ;
+    ces:jobZoneNumber 3 .
+
+ces:ProgramLearningOutcome a owl:Class ;
+    rdfs:label "Program Learning Outcome (CPL)"@en,
+        "Capaian Pembelajaran Lulusan (CPL)"@id ;
+    rdfs:subClassOf ces:LearningOutcome .
+
+ces:belongsToRun a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "belongs to run"@en ;
+    rdfs:domain ces:CoverageAssessment ;
+    rdfs:range ces:EvaluationRun .
+
+ces:findingInRun a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "finding in run"@en ;
+    rdfs:domain ces:GapFinding ;
+    rdfs:range ces:EvaluationRun .
+
+ces:hasRequirement a owl:ObjectProperty ;
+    rdfs:label "has requirement"@en ;
+    rdfs:domain ces:Occupation ;
+    rdfs:range ces:Requirement .
+
+ces:mapsEvidence a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "maps evidence"@en ;
+    rdfs:domain ces:MappingCandidate ;
+    rdfs:range ces:LearningEvidence ;
+    owl:inverseOf ces:isMappedBy .
+
+ces:resultOfRun a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "result of run"@en ;
+    rdfs:domain ces:EvaluationResult ;
+    rdfs:range ces:EvaluationRun .
+
+ces:CompetencyFramework a owl:Class ;
+    rdfs:label "Competency Framework"@en,
+        "Kerangka Kompetensi"@id ;
+    rdfs:comment "Sumber kerangka kompetensi yang dipakai sebuah EvaluationRun. Enumerasi terbuka agar dapat ditambah (mis. SKKNI) tanpa mengubah aksioma lain."@id .
+
+ces:ImportanceScale a rdfs:Datatype ;
+    rdfs:label "ImportanceScale"@en ;
+    rdfs:comment "Skala Importance (IM) O*NET: 1.00 - 5.00."@id ;
+    owl:equivalentClass [ a rdfs:Datatype ;
+            owl:onDatatype xsd:decimal ;
+            owl:withRestrictions ( [ xsd:minInclusive 1.0 ] [ xsd:maxInclusive 5.0 ] ) ] .
+
+ces:JobZone4 a owl:NamedIndividual,
+        ces:JobZone ;
+    rdfs:label "Job Zone 4"@en,
+        "Job Zone 4"@id ;
+    rdfs:comment "Considerable preparation"@en ;
+    ces:jobZoneNumber 4 .
+
+ces:ReviewPolicy a owl:Class ;
+    rdfs:label "Kebijakan Tinjauan"@id ;
+    rdfs:comment "Ambang auto-accept dan pending review."@id .
+
+ces:SkillElement a owl:Class ;
+    rdfs:label "Skill Element"@en,
+        "Elemen Keterampilan"@id ;
+    rdfs:comment "Keterampilan terapan/dasar, mis. Programming, Systems Analysis."@id ;
+    rdfs:subClassOf ces:OnetElement .
+
+ces:SoftwareRequirement a owl:Class ;
+    rdfs:label "Software Requirement"@en,
+        "Kebutuhan Piranti Lunak"@id ;
+    rdfs:comment "Relasi pekerjaan-software. Hanya membawa flag isHotTechnology / isInDemand, TANPA Importance/Level."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom ces:OnetOccupation ;
+            owl:onProperty ces:forOccupation ],
+        [ a owl:Restriction ;
+            owl:onClass ces:SoftwareTool ;
+            owl:onProperty ces:forSoftware ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        ces:Requirement .
+
+ces:TaskRequirement a owl:Class ;
+    rdfs:label "Task Requirement"@en,
+        "Kebutuhan Tugas"@id ;
+    rdfs:comment "Relasi pekerjaan-tugas beserta rating (fase pengayaan)."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom ces:OnetOccupation ;
+            owl:onProperty ces:forOccupation ],
+        [ a owl:Restriction ;
+            owl:onClass ces:TaskStatement ;
+            owl:onProperty ces:forTask ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        ces:Requirement .
+
+ces:inCurriculum a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "in curriculum"@en ;
+    rdfs:domain ces:Course ;
+    rdfs:range ces:Curriculum .
+
+ces:EvidenceStrength a owl:Class ;
+    rdfs:label "Evidence Strength"@en,
+        "Tingkat Bukti"@id ;
+    rdfs:comment "Tingkat kekuatan bukti pada pemetaan (plan 10.1). Dipakai rule engine untuk membedakan R2 (ada bukti) dari R4 (bukti tidak memadai)."@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( ces:DirectEvidence ces:RelatedEvidence ces:InsufficientEvidenceStrength ) ] .
+
+ces:ReadinessVerdict a owl:Class ;
+    rdfs:label "Verdict Kesiapan"@id ;
+    rdfs:comment "Tiga kelas verdict."@id .
+
+ces:Recommendation a owl:Class ;
+    rdfs:label "Recommendation"@en,
+        "Rekomendasi Perbaikan"@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass ces:RecommendationType ;
+            owl:onProperty ces:hasRecommendationType ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+ces:TaskStatement a owl:Class ;
+    rdfs:label "Task Statement"@en,
+        "Pernyataan Tugas"@id ;
+    rdfs:comment "Tugas kerja inti (task_statements.csv). Fase pengayaan."@id .
+
+ces:UnitInterval a rdfs:Datatype ;
+    rdfs:label "UnitInterval"@en ;
+    rdfs:comment "Bilangan desimal pada interval [0, 1]."@id ;
+    owl:equivalentClass [ a rdfs:Datatype ;
+            owl:onDatatype xsd:decimal ;
+            owl:withRestrictions ( [ xsd:minInclusive 0.0 ] [ xsd:maxInclusive 1.0 ] ) ] .
+
+ces:forOccupation a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "for occupation"@en ;
+    rdfs:domain ces:Requirement ;
+    rdfs:range ces:Occupation ;
+    owl:inverseOf ces:hasRequirement .
+
+ces:DegreeS1 a owl:NamedIndividual,
+        ces:DegreeLevel ;
+    rdfs:label "Bachelor (S1)"@en,
+        "Sarjana (S1)"@id ;
+    ces:maxToleratedJobZone 5 ;
+    ces:targetsJobZone ces:JobZone4 .
+
+ces:LearningOutcome a owl:Class ;
+    rdfs:label "Learning Outcome"@en,
+        "Capaian Pembelajaran"@id ;
+    rdfs:comment "Kelas abstrak untuk CPL, CPMK, dan Sub-CPMK."@id .
+
+ces:LevelScale a rdfs:Datatype ;
+    rdfs:label "LevelScale"@en ;
+    rdfs:comment "Skala Level (LV) O*NET: 0.00 - 7.00."@id ;
+    owl:equivalentClass [ a rdfs:Datatype ;
+            owl:onDatatype xsd:decimal ;
+            owl:withRestrictions ( [ xsd:minInclusive 0.0 ] [ xsd:maxInclusive 7.0 ] ) ] .
+
+ces:Occupation a owl:Class ;
+    rdfs:label "Occupation"@en,
+        "Pekerjaan"@id ;
+    rdfs:comment "Kelas abstrak untuk pekerjaan pada O*NET-SOC."@id .
+
+ces:OutcomeAspect a owl:Class ;
+    rdfs:label "Outcome Aspect"@en,
+        "Ranah Capaian"@id ;
+    rdfs:comment "Ranah CPL: Sikap, Pengetahuan, Keterampilan Umum, Keterampilan Khusus."@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( ces:AspectAttitude ces:AspectKnowledge ces:AspectGeneralSkill ces:AspectSpecificSkill ) ] .
+
+ces:RecommendationType a owl:Class ;
+    rdfs:label "Recommendation Type"@en,
+        "Jenis Rekomendasi"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( ces:AddTopicToCourse ces:UpdatePracticumSoftware ces:CreateNewElective ) ] .
+
+ces:ReviewStatus a owl:Class ;
+    rdfs:label "Review Status"@en,
+        "Status Tinjauan"@id ;
+    rdfs:comment "AutoCandidate (similarity > 0.85), PendingReview (0.65-0.85), Accepted, Rejected (< 0.65 atau ditolak pakar)."@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( ces:AutoCandidate ces:PendingReview ces:Accepted ces:Rejected ) ] .
+
+ces:forElement a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "for element"@en ;
+    rdfs:domain ces:ElementRequirement ;
+    rdfs:range ces:CompetencyElement .
+
+ces:EvaluationPolicy a owl:Class ;
+    rdfs:label "Kebijakan Evaluasi"@id ;
+    rdfs:comment "Ambang metrik dan kriteria verdict."@id .
+
+ces:GapFinding a owl:Class ;
+    rdfs:label "Gap Finding"@en,
+        "Temuan Kesenjangan"@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass ces:Requirement ;
+            owl:onProperty ces:concernsRequirement ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass ces:EvaluationRun ;
+            owl:onProperty ces:findingInRun ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass ces:GapType ;
+            owl:onProperty ces:hasGapType ] .
+
+ces:GapType a owl:Class ;
+    rdfs:label "Gap Type"@en,
+        "Jenis Kesenjangan"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf [ rdf:first ces:CompetencyGap ;
+                    rdf:rest [ rdf:first ces:DepthGap ;
+                            rdf:rest [ rdf:first ces:HotTechGap ;
+                                    rdf:rest [ rdf:first ces:CriticalGap ;
+                                            rdf:rest [ rdf:rest () ] ] ] ] ] ] .
+
+ces:MappingMethod a owl:Class ;
+    rdfs:label "Mapping Method"@en,
+        "Metode Pemetaan"@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( ces:EmbeddingSimilarity ces:KeywordMatch ces:ThesaurusMatch ces:NamedEntityMatch ces:ManualMapping ces:OfficialCrosswalk ces:HierarchyRollUp ) ] .
+
+ces:OnetElement a owl:Class ;
+    rdfs:label "O*NET Element"@en,
+        "Elemen O*NET"@id ;
+    rdfs:comment "Elemen taksonomi O*NET Content Model yang dapat dinilai Importance/Level. Kelas abstrak; induk KnowledgeElement, SkillElement, AbilityElement, WorkStyleElement, dan WorkActivityElement."@id ;
+    rdfs:subClassOf ces:CompetencyElement ;
+    owl:hasKey ( ces:onetElementId ) .
+
+ces:CompetencyElement a owl:Class ;
+    rdfs:label "Competency Element"@en,
+        "Elemen Kompetensi"@id ;
+    rdfs:comment "Unit kompetensi dari O*NET (OnetElement). Kelas abstrak; atribut penilaian Importance/Level hanya ada pada cabang O*NET."@id .
+
+ces:CourseLearningOutcome a owl:Class ;
+    rdfs:label "Course Learning Outcome (CPMK)"@en,
+        "Capaian Pembelajaran Mata Kuliah (CPMK)"@id ;
+    rdfs:subClassOf ces:LearningOutcome .
+
+ces:DegreeLevel a owl:Class ;
+    rdfs:label "Degree Level"@en,
+        "Jenjang Pendidikan"@id ;
+    rdfs:comment "Jenjang program studi: D3, D4, S1. Dipakai pada validasi jenjang (R7)."@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( ces:DegreeD3 ces:DegreeD4 ces:DegreeS1 ) ] .
+
+ces:EvidenceIndicator a owl:Class ;
+    rdfs:label "Evidence Indicator"@en,
+        "Indikator Bukti"@id ;
+    rdfs:comment "Rubrik penentu estimasi level kedalaman (L_curr) dari jenis bukti. Individu tetap (IndXxx); nilai level default dapat diatur ulang oleh kaprodi."@id .
+
+ces:JobZone a owl:Class ;
+    rdfs:label "Job Zone"@en,
+        "Zona Pekerjaan"@id ;
+    rdfs:comment "Tingkat persiapan kerja O*NET (1-5). Individu tetap JobZone1..JobZone5."@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( ces:JobZone1 ces:JobZone2 ces:JobZone3 ces:JobZone4 ces:JobZone5 ) ] .
+
+ces:ProgramProfile a owl:Class ;
+    rdfs:label "Profil Program Studi"@id ;
+    rdfs:comment "Prodi, jenjang, dan peran target."@id .
+
+ces:SoftwareTool a owl:Class ;
+    rdfs:label "Software Tool"@en,
+        "Piranti Lunak / Teknologi"@id ;
+    rdfs:comment "Software, framework, atau bahasa pemrograman dari software_skills.csv. Tidak memiliki IM/LV; hanya penanda Hot Technology / In Demand pada relasi dengan pekerjaan (SoftwareRequirement)."@id .
+
+ces:ElementRequirement a owl:Class ;
+    rdfs:label "Element Requirement"@en,
+        "Kebutuhan Elemen"@id ;
+    rdfs:comment "Kebutuhan pekerjaan terhadap elemen Knowledge/Skill; memiliki Importance dan Level."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom ces:OnetOccupation ;
+            owl:onProperty ces:forOccupation ],
+        [ a owl:Restriction ;
+            owl:onClass ces:CompetencyElement ;
+            owl:onProperty ces:forElement ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        ces:Requirement .
+
+ces:OnetOccupation a owl:Class ;
+    rdfs:label "O*NET Occupation"@en,
+        "Pekerjaan O*NET"@id ;
+    rdfs:comment "Profil pekerjaan IT berkode O*NET-SOC (contoh 15-1252.00). Sumber: occupation_data.csv."@id ;
+    rdfs:subClassOf ces:Occupation ;
+    owl:hasKey ( ces:onetSocCode ) .
+
+ces:PercentValue a rdfs:Datatype ;
+    rdfs:label "PercentValue"@en ;
+    rdfs:comment "Persentase pada interval [0, 100]."@id ;
+    owl:equivalentClass [ a rdfs:Datatype ;
+            owl:onDatatype xsd:decimal ;
+            owl:withRestrictions ( [ xsd:minInclusive 0.0 ] [ xsd:maxInclusive 100.0 ] ) ] .
+
+ces:Requirement a owl:Class ;
+    rdfs:label "Requirement"@en,
+        "Kebutuhan Kompetensi"@id ;
+    rdfs:comment "Kelas perantara (reifikasi) yang mengikat SATU pekerjaan dengan SATU elemen, software, atau tugas. Nilai IM dan LV adalah atribut pasangan pekerjaan-elemen, sehingga melekat di sini. Kelas abstrak."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass ces:Occupation ;
+            owl:onProperty ces:forOccupation ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+ces:CoverageStatus a owl:Class ;
+    rdfs:label "Coverage Status"@en,
+        "Status Cakupan"@id ;
+    rdfs:comment "Enumerasi tertutup: NotCovered, Introductory, Partial, Substantial, FullyCovered, InsufficientEvidence."@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( ces:NotCovered ces:Introductory ces:Partial ces:Substantial ces:FullyCovered ces:InsufficientEvidence ) ] .
+
+ces:Curriculum a owl:Class ;
+    rdfs:label "Curriculum"@en,
+        "Kurikulum"@id ;
+    rdfs:comment "Kurikulum sebuah program studi yang dievaluasi."@id .
+
+ces:MappingCandidate a owl:Class ;
+    rdfs:label "Mapping Candidate"@en,
+        "Kandidat Pemetaan"@id ;
+    rdfs:comment "Hipotesis kecocokan antara satu bukti pembelajaran dengan satu elemen O*NET. Menyimpan skor similarity, metode, dan status tinjauan (provenance). Kelas abstrak."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass ces:LearningEvidence ;
+            owl:onProperty ces:mapsEvidence ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+ces:EvaluationResult a owl:Class ;
+    rdfs:label "Evaluation Result"@en,
+        "Hasil Evaluasi"@id ;
+    rdfs:comment "Metrik agregat satu EvaluationRun."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass ces:EvaluationRun ;
+            owl:onProperty ces:resultOfRun ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+ces:TermLexicon a owl:Class ;
+    rdfs:label "Leksikon Istilah"@id ;
+    rdfs:comment "Sinonim istilah untuk usulan pemetaan."@id .
+
+ces:RuleSpec a owl:Class ;
+    rdfs:label "Spesifikasi Aturan"@id ;
+    rdfs:comment "Aturan sebagai entitas berlabel."@id .
+
+ces:Course a owl:Class ;
+    rdfs:label "Course"@en,
+        "Mata Kuliah"@id ;
+    rdfs:comment "Mata kuliah beserta SKS dan semester."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass ces:Curriculum ;
+            owl:onProperty ces:inCurriculum ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] ;
+    owl:hasKey ( ces:inCurriculum ces:courseCode ) .
+
+ces:EvaluationRun a owl:Class ;
+    rdfs:label "Evaluation Run"@en,
+        "Sesi Evaluasi"@id ;
+    rdfs:comment "Satu eksekusi evaluasi: satu kurikulum terhadap satu pekerjaan target, dengan parameter yang dicatat agar hasil dapat direproduksi."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass ces:CompetencyFramework ;
+            owl:onProperty ces:usesFramework ],
+        [ a owl:Restriction ;
+            owl:onClass ces:OnetOccupation ;
+            owl:onProperty ces:targetsOccupation ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass ces:Curriculum ;
+            owl:onProperty ces:evaluatesCurriculum ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+ces:CoverageAssessment a owl:Class ;
+    rdfs:label "Coverage Assessment"@en,
+        "Penilaian Cakupan"@id ;
+    rdfs:comment "Hasil inferensi untuk satu Requirement dalam satu EvaluationRun (status, level, bukti, aturan)."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass ces:EvaluationRun ;
+            owl:onProperty ces:belongsToRun ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass ces:Requirement ;
+            owl:onProperty ces:assessesRequirement ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass ces:CoverageStatus ;
+            owl:onProperty ces:hasCoverageStatus ] .
+
+ces:LearningEvidence a owl:Class ;
+    rdfs:label "Learning Evidence"@en,
+        "Bukti Pembelajaran"@id ;
+    rdfs:comment "Satuan bukti dari RPS/silabus yang bisa dipetakan ke elemen O*NET."@id .
+

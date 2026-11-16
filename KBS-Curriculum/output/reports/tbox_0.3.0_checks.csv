@@ -21,7 +21,7 @@ OWL profile,OWL 2,OK,DL Expressivity ALUROIQ(D)
 rantai properti,2,OK,requiresElement dan hasEvidence
 aksioma logis,637,OK,dari 1435 aksioma
 uji aturan fixture,6 status + gap,OK,Terbukti lewat pellet realize
-validasi profil DL,belum,PERLU,ROBOT/OWL API belum dijalankan
+validasi profil DL,valid,OK,ROBOT: OWL 2 DL (subset TBox tanpa SWRL)
 katalog frontend,36 profil O*NET,OK,sebelumnya 133 (36 O*NET + 97 ESCO)
 unit test frontend,22 lulus,OK,6 berkas
 unit test backend,6 lulus,OK,backend/tests

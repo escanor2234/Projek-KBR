@@ -56,7 +56,7 @@ Proyek ini membangun **expert system** yang menilai keselarasan draft kurikulum 
 
 **Hasil yang diharapkan.** Satu analisis kurikulum menghasilkan verdict per peran (Ready / ReadyWithImprovements / NotReady), daftar gap berprioritas dengan kutipan halaman, rekomendasi per mata kuliah, serta ekspor laporan dan TTL bukti. Sistem bersifat konservatif dan human-in-the-loop.
 
-**Status saat ini.** TBox 0.3.0 sudah diekstrak dan seluruh cabang ESCO dihapus; ABox O*NET memuat 25.934 triple, frontend memuat 36 profil O*NET dengan 22 unit test lulus, dan lima PDF kurikulum tersedia. Yang belum: validasi profil DL, lapisan pengetahuan ahli, rantai properti dan kelas terdefinisi, aturan SWRL, backend, penyimpanan per analisis, evaluasi akurasi, diseminasi, dan artikel.
+**Status saat ini.** TBox 0.3.0 memuat lapisan pengetahuan ahli, dua rantai properti, dan 11 aturan SWRL; profil OWL 2 DL valid pada subset tanpa SWRL. ABox O*NET 25.934 triple, frontend 36 profil O*NET, backend Flask + Pellet berjalan, dan halaman unggah tersedia. Yang belum: validasi pemetaan manual di UI, panel admin, ground truth, diseminasi, dan artikel.
 
 ---
 
@@ -192,7 +192,7 @@ R = Responsible, A = Accountable, C = Consulted, I = Informed.
 
 | Komponen | Kondisi | Fase |
 | --- | --- | --- |
-| Validasi profil DL | Belum (ROBOT/OWL API) | P1 |
+| Validasi profil DL | Selesai pada subset TBox tanpa SWRL (ROBOT) | P1 |
 | Uji coba aturan pada kurikulum | Sudah (fixture 6 status + gap) | P3 |
 | Halaman pemetaan dan hasil | Halaman unggah selesai; pemetaan masih otomatis | P5 |
 | Ground truth | Belum | P6 |
