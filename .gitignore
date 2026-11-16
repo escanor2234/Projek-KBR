@@ -12,3 +12,4 @@ analyses/*/tmp/
 data/database ONET/
 dokumen/
 instance/
+policy.json

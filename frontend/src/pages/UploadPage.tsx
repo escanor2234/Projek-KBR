@@ -44,6 +44,9 @@ export function UploadPage() {
   const [role, setRole] = useState("15-1252.00");
   const [file, setFile] = useState<File | null>(null);
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [courses, setCourses] = useState<unknown[]>([]);
+  const [editOpen, setEditOpen] = useState(false);
+  const [editText, setEditText] = useState("");
   const [mappings, setMappings] = useState<Mapping[]>([]);
   const [result, setResult] = useState<{ verdict: string; metrics: Record<string, number | null> } | null>(null);
   const [report, setReport] = useState("");
@@ -104,6 +107,10 @@ export function UploadPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Unggah gagal.");
       setAnalysis(data);
+      const full = await fetch(`${api}/api/analyses/${data.analysisId}`).then((r) => r.json());
+      setCourses(full.courses ?? []);
+      setEditText(JSON.stringify(full.courses ?? [], null, 2));
+      setEditOpen(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unggah gagal.");
     } finally {
@@ -111,8 +118,33 @@ export function UploadPage() {
     }
   }
 
-  async function suggestMappings() {
+  async function saveExtraction() {
     if (!analysis) return;
+    setBusy(true);
+    setError("");
+    try {
+      const parsed = JSON.parse(editText);
+      if (!Array.isArray(parsed)) throw new Error("JSON harus berupa array mata kuliah.");
+      const res = await fetch(`${api}/api/analyses/${analysis.analysisId}/extraction`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ courses: parsed }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Gagal menyimpan koreksi.");
+      setCourses(parsed);
+      setMappings([]);
+      setReport("");
+      setResult(null);
+      setEditOpen(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "JSON tidak valid.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function suggestMappings() {    if (!analysis) return;
     setBusy(true);
     setError("");
     try {
@@ -281,6 +313,36 @@ export function UploadPage() {
                 </li>
               ))}
             </ul>
+            <div className="mt-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setEditOpen((value) => !value);
+                  setEditText(JSON.stringify(courses, null, 2));
+                }}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-navy"
+              >
+                {editOpen ? "Tutup koreksi" : "Koreksi ekstraksi"}
+              </button>
+              {editOpen ? (
+                <div className="mt-3">
+                  <textarea
+                    className="h-56 w-full rounded-xl border border-slate-300 bg-white p-3 font-mono text-xs"
+                    value={editText}
+                    onChange={(e) => setEditText(e.target.value)}
+                    spellCheck={false}
+                  />
+                  <button
+                    type="button"
+                    onClick={saveExtraction}
+                    disabled={busy}
+                    className="mt-2 inline-flex h-9 items-center gap-1.5 rounded-lg bg-navy px-3 text-xs font-semibold text-white"
+                  >
+                    <Save className="size-3.5" /> Simpan koreksi
+                  </button>
+                </div>
+              ) : null}
+            </div>
           </section>
         ) : null}
 

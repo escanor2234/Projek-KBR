@@ -4,7 +4,7 @@
 | --- | --- |
 | Versi | 3.0 |
 | Tanggal | 16 November 2026 |
-| Status | P0–P4 selesai; P5 sebagian (halaman unggah); P6–P7 belum |
+| Status | P0–P5 selesai (panel admin belum); P6 templat siap; P7 draf siap |
 | Lingkup | Rumpun IT (Informatika, Sistem Informasi, Teknologi Informasi, Sains Data) |
 | Sumber kompetensi | O*NET 31.0, 36 profil `15-` (tanpa ESCO) |
 | Luaran | Expert system: unggah draft kurikulum → verdict per peran → umpan balik bertrace |
@@ -194,7 +194,7 @@ R = Responsible, A = Accountable, C = Consulted, I = Informed.
 | --- | --- | --- |
 | Validasi profil DL | Selesai pada subset TBox tanpa SWRL (ROBOT) | P1 |
 | Uji coba aturan pada kurikulum | Sudah (fixture 6 status + gap) | P3 |
-| Halaman pemetaan dan hasil | Halaman unggah selesai; pemetaan masih otomatis | P5 |
+| Halaman pemetaan dan hasil | Selesai: unggah, koreksi ekstraksi, validasi pemetaan, hasil | P5 |
 | Ground truth | Belum | P6 |
 | Diseminasi & artikel | Belum | P7 |
 
@@ -693,7 +693,7 @@ meta={"programProfileId":"ProfilInformatika2024","degree":"S1","year":2024,
 | P6 | Evaluasi | 4 | Ambang akurasi tercapai |
 | P7 | Diseminasi + artikel | 6 | Butir F dan H |
 
-Progres per 17 November 2026: **P0–P4 selesai** (ESCO dihapus, TBox 0.3.0 dengan lapisan ahli dan 11 aturan SWRL, backend Flask, ekstraksi PDF, evaluasi Pellet, laporan). **P5 sebagian**: halaman unggah `/unggah` selesai, validasi pemetaan manual dan panel admin belum. P6–P7 belum.
+Progres per 17 November 2026: **P0–P4 selesai** (ESCO dihapus, TBox 0.3.0 dengan lapisan ahli dan 11 aturan SWRL, backend Flask, ekstraksi PDF, evaluasi Pellet, laporan). **P5 selesai** untuk lima layar inti (unggah, koreksi, validasi pemetaan, evaluasi, hasil); panel admin belum. **P6** menyiapkan template dan skrip evaluasi. **P7** menyiapkan draf artikel dan rencana diseminasi.
 
 ### 12.2 Detail tugas
 

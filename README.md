@@ -12,7 +12,7 @@ menghitung WCR, UCR, DAI, HTCI beserta verdict per peran target.
 | Ontologi TBox 0.3.0 | Selesai (ESCO dihapus, lapisan ahli, 11 aturan SWRL) |
 | ABox O*NET | 25.934 triple, 5 okupasi, 2.250 requirement |
 | Backend Flask | Selesai (unggah, ekstraksi, pemetaan, evaluasi, laporan) |
-| Frontend | Landing, evaluasi manual, halaman unggah `/unggah` |
+| Frontend | Landing, evaluasi manual, halaman unggah `/unggah` + validasi pemetaan |
 | Pengujian | 22 test frontend, 6 test backend |
 | Validasi profil OWL 2 DL | Selesai (ROBOT, subset tanpa SWRL) |
 | Ground truth & artikel | Belum |
@@ -113,7 +113,7 @@ Gambar arsitektur: `docs/img/fig1-arsitektur.png`. Detail: `Rencana-Proyek-KBR.m
 ## Batasan
 
 - Pemetaan otomatis belum tervalidasi pakar. Status `Accepted` berasal dari ambang skor;
-  validasi manual tersedia lewat endpoint mappings.
+  validasi manual tersedia di halaman `/unggah`.
 - Validasi profil OWL 2 DL dijalankan pada subset tanpa SWRL (ROBOT); aturan SWRL berada di luar profil.
 - PDF hasil pindai tidak didukung.
 - Verdict bersifat relatif terhadap peran target, bukan penilaian akreditasi.
