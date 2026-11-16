@@ -1,0 +1,7 @@
+course_id,course_name,element_id,element_label,software,field,page,quote,score,decision,status_expected,note
+CIF60038-1,Devsecops,2.A.2.d,Monitoring,,cpmk,92,"Mahasiswa mampu menjelaskan konsep dan prinsip dasar DevOps, termasuk integrasi dan pengiriman berkelanjutan (CI/CD), kolaborasi tim, serta otomatisasi proses p",0.97,Accept,Substantial,"contoh format, bukan label ahli"
+CIF61121-1,Pola Perancangan,2.C.3.c,Design,,cpmk,79,"Mampu memahami konsep dasar design pattern (CPL: IF_CPL_P2, IF_CPL_KK1)
+Mampu memahami dan menerapkan konsep creational patterns (CPL: IF_CPL_KU2, IF_CPL_KK1) 7",0.97,Reject,,"contoh format, bukan label ahli"
+CIF61125-1,Pemrograman Gim,2.B.3.e,Programming,,materi,82,1. Introduction to Game Programming 2. Game engine 3. Math for Games 4. Game Graphics 5. Input Handling 6. Collision Detection 7. Audio 8. Graphical User Interf,0.97,Accept,Substantial,"contoh format, bukan label ahli"
+CIF61230-1,Jaringan Komputer Lanjut,2.A.2.d,Monitoring,,materi,86,"1. Arsitektur Internet, Routing dan Switching 2. IP Addressing: IPv4 dan IPv6 3. VLAN 4. Algoritma Routing: Distance Vector (Bellman-Ford) dan Link-State (Dijks",0.97,Reject,,"contoh format, bukan label ahli"
+CIF61230-1,Jaringan Komputer Lanjut,2.B.3.k,Troubleshooting,,materi,86,"1. Arsitektur Internet, Routing dan Switching 2. IP Addressing: IPv4 dan IPv6 3. VLAN 4. Algoritma Routing: Distance Vector (Bellman-Ford) dan Link-State (Dijks",0.97,Accept,FullyCovered,"contoh format, bukan label ahli"

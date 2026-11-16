@@ -1,0 +1,2014 @@
+{
+  "role": "15-1211.00",
+  "run": "https://example.org/kb/analysis/run-15-1211.00-ef62c30346",
+  "profile": "ProfilInformatika2024",
+  "verdict": "NotReady",
+  "metrics": {
+    "wcr": 32.16,
+    "ucr": 33.82,
+    "dai": 0.41,
+    "htci": 11.76,
+    "criticalGaps": 0,
+    "requirements": 68,
+    "hotTools": 119,
+    "coveredHotTools": 14
+  },
+  "gaps": [
+    {
+      "elementId": "2.A.1.a",
+      "label": "Reading Comprehension",
+      "importance": 3.88,
+      "status": "Introductory",
+      "ci": 0.25,
+      "current": 3.0,
+      "required": 4.5,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "COM60016-1",
+          "courseName": "Pengantar Keilmuan Komputer",
+          "elementId": "2.A.1.a",
+          "elementLabel": "Reading Comprehension",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 50,
+          "quote": "Mahasiswa mampu menjelaskan berbagai rumpun keilmuan komputer dalam kaitannya dengan kompetensi dasar lulusan TI dan literasi 4.0 (CPL: CPL-1, IF_CPL_P1)\nMahasiswa mampu menjelaskan beberapa topik rumpun ilmu komputer meliputi internet, network, database, pengembangan software maupun security (CPL: ",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "COM60016-1",
+          "courseName": "Pengantar Keilmuan Komputer",
+          "elementId": "2.A.1.a",
+          "elementLabel": "Reading Comprehension",
+          "score": 0.9,
+          "field": "materi",
+          "page": 50,
+          "quote": "1) Pengenalan keilmuan komputer 2) Literasi 4.0 3) Peran dan profesi dalam keilmuan komputer 4) Kompetensi dan pembelajaran yang dibutuhkan 5) Konsep pemikiran kritis 6) Tren keilmuan dan teknologi dalam keilmuan komputer 7) Etika dalam keilmuan komputer",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.B.4.h",
+      "label": "Systems Evaluation",
+      "importance": 3.75,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 4.12,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.A.1.b",
+      "label": "Active Listening",
+      "importance": 3.75,
+      "status": "Partial",
+      "ci": 0.5,
+      "current": 3.0,
+      "required": 4.0,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "CIF62229-1",
+          "courseName": "Sistem Komputasi Terdistribusi",
+          "elementId": "2.A.1.b",
+          "elementLabel": "Active Listening",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 85,
+          "quote": "Mahasiswa mampu memahami konsep dasar paralelisme dalam program yang sebelumnya berjalan secara sekuensial, prinsip-prinsip aplikasi terdistribusi, serta konsep dasar dan mekanisme kerja teknologi blockchain. (CPL: IF_CPL_P2, IF_CPL_KU1, IF_CPL_KK2)\nMahasiswa mampu menerapkan teknik pemrograman filt",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62229-1",
+          "courseName": "Sistem Komputasi Terdistribusi",
+          "elementId": "2.A.1.b",
+          "elementLabel": "Active Listening",
+          "score": 0.9,
+          "field": "materi",
+          "page": 85,
+          "quote": "1) Pengenalan konsep dasar komputasi terdistribusi dan paralelisme 2) Konsep dasar aplikasi terdistribusi 3) Teknik Filter/Map/Reduce 4) Arsitektur dan protokol komunikasi pesan 5) Desain Sistem dengan Ketersediaan Tinggi (High Availability) 6) Pemrosesan Data dari Beberapa Sumber 7) Pengenalan Kons",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62234-1",
+          "courseName": "Jaringan Sensor Nirkabel",
+          "elementId": "2.A.1.b",
+          "elementLabel": "Active Listening",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 89,
+          "quote": "Mahasiswa mampu memahami konsep dasar, sejarah, dan perkembangan jaringan sensor nirkabel, serta mengenali berbagai komponen dan arsitektur jaringan. (CPL: IF_CPL_S2, IF_CPL_P1, IF_CPL_P2)\nMahasiswa mampu memahami dan menganalisis berbagai protokol komunikasi dan arsitektur jaringan yang digunakan d",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF65217-1",
+          "courseName": "Jaringan Nirkabel",
+          "elementId": "2.A.1.b",
+          "elementLabel": "Active Listening",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 76,
+          "quote": "Menjelaskan prinsip dasar jaringan nirkabel termasuk transmisi dan propagasi, modulasi dan multiplexing, multi access, media komunikasi, dan protokol MAC. (CPL: IF_CPL_S2, IF_CPL_P1, IF_CPL_P2)\nMemahami mekanisme komunikasi dan berbagai aspek teknis jaringan nirkabel seperti encoding, framing, dan d",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF65217-1",
+          "courseName": "Jaringan Nirkabel",
+          "elementId": "2.A.1.b",
+          "elementLabel": "Active Listening",
+          "score": 0.9,
+          "field": "materi",
+          "page": 76,
+          "quote": "1) Prinsip Dasar Komunikasi Nirkabel 2) Teknologi Jaringan Seluler 3) Wireless WAN 4) Teknologi Jaringan WiFi 5) Wireless PAN 6) Teknologi Bluetooth, ZigBee, dan WPAN lain 7) Teknologi Nirkabel saat ini: WSN dan IoT",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.C.1.e",
+      "label": "Customer and Personal Service",
+      "importance": 3.7,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 3.92,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.A.2.b",
+      "label": "Active Learning",
+      "importance": 3.62,
+      "status": "Introductory",
+      "ci": 0.25,
+      "current": 3.0,
+      "required": 4.0,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "COM60016-1",
+          "courseName": "Pengantar Keilmuan Komputer",
+          "elementId": "2.A.2.b",
+          "elementLabel": "Active Learning",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 50,
+          "quote": "Mahasiswa mampu menjelaskan berbagai rumpun keilmuan komputer dalam kaitannya dengan kompetensi dasar lulusan TI dan literasi 4.0 (CPL: CPL-1, IF_CPL_P1)\nMahasiswa mampu menjelaskan beberapa topik rumpun ilmu komputer meliputi internet, network, database, pengembangan software maupun security (CPL: ",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.B.4.e",
+      "label": "Judgment and Decision Making",
+      "importance": 3.62,
+      "status": "Partial",
+      "ci": 0.5,
+      "current": 3.0,
+      "required": 4.12,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "CIF60050-1",
+          "courseName": "Machine Learning Operations (MLOps)",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 100,
+          "quote": "Konsep dasar MLOps dan perbedaannya dengan DevOps. (CPL: IF_CPL_S2, IF_CPL_KK2)\nCI/CD untuk pembelajaran mesin (CPL: IF_CPL_S2, IF_CPL_KK2)\nPengelolaan model pembelajaran mesin dalam lingkungan produksi (CPL: IF_CPL_S2, IF_CPL_KK2)\nPemantauan kinerja model (CPL: IF_CPL_KK1)\nKeamanan dan kepatuhan te",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF61235-1",
+          "courseName": "Administrasi Sistem Server",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "materi",
+          "page": 88,
+          "quote": "Pokok Bahasan dalam perkuliahan terdiri dari: 1) Konsep Dasar Administrasi Sistem Server 2) Implementasi dan Pengelolaan Sistem Operasi Server 3) Manajemen Layanan Server 4) Virtualisasi dan Manajemen Infrastruktur Virtual 5) Orkestrasi Infrastruktur 6) Teknologi Cloud Computing 7) Keamanan, Skalabi",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF61236-1",
+          "courseName": "Keamanan Jaringan",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "nama",
+          "page": 90,
+          "quote": "Keamanan Jaringan",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF61236-1",
+          "courseName": "Keamanan Jaringan",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 90,
+          "quote": "Mengimplementasikan konsep kerentanan keamanan pada aplikasi berbasis web. (CPL: IF_CPL_S2, IF_CPL_P2, IF_CPL_KU1)\nMengimplementasikan konsep pertahanan keamanan pada aplikasi berbasis web. (CPL: IF_CPL_S2, IF_CPL_P2, IF_CPL_KU1) 83",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF61236-1",
+          "courseName": "Keamanan Jaringan",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "materi",
+          "page": 90,
+          "quote": "1) Pengantar Keamanan Jaringan 2) Malicious Software, 3) Symmetric Encryption, 4) Public-Key Cryptography, 5) Transport-Level Security, 6) Wireless Network Security, 7) IP Security, 8) Firewalls, 9) Intrusion Detection System (IDS), 10) Intrusion Prevention System (IPS), dan 11) Virtual Private Netw",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62203-1",
+          "courseName": "Sistem Operasi",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 59,
+          "quote": "Mahasiswa mampu memahami peran utama Sistem Operasi sebagai perantara antara perangkat keras, perangkat lunak, dan pengguna, serta fungsi-fungsi utama dan khusus dari Sistem Operasi. (CPL: IF_CPL_S2, IF_CPL_P1)\nMahasiswa mampu memahami desain umum dan struktur internal dari Sistem Operasi, termasuk ",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62229-1",
+          "courseName": "Sistem Komputasi Terdistribusi",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 85,
+          "quote": "Mahasiswa mampu memahami konsep dasar paralelisme dalam program yang sebelumnya berjalan secara sekuensial, prinsip-prinsip aplikasi terdistribusi, serta konsep dasar dan mekanisme kerja teknologi blockchain. (CPL: IF_CPL_P2, IF_CPL_KU1, IF_CPL_KK2)\nMahasiswa mampu menerapkan teknik pemrograman filt",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62234-1",
+          "courseName": "Jaringan Sensor Nirkabel",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 89,
+          "quote": "Mahasiswa mampu memahami konsep dasar, sejarah, dan perkembangan jaringan sensor nirkabel, serta mengenali berbagai komponen dan arsitektur jaringan. (CPL: IF_CPL_S2, IF_CPL_P1, IF_CPL_P2)\nMahasiswa mampu memahami dan menganalisis berbagai protokol komunikasi dan arsitektur jaringan yang digunakan d",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62237-1",
+          "courseName": "Keamanan Aplikasi Berbasis Web",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "nama",
+          "page": 91,
+          "quote": "Keamanan Aplikasi Berbasis Web",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62237-1",
+          "courseName": "Keamanan Aplikasi Berbasis Web",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 91,
+          "quote": "Mengimplementasikan konsep kerentanan keamanan pada aplikasi berbasis web. (CPL: IF_CPL_S2, IF_CPL_P2, IF_CPL_KU1)\nMengimplementasikan konsep pertahanan keamanan pada aplikasi berbasis web. (CPL: IF_CPL_S2, IF_CPL_P2, IF_CPL_KU1)\nMengimplementasikan konsep mitigasi serangan pada aplikasi berbasis we",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62237-1",
+          "courseName": "Keamanan Aplikasi Berbasis Web",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "materi",
+          "page": 91,
+          "quote": "1) Pengantar Keamanan Aplikasi Berbasis Web (Introduction to Web Application Security) 2) Pengintaian Aplikasi Web (Web Application Reconnaissance) 3) Struktur Aplikasi Web Modern (The Structure of a Modern Web Application) 4) Cross-Site Scripting (XSS) 5) Pertahanan terhadap serangan XSS (Defending",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF63207-1",
+          "courseName": "Jaringan Komputer",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "materi",
+          "page": 64,
+          "quote": "1) Internet dan Jaringan Komputer 2) Lapisan Aplikasi 3) Lapisan Transport 4) Lapisan Network 5) Lapisan Link 6) Local Area Network (LAN) 7) Konsep Dasar Keamanan Jaringan",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF64213-1",
+          "courseName": "Keamanan Informasi",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "nama",
+          "page": 71,
+          "quote": "Keamanan Informasi",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF64213-1",
+          "courseName": "Keamanan Informasi",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 71,
+          "quote": "Mengimplementasikan konsep keamanan data (confidentiality, integrity, availability, dan kriptografi). (CPL: IF_CPL_S2, IF_CPL_P2, IF_CPL_KU1, IF_CPL_KK2) 64",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF64213-1",
+          "courseName": "Keamanan Informasi",
+          "elementId": "2.B.4.e",
+          "elementLabel": "Judgment and Decision Making",
+          "score": 0.9,
+          "field": "materi",
+          "page": 71,
+          "quote": "1) Pengantar Keamanan Informasi 2) Standar, Etika, dan Hukum 3) Manajemen Risiko 4) Perencanaan Keamanan Informasi 5) Malicious Attack 6) Kerentanan dan Serangan 7) Access Control 8) Teknologi Keamanan 9) Administrasi dan Operasional Keamanan Informasi 10) Audit 11) Monitoring 12) Incident Response ",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.C.7.a",
+      "label": "English Language",
+      "importance": 3.48,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 4.13,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.A.1.c",
+      "label": "Writing",
+      "importance": 3.38,
+      "status": "Partial",
+      "ci": 0.5,
+      "current": 3.0,
+      "required": 4.0,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "COM60016-1",
+          "courseName": "Pengantar Keilmuan Komputer",
+          "elementId": "2.A.1.c",
+          "elementLabel": "Writing",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 50,
+          "quote": "Mahasiswa mampu menjelaskan berbagai rumpun keilmuan komputer dalam kaitannya dengan kompetensi dasar lulusan TI dan literasi 4.0 (CPL: CPL-1, IF_CPL_P1)\nMahasiswa mampu menjelaskan beberapa topik rumpun ilmu komputer meliputi internet, network, database, pengembangan software maupun security (CPL: ",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "COM60016-1",
+          "courseName": "Pengantar Keilmuan Komputer",
+          "elementId": "2.A.1.c",
+          "elementLabel": "Writing",
+          "score": 0.9,
+          "field": "materi",
+          "page": 50,
+          "quote": "1) Pengenalan keilmuan komputer 2) Literasi 4.0 3) Peran dan profesi dalam keilmuan komputer 4) Kompetensi dan pembelajaran yang dibutuhkan 5) Konsep pemikiran kritis 6) Tren keilmuan dan teknologi dalam keilmuan komputer 7) Etika dalam keilmuan komputer",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "COM60051-1",
+          "courseName": "Metodologi Penelitian &Amp; Penulisan Ilmiah",
+          "elementId": "2.A.1.c",
+          "elementLabel": "Writing",
+          "score": 0.9,
+          "field": "nama",
+          "page": 73,
+          "quote": "Metodologi Penelitian &Amp; Penulisan Ilmiah",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "COM60061-1",
+          "courseName": "Capstone Project",
+          "elementId": "2.A.1.c",
+          "elementLabel": "Writing",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 78,
+          "quote": "Mengidentifikasi dan merumuskan masalah stakeholder/mitra yang relevan dalam bidang studi (CPL: P1)\nMenerapkan teori, konsep, dan metode yang telah dipelajari selama studi dalam konteks praktis atau permasalahan nyata stakeholder/mitra (CPL: P1, KU1, IF_CPL_KK1, IF_CPL_KK2, IF_CPL_KK3)\nMenunjukkan k",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "COM60061-1",
+          "courseName": "Capstone Project",
+          "elementId": "2.A.1.c",
+          "elementLabel": "Writing",
+          "score": 0.9,
+          "field": "materi",
+          "page": 78,
+          "quote": "1) Identifikasi dan Perumusan Masalah 2) Penerapan Teori dan Konsep 3) Keterampilan Teknis 4) Perencanaan dan Manajemen Proyek 5) Implementasi Proyek 6) Dokumentasi dan Presentasi Hasil Proyek",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "MPK60007-1",
+          "courseName": "Bahasa Indonesia",
+          "elementId": "2.A.1.c",
+          "elementLabel": "Writing",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 74,
+          "quote": "Mahasiswa mampu menunjukkan sikap positif dan bangga berbahasa Indonesia (CPL: IF_CPL_S1)\nMahasiswa mampu memahami ragam bahasa serta memilih dan menerapkan ragam bahasa Indonesia dalam forum ilmiah (CPL: IF_CPL_S2)\nMahasiswa mampu menjelaskan ragam, jenis, prinsip, sistematika penulisan karya ilmia",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.C.1.a",
+      "label": "Administration and Management",
+      "importance": 3.2,
+      "status": "Introductory",
+      "ci": 0.25,
+      "current": 3.0,
+      "required": 3.96,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "CIF62122-1",
+          "courseName": "Enterprise Application Integration",
+          "elementId": "2.C.1.a",
+          "elementLabel": "Administration and Management",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 80,
+          "quote": "Memahami karakteristik bisnis modern dan berbagai arsitektur perangkat lunak (CPL: IF_CPL_KU1, IF_CPL_P2)\nMampu menerapkan teori dan strategi pengembangan sistem enterprise dalam studi kasus tertentu (CPL: IF_CPL_KK1, IF_CPL_KU1)",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62122-1",
+          "courseName": "Enterprise Application Integration",
+          "elementId": "2.C.1.a",
+          "elementLabel": "Administration and Management",
+          "score": 0.9,
+          "field": "materi",
+          "page": 80,
+          "quote": "Materi kuliah mencakup: -- pengenalan, karakteristik, dan peran aplikasi ini dalam bisnis modern, -- pengenalan jenis arsitektur perangkat lunak seperti monolitik, SOA, dan microservices. -- Kuliah ini juga membahas platform dan teknologi yang digunakan, prinsip desain dan pengembangan perangkat lun",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "COM60052-1",
+          "courseName": "Etika Profesi",
+          "elementId": "2.C.1.a",
+          "elementLabel": "Administration and Management",
+          "score": 0.9,
+          "field": "materi",
+          "page": 62,
+          "quote": "1) Tinjauan umum etika 2) Sejarah perkembangan etika computer 3) Konsep Pekerjaan dan profesi 4) Profesi TIK 5) Profesi Keguruan bidang TIK 6) Peningkatan profesionalisme 7) Organisasi dan Kode etik profesi TIK 8) Kebijakan Privasi dan data Pribadi 9) Cybercrime 10) Etika Bisnis dan E-Commerce 11) U",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "UBU60003-1",
+          "courseName": "Kewirausahaan",
+          "elementId": "2.C.1.a",
+          "elementLabel": "Administration and Management",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 69,
+          "quote": "Mahasiswa dapat mengetahui dan mengenal aspek konsep tekno entrepreneurship orientasi nilai dan orientasi tujuan dengan mengenali entrepreneurship SME maupun IDE. (CPL: F_CPL_S1, IF_CPL_S2, IF_CPL_P1)\nMahasiswa dapat menginternalisasi nilai dan sikap yang terkandung dalam entrepreneurship, seperti e",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "UBU60003-1",
+          "courseName": "Kewirausahaan",
+          "elementId": "2.C.1.a",
+          "elementLabel": "Administration and Management",
+          "score": 0.9,
+          "field": "materi",
+          "page": 69,
+          "quote": "Materi Pembelajaran / Pokok Bahasan pada mata kuliah ini terdiri dari 1) Pembentukan tim dan pembentukan budaya kreatif 2) Innvation Driven Entrepreneurship vs Small Medium Entrepreneurship 3) Market Segmentation 4) Pemahaman terkait market research dan Total Addressable Market (TAM) & Sensitivity A",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.A.2.c",
+      "label": "Learning Strategies",
+      "importance": 3.12,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 3.0,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.B.1.a",
+      "label": "Social Perceptiveness",
+      "importance": 3.12,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 3.12,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.B.1.b",
+      "label": "Coordination",
+      "importance": 3.12,
+      "status": "Partial",
+      "ci": 0.5,
+      "current": 3.0,
+      "required": 3.25,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "CIF61347-1",
+          "courseName": "Penerapan Kecerdasan Artifisial",
+          "elementId": "2.B.1.b",
+          "elementLabel": "Coordination",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 99,
+          "quote": "Mahasiswa mampu menjelaskan konsep dasar dan teknik-teknik AI yang diterapkan dalam berbagai bidang seperti kesehatan, agrikultur, transportasi, biologi, ilmu sains, dan jaringan komputer. (CPL: IF_CPL_S2, IF_CPL_P2)\nMahasiswa mampu menganalisis manfaat yang diperoleh dan tantangan yang dihadapi dal",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF61347-1",
+          "courseName": "Penerapan Kecerdasan Artifisial",
+          "elementId": "2.B.1.b",
+          "elementLabel": "Coordination",
+          "score": 0.9,
+          "field": "materi",
+          "page": 99,
+          "quote": "1. Konsep dasar AI dan teknik yang digunakan dalam analisis citra medis di bidang kesehatan. 2. Teknik pemantauan tanaman dan prediksi hasil panen menggunakan AI di bidang agrikultur. 3. Penerapan kendaraan otonom dalam manajemen lalu lintas di bidang transportasi. 4. Analisis genomik dan prediksi i",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62232-1",
+          "courseName": "Arsitektur Jaringan Moderen",
+          "elementId": "2.B.1.b",
+          "elementLabel": "Coordination",
+          "score": 0.9,
+          "field": "materi",
+          "page": 87,
+          "quote": "Pokok Bahasan dalam perkuliahan terdiri dari: 1) Pengantar Arsitektur Jaringan Modern 2) Aspek-aspek Jaringan Terprogram 3) Software Defined Networking (SDN) 4) Network Function Virtualization (NFV) 5) Segment Routing (SRv6) 6) AI-Native Networking 7) Perancangan Aplikasi Jaringan Terprogram 8) Proy",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62345-1",
+          "courseName": "Rekayasa Data dan Visualisasi",
+          "elementId": "2.B.1.b",
+          "elementLabel": "Coordination",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 98,
+          "quote": "Memahami dan mampu menggunakan alat-alat pengolahan data (seperti Apache Spark, Hadoop, dsb), teknil ETL (Extract, Transform, Load). (CPL: IF_CPL_S2, IF_CPL_KK1)\nMemahmai dan mampu menggunakan pemrograman untuk Data Engineering (CPL: IF_CPL_KK1, IF_CPL_KK2)\nMemahami prinsip-prinsip desain visual, te",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "COM60061-1",
+          "courseName": "Capstone Project",
+          "elementId": "2.B.1.b",
+          "elementLabel": "Coordination",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 78,
+          "quote": "Mengidentifikasi dan merumuskan masalah stakeholder/mitra yang relevan dalam bidang studi (CPL: P1)\nMenerapkan teori, konsep, dan metode yang telah dipelajari selama studi dalam konteks praktis atau permasalahan nyata stakeholder/mitra (CPL: P1, KU1, IF_CPL_KK1, IF_CPL_KK2, IF_CPL_KK3)\nMenunjukkan k",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "COM60061-1",
+          "courseName": "Capstone Project",
+          "elementId": "2.B.1.b",
+          "elementLabel": "Coordination",
+          "score": 0.9,
+          "field": "materi",
+          "page": 78,
+          "quote": "1) Identifikasi dan Perumusan Masalah 2) Penerapan Teori dan Konsep 3) Keterampilan Teknis 4) Perencanaan dan Manajemen Proyek 5) Implementasi Proyek 6) Dokumentasi dan Presentasi Hasil Proyek",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "MPK60003-1",
+          "courseName": "Agama Kristen",
+          "elementId": "2.B.1.b",
+          "elementLabel": "Coordination",
+          "score": 0.9,
+          "field": "materi",
+          "page": 56,
+          "quote": "1) Pendahuluan: Urgensi Agama Kristen di Perguruan Tinggi 2) Teologi Proper/Allah 3) Manusia Ciptaan Tuhan 4) Dosa/Hamartiologi 5) Etika dan Moral Kristen 6) Ilmu Pengetahuan & Teknologi 7) Kerukunan Antar Umat Beragama 8) Hukum 9) Politik 10) Kepemimpinan Kristen 11) Gereja/Ekklesiologi 12) Korupsi",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "MPK60006-1",
+          "courseName": "Kewarganegaraan",
+          "elementId": "2.B.1.b",
+          "elementLabel": "Coordination",
+          "score": 0.9,
+          "field": "materi",
+          "page": 67,
+          "quote": "1)Negara dan Warga Negara 2)Konstitusi dan UUD NRI Tahun 1945 3)Identitas Nasional 4)Demokrasi 5)Hak Asasi Manusia 6)Geopolitik 7)Geostrategi 8)Proyek",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.B.5.a",
+      "label": "Time Management",
+      "importance": 3.12,
+      "status": "Partial",
+      "ci": 0.5,
+      "current": 3.0,
+      "required": 3.38,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "CIF61347-1",
+          "courseName": "Penerapan Kecerdasan Artifisial",
+          "elementId": "2.B.5.a",
+          "elementLabel": "Time Management",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 99,
+          "quote": "Mahasiswa mampu menjelaskan konsep dasar dan teknik-teknik AI yang diterapkan dalam berbagai bidang seperti kesehatan, agrikultur, transportasi, biologi, ilmu sains, dan jaringan komputer. (CPL: IF_CPL_S2, IF_CPL_P2)\nMahasiswa mampu menganalisis manfaat yang diperoleh dan tantangan yang dihadapi dal",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF61347-1",
+          "courseName": "Penerapan Kecerdasan Artifisial",
+          "elementId": "2.B.5.a",
+          "elementLabel": "Time Management",
+          "score": 0.9,
+          "field": "materi",
+          "page": 99,
+          "quote": "1. Konsep dasar AI dan teknik yang digunakan dalam analisis citra medis di bidang kesehatan. 2. Teknik pemantauan tanaman dan prediksi hasil panen menggunakan AI di bidang agrikultur. 3. Penerapan kendaraan otonom dalam manajemen lalu lintas di bidang transportasi. 4. Analisis genomik dan prediksi i",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62232-1",
+          "courseName": "Arsitektur Jaringan Moderen",
+          "elementId": "2.B.5.a",
+          "elementLabel": "Time Management",
+          "score": 0.9,
+          "field": "materi",
+          "page": 87,
+          "quote": "Pokok Bahasan dalam perkuliahan terdiri dari: 1) Pengantar Arsitektur Jaringan Modern 2) Aspek-aspek Jaringan Terprogram 3) Software Defined Networking (SDN) 4) Network Function Virtualization (NFV) 5) Segment Routing (SRv6) 6) AI-Native Networking 7) Perancangan Aplikasi Jaringan Terprogram 8) Proy",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62345-1",
+          "courseName": "Rekayasa Data dan Visualisasi",
+          "elementId": "2.B.5.a",
+          "elementLabel": "Time Management",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 98,
+          "quote": "Memahami dan mampu menggunakan alat-alat pengolahan data (seperti Apache Spark, Hadoop, dsb), teknil ETL (Extract, Transform, Load). (CPL: IF_CPL_S2, IF_CPL_KK1)\nMemahmai dan mampu menggunakan pemrograman untuk Data Engineering (CPL: IF_CPL_KK1, IF_CPL_KK2)\nMemahami prinsip-prinsip desain visual, te",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "COM60061-1",
+          "courseName": "Capstone Project",
+          "elementId": "2.B.5.a",
+          "elementLabel": "Time Management",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 78,
+          "quote": "Mengidentifikasi dan merumuskan masalah stakeholder/mitra yang relevan dalam bidang studi (CPL: P1)\nMenerapkan teori, konsep, dan metode yang telah dipelajari selama studi dalam konteks praktis atau permasalahan nyata stakeholder/mitra (CPL: P1, KU1, IF_CPL_KK1, IF_CPL_KK2, IF_CPL_KK3)\nMenunjukkan k",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "COM60061-1",
+          "courseName": "Capstone Project",
+          "elementId": "2.B.5.a",
+          "elementLabel": "Time Management",
+          "score": 0.9,
+          "field": "materi",
+          "page": 78,
+          "quote": "1) Identifikasi dan Perumusan Masalah 2) Penerapan Teori dan Konsep 3) Keterampilan Teknis 4) Perencanaan dan Manajemen Proyek 5) Implementasi Proyek 6) Dokumentasi dan Presentasi Hasil Proyek",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "MPK60006-1",
+          "courseName": "Kewarganegaraan",
+          "elementId": "2.B.5.a",
+          "elementLabel": "Time Management",
+          "score": 0.9,
+          "field": "materi",
+          "page": 67,
+          "quote": "1)Negara dan Warga Negara 2)Konstitusi dan UUD NRI Tahun 1945 3)Identitas Nasional 4)Demokrasi 5)Hak Asasi Manusia 6)Geopolitik 7)Geostrategi 8)Proyek",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.B.1.f",
+      "label": "Service Orientation",
+      "importance": 3.0,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 3.0,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.B.3.a",
+      "label": "Operations Analysis",
+      "importance": 3.0,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 3.75,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.B.3.g",
+      "label": "Operations Monitoring",
+      "importance": 3.0,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 3.12,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.C.6",
+      "label": "Education and Training",
+      "importance": 2.99,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 4.0,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.C.9.a",
+      "label": "Telecommunications",
+      "importance": 2.97,
+      "status": "Partial",
+      "ci": 0.5,
+      "current": 3.0,
+      "required": 3.02,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "CIF61230-1",
+          "courseName": "Jaringan Komputer Lanjut",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "nama",
+          "page": 86,
+          "quote": "Jaringan Komputer Lanjut",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF61230-1",
+          "courseName": "Jaringan Komputer Lanjut",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 86,
+          "quote": "Memahami Arsitektur Internet dan Prinsip Dasar Routing dan Switching (CPL: IF_CPL_S2, IF_CPL_P2, IF_CPL_KU1)\nMenguasai manajemen IP Address dan VLAN (CPL: IF_CPL_S2, IF_CPL_P2, IF_CPL_KU1)\nMampu mengimplementasikan protokol routing Intra dan Inter AS (CPL: IF_CPL_S2, IF_CPL_P2, IF_CPL_KU1, CPL-3IF_C",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF61236-1",
+          "courseName": "Keamanan Jaringan",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "nama",
+          "page": 90,
+          "quote": "Keamanan Jaringan",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF61236-1",
+          "courseName": "Keamanan Jaringan",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "materi",
+          "page": 90,
+          "quote": "1) Pengantar Keamanan Jaringan 2) Malicious Software, 3) Symmetric Encryption, 4) Public-Key Cryptography, 5) Transport-Level Security, 6) Wireless Network Security, 7) IP Security, 8) Firewalls, 9) Intrusion Detection System (IDS), 10) Intrusion Prevention System (IPS), dan 11) Virtual Private Netw",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF61347-1",
+          "courseName": "Penerapan Kecerdasan Artifisial",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 99,
+          "quote": "Mahasiswa mampu menjelaskan konsep dasar dan teknik-teknik AI yang diterapkan dalam berbagai bidang seperti kesehatan, agrikultur, transportasi, biologi, ilmu sains, dan jaringan komputer. (CPL: IF_CPL_S2, IF_CPL_P2)\nMahasiswa mampu menganalisis manfaat yang diperoleh dan tantangan yang dihadapi dal",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF61347-1",
+          "courseName": "Penerapan Kecerdasan Artifisial",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "materi",
+          "page": 99,
+          "quote": "1. Konsep dasar AI dan teknik yang digunakan dalam analisis citra medis di bidang kesehatan. 2. Teknik pemantauan tanaman dan prediksi hasil panen menggunakan AI di bidang agrikultur. 3. Penerapan kendaraan otonom dalam manajemen lalu lintas di bidang transportasi. 4. Analisis genomik dan prediksi i",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62231-1",
+          "courseName": "Penyediaan dan Otomasi Layanan",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 87,
+          "quote": "Memahami infrastruktur jaringan dan layanan (CPL: IF_CPL_P2, )\nMenguasai teknik dan alat otomasi infrastruktur komputasi (CPL: IF_CPL_P2, IF_CPL_KU1, CPL-3IF_CPL_KK2)\nMengelola dan Mengoptimalkan Sumber Daya Komputasi secara Otomatis (CPL: IF_CPL_P2, IF_CPL_KU1, CPL-3IF_CPL_KK2)\nMengintegrasikan CI/",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62232-1",
+          "courseName": "Arsitektur Jaringan Moderen",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "nama",
+          "page": 87,
+          "quote": "Arsitektur Jaringan Moderen",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62232-1",
+          "courseName": "Arsitektur Jaringan Moderen",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 87,
+          "quote": "Memahami kebutuhan dan konsep dasar arsitektur jaringan modern (CPL: IF_CPL_P2, IF_CPL_KU1 )\nMemahami aspek-aspek jaringan terprogram dalam arsitektur jaringan modern (CPL: IF_CPL_P2, IF_CPL_KU1) 80",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62232-1",
+          "courseName": "Arsitektur Jaringan Moderen",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "materi",
+          "page": 87,
+          "quote": "Pokok Bahasan dalam perkuliahan terdiri dari: 1) Pengantar Arsitektur Jaringan Modern 2) Aspek-aspek Jaringan Terprogram 3) Software Defined Networking (SDN) 4) Network Function Virtualization (NFV) 5) Segment Routing (SRv6) 6) AI-Native Networking 7) Perancangan Aplikasi Jaringan Terprogram 8) Proy",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62234-1",
+          "courseName": "Jaringan Sensor Nirkabel",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "nama",
+          "page": 89,
+          "quote": "Jaringan Sensor Nirkabel",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62234-1",
+          "courseName": "Jaringan Sensor Nirkabel",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 89,
+          "quote": "Mahasiswa mampu memahami konsep dasar, sejarah, dan perkembangan jaringan sensor nirkabel, serta mengenali berbagai komponen dan arsitektur jaringan. (CPL: IF_CPL_S2, IF_CPL_P1, IF_CPL_P2)\nMahasiswa mampu memahami dan menganalisis berbagai protokol komunikasi dan arsitektur jaringan yang digunakan d",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62234-1",
+          "courseName": "Jaringan Sensor Nirkabel",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "materi",
+          "page": 89,
+          "quote": "1) Pengantar Jaringan Sensor Nirkabel 2) Sensor, Aktuator, dan Pengolahan Data 3) Jaringan Ad-Hoc dan Protokol Routing 4) Manajemen Sumber Daya dan Analisis Kinerja 5) WSN, Internet of Things dan Trend Teknologi",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF63207-1",
+          "courseName": "Jaringan Komputer",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "nama",
+          "page": 64,
+          "quote": "Jaringan Komputer",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF63207-1",
+          "courseName": "Jaringan Komputer",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 64,
+          "quote": "Mahasiswa mampu memahami struktur organisasi Internet dan terminologi jaringan yang sesuai, serta menjelaskan elemen-elemen penting dalam arsitektur jaringan, termasuk Edges dan Core. (CPL: IF_CPL_S2, IF_CPL_P1)\nMahasiswa mampu memahami prinsip-prinsip penamaan, alamat, dan lokasi sumber daya dalam ",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF63207-1",
+          "courseName": "Jaringan Komputer",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "materi",
+          "page": 64,
+          "quote": "1) Internet dan Jaringan Komputer 2) Lapisan Aplikasi 3) Lapisan Transport 4) Lapisan Network 5) Lapisan Link 6) Local Area Network (LAN) 7) Konsep Dasar Keamanan Jaringan",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF65217-1",
+          "courseName": "Jaringan Nirkabel",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "nama",
+          "page": 76,
+          "quote": "Jaringan Nirkabel",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF65217-1",
+          "courseName": "Jaringan Nirkabel",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 76,
+          "quote": "Menjelaskan prinsip dasar jaringan nirkabel termasuk transmisi dan propagasi, modulasi dan multiplexing, multi access, media komunikasi, dan protokol MAC. (CPL: IF_CPL_S2, IF_CPL_P1, IF_CPL_P2)\nMemahami mekanisme komunikasi dan berbagai aspek teknis jaringan nirkabel seperti encoding, framing, dan d",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF65217-1",
+          "courseName": "Jaringan Nirkabel",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "materi",
+          "page": 76,
+          "quote": "1) Prinsip Dasar Komunikasi Nirkabel 2) Teknologi Jaringan Seluler 3) Wireless WAN 4) Teknologi Jaringan WiFi 5) Wireless PAN 6) Teknologi Bluetooth, ZigBee, dan WPAN lain 7) Teknologi Nirkabel saat ini: WSN dan IoT",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF65318-1",
+          "courseName": "Jaringan Saraf Tiruan",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "nama",
+          "page": 77,
+          "quote": "Jaringan Saraf Tiruan",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF65318-1",
+          "courseName": "Jaringan Saraf Tiruan",
+          "elementId": "2.C.9.a",
+          "elementLabel": "Telecommunications",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 77,
+          "quote": "Mampu memahami konsep jaringan saraf tiruan (CPL: )\nMampu memahami berbagai model dasar di dalam jaringan syaraf tiruan (CPL: )\nMampu mengaplikasikan berbagai model jaringan syaraf tiruan dalam berbagai permasalahan (CPL: )\nMampu mengevaluasi performa berbagai model jaringan syaraf tiruan (CPL: )",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.B.1.e",
+      "label": "Instructing",
+      "importance": 2.88,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 3.62,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.B.5.d",
+      "label": "Management of Personnel Resources",
+      "importance": 2.88,
+      "status": "Partial",
+      "ci": 0.5,
+      "current": 2.0,
+      "required": 3.0,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "COM60061-1",
+          "courseName": "Capstone Project",
+          "elementId": "2.B.5.d",
+          "elementLabel": "Management of Personnel Resources",
+          "score": 0.9,
+          "field": "materi",
+          "page": 78,
+          "quote": "1) Identifikasi dan Perumusan Masalah 2) Penerapan Teori dan Konsep 3) Keterampilan Teknis 4) Perencanaan dan Manajemen Proyek 5) Implementasi Proyek 6) Dokumentasi dan Presentasi Hasil Proyek",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "MPK60003-1",
+          "courseName": "Agama Kristen",
+          "elementId": "2.B.5.d",
+          "elementLabel": "Management of Personnel Resources",
+          "score": 0.9,
+          "field": "materi",
+          "page": 56,
+          "quote": "1) Pendahuluan: Urgensi Agama Kristen di Perguruan Tinggi 2) Teologi Proper/Allah 3) Manusia Ciptaan Tuhan 4) Dosa/Hamartiologi 5) Etika dan Moral Kristen 6) Ilmu Pengetahuan & Teknologi 7) Kerukunan Antar Umat Beragama 8) Hukum 9) Politik 10) Kepemimpinan Kristen 11) Gereja/Ekklesiologi 12) Korupsi",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.B.1.c",
+      "label": "Persuasion",
+      "importance": 2.75,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 3.0,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.C.1.b",
+      "label": "Administrative",
+      "importance": 2.57,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 3.7,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.B.1.d",
+      "label": "Negotiation",
+      "importance": 2.5,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 2.5,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.B.3.h",
+      "label": "Operation and Control",
+      "importance": 2.5,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 2.5,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.C.1.f",
+      "label": "Personnel and Human Resources",
+      "importance": 2.42,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 2.97,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.C.9.b",
+      "label": "Communications and Media",
+      "importance": 2.36,
+      "status": "Partial",
+      "ci": 0.5,
+      "current": 3.0,
+      "required": 2.7,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "CIF62229-1",
+          "courseName": "Sistem Komputasi Terdistribusi",
+          "elementId": "2.C.9.b",
+          "elementLabel": "Communications and Media",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 85,
+          "quote": "Mahasiswa mampu memahami konsep dasar paralelisme dalam program yang sebelumnya berjalan secara sekuensial, prinsip-prinsip aplikasi terdistribusi, serta konsep dasar dan mekanisme kerja teknologi blockchain. (CPL: IF_CPL_P2, IF_CPL_KU1, IF_CPL_KK2)\nMahasiswa mampu menerapkan teknik pemrograman filt",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62229-1",
+          "courseName": "Sistem Komputasi Terdistribusi",
+          "elementId": "2.C.9.b",
+          "elementLabel": "Communications and Media",
+          "score": 0.9,
+          "field": "materi",
+          "page": 85,
+          "quote": "1) Pengenalan konsep dasar komputasi terdistribusi dan paralelisme 2) Konsep dasar aplikasi terdistribusi 3) Teknik Filter/Map/Reduce 4) Arsitektur dan protokol komunikasi pesan 5) Desain Sistem dengan Ketersediaan Tinggi (High Availability) 6) Pemrosesan Data dari Beberapa Sumber 7) Pengenalan Kons",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62234-1",
+          "courseName": "Jaringan Sensor Nirkabel",
+          "elementId": "2.C.9.b",
+          "elementLabel": "Communications and Media",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 89,
+          "quote": "Mahasiswa mampu memahami konsep dasar, sejarah, dan perkembangan jaringan sensor nirkabel, serta mengenali berbagai komponen dan arsitektur jaringan. (CPL: IF_CPL_S2, IF_CPL_P1, IF_CPL_P2)\nMahasiswa mampu memahami dan menganalisis berbagai protokol komunikasi dan arsitektur jaringan yang digunakan d",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF65217-1",
+          "courseName": "Jaringan Nirkabel",
+          "elementId": "2.C.9.b",
+          "elementLabel": "Communications and Media",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 76,
+          "quote": "Menjelaskan prinsip dasar jaringan nirkabel termasuk transmisi dan propagasi, modulasi dan multiplexing, multi access, media komunikasi, dan protokol MAC. (CPL: IF_CPL_S2, IF_CPL_P1, IF_CPL_P2)\nMemahami mekanisme komunikasi dan berbagai aspek teknis jaringan nirkabel seperti encoding, framing, dan d",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF65217-1",
+          "courseName": "Jaringan Nirkabel",
+          "elementId": "2.C.9.b",
+          "elementLabel": "Communications and Media",
+          "score": 0.9,
+          "field": "materi",
+          "page": 76,
+          "quote": "1) Prinsip Dasar Komunikasi Nirkabel 2) Teknologi Jaringan Seluler 3) Wireless WAN 4) Teknologi Jaringan WiFi 5) Wireless PAN 6) Teknologi Bluetooth, ZigBee, dan WPAN lain 7) Teknologi Nirkabel saat ini: WSN dan IoT",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.C.1.c",
+      "label": "Economics and Accounting",
+      "importance": 2.3,
+      "status": "Introductory",
+      "ci": 0.25,
+      "current": 2.0,
+      "required": 2.71,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "MPK60001-1",
+          "courseName": "Agama Islam",
+          "elementId": "2.C.1.c",
+          "elementLabel": "Economics and Accounting",
+          "score": 0.9,
+          "field": "materi",
+          "page": 54,
+          "quote": "1) Pendahuluan: Urgensi Agama Islam di Perguruan Tinggi 2) Integrasi Iman, Islam dan Ihsan dalam Membentuk Manusia Seutuhnya 3) Implementasi Aqidah Islam dalam Mewujudkan Kebahagiaan Dunia dan Akhirat 4) Islam Rahmatan Lil ‘Alamin 5) Peran Masjid dalam Membangun Peradaban Manusia 6) Hukum Islam dala",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "MPK60008-1",
+          "courseName": "Pancasila",
+          "elementId": "2.C.1.c",
+          "elementLabel": "Economics and Accounting",
+          "score": 0.9,
+          "field": "materi",
+          "page": 68,
+          "quote": "1. Pancasila dalam Kajian Sejarah: Era Pra-Kemerdekaan, Era Orde Lama, Era Orde Baru, Era Reformasi. 2. Pancasila sebagai Sistem Filsafat: Pengertian Filsafat Pancasila, Hakikat Sila- Sila Pancasila, Aktualisasi Filsafat Pancasila. 3. Pancasila sebagai Ideologi: Pengertian dan Makna Ideologi, Pancas",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.A.1.f",
+      "label": "Science",
+      "importance": 2.25,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 1.88,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.B.3.c",
+      "label": "Equipment Selection",
+      "importance": 2.25,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 2.38,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.C.8.a",
+      "label": "Public Safety and Security",
+      "importance": 2.24,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 1.71,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.B.5.b",
+      "label": "Management of Financial Resources",
+      "importance": 2.12,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 2.0,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.C.1.d",
+      "label": "Sales and Marketing",
+      "importance": 2.08,
+      "status": "Introductory",
+      "ci": 0.25,
+      "current": 3.0,
+      "required": 2.13,
+      "critical": false,
+      "evidence": [
+        {
+          "courseId": "CIF62122-1",
+          "courseName": "Enterprise Application Integration",
+          "elementId": "2.C.1.d",
+          "elementLabel": "Sales and Marketing",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 80,
+          "quote": "Memahami karakteristik bisnis modern dan berbagai arsitektur perangkat lunak (CPL: IF_CPL_KU1, IF_CPL_P2)\nMampu menerapkan teori dan strategi pengembangan sistem enterprise dalam studi kasus tertentu (CPL: IF_CPL_KK1, IF_CPL_KU1)",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "CIF62122-1",
+          "courseName": "Enterprise Application Integration",
+          "elementId": "2.C.1.d",
+          "elementLabel": "Sales and Marketing",
+          "score": 0.9,
+          "field": "materi",
+          "page": 80,
+          "quote": "Materi kuliah mencakup: -- pengenalan, karakteristik, dan peran aplikasi ini dalam bisnis modern, -- pengenalan jenis arsitektur perangkat lunak seperti monolitik, SOA, dan microservices. -- Kuliah ini juga membahas platform dan teknologi yang digunakan, prinsip desain dan pengembangan perangkat lun",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "COM60052-1",
+          "courseName": "Etika Profesi",
+          "elementId": "2.C.1.d",
+          "elementLabel": "Sales and Marketing",
+          "score": 0.9,
+          "field": "materi",
+          "page": 62,
+          "quote": "1) Tinjauan umum etika 2) Sejarah perkembangan etika computer 3) Konsep Pekerjaan dan profesi 4) Profesi TIK 5) Profesi Keguruan bidang TIK 6) Peningkatan profesionalisme 7) Organisasi dan Kode etik profesi TIK 8) Kebijakan Privasi dan data Pribadi 9) Cybercrime 10) Etika Bisnis dan E-Commerce 11) U",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "UBU60003-1",
+          "courseName": "Kewirausahaan",
+          "elementId": "2.C.1.d",
+          "elementLabel": "Sales and Marketing",
+          "score": 0.9,
+          "field": "cpmk",
+          "page": 69,
+          "quote": "Mahasiswa dapat mengetahui dan mengenal aspek konsep tekno entrepreneurship orientasi nilai dan orientasi tujuan dengan mengenali entrepreneurship SME maupun IDE. (CPL: F_CPL_S1, IF_CPL_S2, IF_CPL_P1)\nMahasiswa dapat menginternalisasi nilai dan sikap yang terkandung dalam entrepreneurship, seperti e",
+          "status": "Accepted"
+        },
+        {
+          "courseId": "UBU60003-1",
+          "courseName": "Kewirausahaan",
+          "elementId": "2.C.1.d",
+          "elementLabel": "Sales and Marketing",
+          "score": 0.9,
+          "field": "materi",
+          "page": 69,
+          "quote": "Materi Pembelajaran / Pokok Bahasan pada mata kuliah ini terdiri dari 1) Pembentukan tim dan pembentukan budaya kreatif 2) Innvation Driven Entrepreneurship vs Small Medium Entrepreneurship 3) Market Segmentation 4) Pemahaman terkait market research dan Total Addressable Market (TAM) & Sensitivity A",
+          "status": "Accepted"
+        }
+      ]
+    },
+    {
+      "elementId": "2.B.5.c",
+      "label": "Management of Material Resources",
+      "importance": 2.0,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 1.75,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.B.3.j",
+      "label": "Equipment Maintenance",
+      "importance": 1.88,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 1.0,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.B.3.l",
+      "label": "Repairing",
+      "importance": 1.88,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 1.25,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.C.2.a",
+      "label": "Production and Processing",
+      "importance": 1.73,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 1.3,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.B.3.d",
+      "label": "Installation",
+      "importance": 1.62,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 0.75,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.C.3.e",
+      "label": "Mechanical",
+      "importance": 1.57,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 1.25,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.C.4.g",
+      "label": "Geography",
+      "importance": 1.54,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 1.65,
+      "critical": false,
+      "evidence": []
+    },
+    {
+      "elementId": "2.C.4.e",
+      "label": "Psychology",
+      "importance": 1.42,
+      "status": "NotCovered",
+      "ci": 0.0,
+      "current": 0.0,
+      "required": 0.68,
+      "critical": false,
+      "evidence": []
+    }
+  ],
+  "assessments": [
+    {
+      "elementId": "2.A.1.a",
+      "label": "Reading Comprehension",
+      "status": "Introductory",
+      "ci": 0.25,
+      "importance": 3.88,
+      "current": 3.0,
+      "required": 4.5
+    },
+    {
+      "elementId": "2.A.1.b",
+      "label": "Active Listening",
+      "status": "Partial",
+      "ci": 0.5,
+      "importance": 3.75,
+      "current": 3.0,
+      "required": 4.0
+    },
+    {
+      "elementId": "2.A.1.c",
+      "label": "Writing",
+      "status": "Partial",
+      "ci": 0.5,
+      "importance": 3.38,
+      "current": 3.0,
+      "required": 4.0
+    },
+    {
+      "elementId": "2.A.1.d",
+      "label": "Speaking",
+      "status": "Substantial",
+      "ci": 0.75,
+      "importance": 4.0,
+      "current": 3.0,
+      "required": 4.0
+    },
+    {
+      "elementId": "2.A.1.e",
+      "label": "Mathematics",
+      "status": "Substantial",
+      "ci": 0.75,
+      "importance": 3.0,
+      "current": 3.0,
+      "required": 3.38
+    },
+    {
+      "elementId": "2.A.1.f",
+      "label": "Science",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 2.25,
+      "current": 0.0,
+      "required": 1.88
+    },
+    {
+      "elementId": "2.A.2.a",
+      "label": "Critical Thinking",
+      "status": "Substantial",
+      "ci": 0.75,
+      "importance": 3.75,
+      "current": 3.0,
+      "required": 4.0
+    },
+    {
+      "elementId": "2.A.2.b",
+      "label": "Active Learning",
+      "status": "Introductory",
+      "ci": 0.25,
+      "importance": 3.62,
+      "current": 3.0,
+      "required": 4.0
+    },
+    {
+      "elementId": "2.A.2.c",
+      "label": "Learning Strategies",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 3.12,
+      "current": 0.0,
+      "required": 3.0
+    },
+    {
+      "elementId": "2.A.2.d",
+      "label": "Monitoring",
+      "status": "Substantial",
+      "ci": 0.75,
+      "importance": 3.38,
+      "current": 3.0,
+      "required": 4.0
+    },
+    {
+      "elementId": "2.B.1.a",
+      "label": "Social Perceptiveness",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 3.12,
+      "current": 0.0,
+      "required": 3.12
+    },
+    {
+      "elementId": "2.B.1.b",
+      "label": "Coordination",
+      "status": "Partial",
+      "ci": 0.5,
+      "importance": 3.12,
+      "current": 3.0,
+      "required": 3.25
+    },
+    {
+      "elementId": "2.B.1.c",
+      "label": "Persuasion",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 2.75,
+      "current": 0.0,
+      "required": 3.0
+    },
+    {
+      "elementId": "2.B.1.d",
+      "label": "Negotiation",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 2.5,
+      "current": 0.0,
+      "required": 2.5
+    },
+    {
+      "elementId": "2.B.1.e",
+      "label": "Instructing",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 2.88,
+      "current": 0.0,
+      "required": 3.62
+    },
+    {
+      "elementId": "2.B.1.f",
+      "label": "Service Orientation",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 3.0,
+      "current": 0.0,
+      "required": 3.0
+    },
+    {
+      "elementId": "2.B.2.i",
+      "label": "Complex Problem Solving",
+      "status": "Substantial",
+      "ci": 0.75,
+      "importance": 3.38,
+      "current": 3.0,
+      "required": 4.0
+    },
+    {
+      "elementId": "2.B.3.a",
+      "label": "Operations Analysis",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 3.0,
+      "current": 0.0,
+      "required": 3.75
+    },
+    {
+      "elementId": "2.B.3.b",
+      "label": "Technology Design",
+      "status": "Substantial",
+      "ci": 0.75,
+      "importance": 2.88,
+      "current": 3.0,
+      "required": 3.12
+    },
+    {
+      "elementId": "2.B.3.c",
+      "label": "Equipment Selection",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 2.25,
+      "current": 0.0,
+      "required": 2.38
+    },
+    {
+      "elementId": "2.B.3.d",
+      "label": "Installation",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.62,
+      "current": 0.0,
+      "required": 0.75
+    },
+    {
+      "elementId": "2.B.3.e",
+      "label": "Programming",
+      "status": "Substantial",
+      "ci": 0.75,
+      "importance": 3.25,
+      "current": 3.0,
+      "required": 4.0
+    },
+    {
+      "elementId": "2.B.3.g",
+      "label": "Operations Monitoring",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 3.0,
+      "current": 0.0,
+      "required": 3.12
+    },
+    {
+      "elementId": "2.B.3.h",
+      "label": "Operation and Control",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 2.5,
+      "current": 0.0,
+      "required": 2.5
+    },
+    {
+      "elementId": "2.B.3.j",
+      "label": "Equipment Maintenance",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.88,
+      "current": 0.0,
+      "required": 1.0
+    },
+    {
+      "elementId": "2.B.3.k",
+      "label": "Troubleshooting",
+      "status": "Substantial",
+      "ci": 0.75,
+      "importance": 3.12,
+      "current": 3.0,
+      "required": 3.88
+    },
+    {
+      "elementId": "2.B.3.l",
+      "label": "Repairing",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.88,
+      "current": 0.0,
+      "required": 1.25
+    },
+    {
+      "elementId": "2.B.3.m",
+      "label": "Quality Control Analysis",
+      "status": "Substantial",
+      "ci": 0.75,
+      "importance": 3.0,
+      "current": 3.0,
+      "required": 3.5
+    },
+    {
+      "elementId": "2.B.4.e",
+      "label": "Judgment and Decision Making",
+      "status": "Partial",
+      "ci": 0.5,
+      "importance": 3.62,
+      "current": 3.0,
+      "required": 4.12
+    },
+    {
+      "elementId": "2.B.4.g",
+      "label": "Systems Analysis",
+      "status": "Substantial",
+      "ci": 0.75,
+      "importance": 3.75,
+      "current": 3.0,
+      "required": 4.0
+    },
+    {
+      "elementId": "2.B.4.h",
+      "label": "Systems Evaluation",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 3.75,
+      "current": 0.0,
+      "required": 4.12
+    },
+    {
+      "elementId": "2.B.5.a",
+      "label": "Time Management",
+      "status": "Partial",
+      "ci": 0.5,
+      "importance": 3.12,
+      "current": 3.0,
+      "required": 3.38
+    },
+    {
+      "elementId": "2.B.5.b",
+      "label": "Management of Financial Resources",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 2.12,
+      "current": 0.0,
+      "required": 2.0
+    },
+    {
+      "elementId": "2.B.5.c",
+      "label": "Management of Material Resources",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 2.0,
+      "current": 0.0,
+      "required": 1.75
+    },
+    {
+      "elementId": "2.B.5.d",
+      "label": "Management of Personnel Resources",
+      "status": "Partial",
+      "ci": 0.5,
+      "importance": 2.88,
+      "current": 2.0,
+      "required": 3.0
+    },
+    {
+      "elementId": "2.C.1.a",
+      "label": "Administration and Management",
+      "status": "Introductory",
+      "ci": 0.25,
+      "importance": 3.2,
+      "current": 3.0,
+      "required": 3.96
+    },
+    {
+      "elementId": "2.C.1.b",
+      "label": "Administrative",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 2.57,
+      "current": 0.0,
+      "required": 3.7
+    },
+    {
+      "elementId": "2.C.1.c",
+      "label": "Economics and Accounting",
+      "status": "Introductory",
+      "ci": 0.25,
+      "importance": 2.3,
+      "current": 2.0,
+      "required": 2.71
+    },
+    {
+      "elementId": "2.C.1.d",
+      "label": "Sales and Marketing",
+      "status": "Introductory",
+      "ci": 0.25,
+      "importance": 2.08,
+      "current": 3.0,
+      "required": 2.13
+    },
+    {
+      "elementId": "2.C.1.e",
+      "label": "Customer and Personal Service",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 3.7,
+      "current": 0.0,
+      "required": 3.92
+    },
+    {
+      "elementId": "2.C.1.f",
+      "label": "Personnel and Human Resources",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 2.42,
+      "current": 0.0,
+      "required": 2.97
+    },
+    {
+      "elementId": "2.C.10",
+      "label": "Transportation",
+      "status": "Introductory",
+      "ci": 0.25,
+      "importance": 1.31,
+      "current": 2.0,
+      "required": 0.74
+    },
+    {
+      "elementId": "2.C.2.a",
+      "label": "Production and Processing",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.73,
+      "current": 0.0,
+      "required": 1.3
+    },
+    {
+      "elementId": "2.C.2.b",
+      "label": "Food Production",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.0,
+      "current": 0.0,
+      "required": 0.0
+    },
+    {
+      "elementId": "2.C.3.a",
+      "label": "Computers and Electronics",
+      "status": "Substantial",
+      "ci": 0.75,
+      "importance": 4.63,
+      "current": 3.0,
+      "required": 6.0
+    },
+    {
+      "elementId": "2.C.3.b",
+      "label": "Engineering and Technology",
+      "status": "FullyCovered",
+      "ci": 1.0,
+      "importance": 2.7,
+      "current": 3.0,
+      "required": 2.91
+    },
+    {
+      "elementId": "2.C.3.c",
+      "label": "Design",
+      "status": "FullyCovered",
+      "ci": 1.0,
+      "importance": 2.12,
+      "current": 3.0,
+      "required": 2.17
+    },
+    {
+      "elementId": "2.C.3.d",
+      "label": "Building and Construction",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.13,
+      "current": 0.0,
+      "required": 0.31
+    },
+    {
+      "elementId": "2.C.3.e",
+      "label": "Mechanical",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.57,
+      "current": 0.0,
+      "required": 1.25
+    },
+    {
+      "elementId": "2.C.4.a",
+      "label": "Mathematics",
+      "status": "Substantial",
+      "ci": 0.75,
+      "importance": 3.25,
+      "current": 3.0,
+      "required": 3.76
+    },
+    {
+      "elementId": "2.C.4.b",
+      "label": "Physics",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.29,
+      "current": 0.0,
+      "required": 0.52
+    },
+    {
+      "elementId": "2.C.4.c",
+      "label": "Chemistry",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.19,
+      "current": 0.0,
+      "required": 0.56
+    },
+    {
+      "elementId": "2.C.4.d",
+      "label": "Biology",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.16,
+      "current": 0.0,
+      "required": 0.33
+    },
+    {
+      "elementId": "2.C.4.e",
+      "label": "Psychology",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.42,
+      "current": 0.0,
+      "required": 0.68
+    },
+    {
+      "elementId": "2.C.4.f",
+      "label": "Sociology and Anthropology",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.33,
+      "current": 0.0,
+      "required": 0.68
+    },
+    {
+      "elementId": "2.C.4.g",
+      "label": "Geography",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.54,
+      "current": 0.0,
+      "required": 1.65
+    },
+    {
+      "elementId": "2.C.5.a",
+      "label": "Medicine and Dentistry",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.18,
+      "current": 0.0,
+      "required": 0.36
+    },
+    {
+      "elementId": "2.C.5.b",
+      "label": "Therapy and Counseling",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.22,
+      "current": 0.0,
+      "required": 0.42
+    },
+    {
+      "elementId": "2.C.6",
+      "label": "Education and Training",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 2.99,
+      "current": 0.0,
+      "required": 4.0
+    },
+    {
+      "elementId": "2.C.7.a",
+      "label": "English Language",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 3.48,
+      "current": 0.0,
+      "required": 4.13
+    },
+    {
+      "elementId": "2.C.7.b",
+      "label": "Foreign Language",
+      "status": "Introductory",
+      "ci": 0.25,
+      "importance": 1.01,
+      "current": 2.0,
+      "required": 0.01
+    },
+    {
+      "elementId": "2.C.7.c",
+      "label": "Fine Arts",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.0,
+      "current": 0.0,
+      "required": 0.0
+    },
+    {
+      "elementId": "2.C.7.d",
+      "label": "History and Archeology",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.2,
+      "current": 0.0,
+      "required": 0.55
+    },
+    {
+      "elementId": "2.C.7.e",
+      "label": "Philosophy and Theology",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 1.26,
+      "current": 0.0,
+      "required": 0.64
+    },
+    {
+      "elementId": "2.C.8.a",
+      "label": "Public Safety and Security",
+      "status": "NotCovered",
+      "ci": 0.0,
+      "importance": 2.24,
+      "current": 0.0,
+      "required": 1.71
+    },
+    {
+      "elementId": "2.C.8.b",
+      "label": "Law and Government",
+      "status": "FullyCovered",
+      "ci": 1.0,
+      "importance": 2.29,
+      "current": 3.0,
+      "required": 2.15
+    },
+    {
+      "elementId": "2.C.9.a",
+      "label": "Telecommunications",
+      "status": "Partial",
+      "ci": 0.5,
+      "importance": 2.97,
+      "current": 3.0,
+      "required": 3.02
+    },
+    {
+      "elementId": "2.C.9.b",
+      "label": "Communications and Media",
+      "status": "Partial",
+      "ci": 0.5,
+      "importance": 2.36,
+      "current": 3.0,
+      "required": 2.7
+    }
+  ],
+  "warnings": [
+    "Pemetaan bukti belum divalidasi penuh; status Accepted berasal dari usulan otomatis."
+  ],
+  "markers": {},
+  "report": "# Laporan Evaluasi Kurikulum — Computer Systems Analysts\n\n- Program: **tif2024.pdf**\n- Profil: **ProfilInformatika2024**\n- Peran target: **Computer Systems Analysts** (`15-1211.00`)\n- Dibuat: 17 November 2026 00:35\n- Mesin: SWRL R1–R8 (Pellet) + metrik Python\n\n## 1. Verdict\n\n**NotReady** — verdict relatif terhadap peran target, bukan penilaian akreditasi.\n\n## 2. Metrik\n\n| Metrik | Nilai |\n| --- | ---: |\n| WCR | 32.16% |\n| UCR | 33.82% |\n| DAI | 0.41 |\n| HTCI | 11.76% |\n| Critical gap | 0 |\n| Requirement dinilai | 68 |\n| Hot tool tercakup | 14 / 119 |\n\n## 3. Kesenjangan Berprioritas\n\n| Kompetensi | IM | Status | C_i | L_curr | L_req | Bukti |\n| --- | ---: | --- | ---: | ---: | ---: | --- |\n| Reading Comprehension | 3.88 | Introductory | 0.25 | 3.00 | 4.50 | Pengantar Keilmuan Komputer (cpmk, hlm 50) |\n| Systems Evaluation | 3.75 | NotCovered | 0.00 | 0.00 | 4.12 | — |\n| Active Listening | 3.75 | Partial | 0.50 | 3.00 | 4.00 | Sistem Komputasi Terdistribusi (cpmk, hlm 85) |\n| Customer and Personal Service | 3.70 | NotCovered | 0.00 | 0.00 | 3.92 | — |\n| Active Learning | 3.62 | Introductory | 0.25 | 3.00 | 4.00 | Pengantar Keilmuan Komputer (cpmk, hlm 50) |\n| Judgment and Decision Making | 3.62 | Partial | 0.50 | 3.00 | 4.12 | Machine Learning Operations (MLOps) (cpmk, hlm 100) |\n| English Language | 3.48 | NotCovered | 0.00 | 0.00 | 4.13 | — |\n| Writing | 3.38 | Partial | 0.50 | 3.00 | 4.00 | Pengantar Keilmuan Komputer (cpmk, hlm 50) |\n| Administration and Management | 3.20 | Introductory | 0.25 | 3.00 | 3.96 | Enterprise Application Integration (cpmk, hlm 80) |\n| Learning Strategies | 3.12 | NotCovered | 0.00 | 0.00 | 3.00 | — |\n| Social Perceptiveness | 3.12 | NotCovered | 0.00 | 0.00 | 3.12 | — |\n| Coordination | 3.12 | Partial | 0.50 | 3.00 | 3.25 | Penerapan Kecerdasan Artifisial (cpmk, hlm 99) |\n| Time Management | 3.12 | Partial | 0.50 | 3.00 | 3.38 | Penerapan Kecerdasan Artifisial (cpmk, hlm 99) |\n| Service Orientation | 3.00 | NotCovered | 0.00 | 0.00 | 3.00 | — |\n| Operations Analysis | 3.00 | NotCovered | 0.00 | 0.00 | 3.75 | — |\n| Operations Monitoring | 3.00 | NotCovered | 0.00 | 0.00 | 3.12 | — |\n| Education and Training | 2.99 | NotCovered | 0.00 | 0.00 | 4.00 | — |\n| Telecommunications | 2.97 | Partial | 0.50 | 3.00 | 3.02 | Jaringan Komputer Lanjut (nama, hlm 86) |\n| Instructing | 2.88 | NotCovered | 0.00 | 0.00 | 3.62 | — |\n| Management of Personnel Resources | 2.88 | Partial | 0.50 | 2.00 | 3.00 | Capstone Project (materi, hlm 78) |\n\n## 4. Rekomendasi\n\n- **Reading Comprehension** (Introductory): Perkuat kedalaman: tambahkan praktikum dan asesmen yang mengukur kompetensi ini. Terkait: Pengantar Keilmuan Komputer.\n- **Systems Evaluation** (NotCovered): Tambahkan bukti pembelajaran (CPMK/materi/praktikum/asesmen) untuk kompetensi ini.\n- **Active Listening** (Partial): Perkuat kedalaman: tambahkan praktikum dan asesmen yang mengukur kompetensi ini. Terkait: Sistem Komputasi Terdistribusi.\n- **Customer and Personal Service** (NotCovered): Tambahkan bukti pembelajaran (CPMK/materi/praktikum/asesmen) untuk kompetensi ini.\n- **Active Learning** (Introductory): Perkuat kedalaman: tambahkan praktikum dan asesmen yang mengukur kompetensi ini. Terkait: Pengantar Keilmuan Komputer.\n- **Judgment and Decision Making** (Partial): Perkuat kedalaman: tambahkan praktikum dan asesmen yang mengukur kompetensi ini. Terkait: Machine Learning Operations (MLOps).\n- **English Language** (NotCovered): Tambahkan bukti pembelajaran (CPMK/materi/praktikum/asesmen) untuk kompetensi ini.\n- **Writing** (Partial): Perkuat kedalaman: tambahkan praktikum dan asesmen yang mengukur kompetensi ini. Terkait: Pengantar Keilmuan Komputer.\n\n## 5. Peringatan dan Batasan\n\n- Pemetaan bukti belum divalidasi penuh; status Accepted berasal dari usulan otomatis.\n- Status dihasilkan aturan SWRL; metrik dihitung dari status tersebut.\n- Pemetaan otomatis belum tervalidasi; status `Accepted` pada demo berasal dari ambang skor.\n- Label gap berarti kompetensi belum ditemukan pada data dan pemetaan yang diperiksa, bukan bukti bahwa kompetensi tidak diajarkan.\n"
+}

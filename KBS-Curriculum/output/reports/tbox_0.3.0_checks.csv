@@ -1,0 +1,31 @@
+pemeriksaan,nilai,status,catatan
+versi TBox,0.3.0,OK,ESCO dihapus + lapisan pengetahuan ahli
+kelas dihapus,18,OK,termasuk Alignment dan CandidateLink
+properti dihapus,25,OK,
+individu dihapus,21,OK,Coll*, Align*, Reuse*, dan individu ESCO lain
+aksioma disjointness dihapus,5,OK,disisakan 7
+referensi ESCO di TBox,0,OK,pencarian pada subjek/properti/kelas/literal
+kelas bernama,68,OK,sebelumnya 69 lalu 51
+object property,56,OK,
+datatype property,86,OK,
+individu kosakata,70,OK,sebelumnya 43
+triple TBox,2294,OK,sebelumnya 1336
+aturan SWRL,11,OK,R1-R8 + varian
+triple ABox,25934,OK,tidak berubah
+triple gabungan,28228,OK,
+parse ulang TBox,OK,OK,rdflib
+parse ulang ABox,OK,OK,rdflib
+parse ulang merged,OK,OK,rdflib
+Pellet consistency,konsisten,OK,TBox dengan aturan SWRL
+OWL profile,OWL 2,OK,DL Expressivity ALUROIQ(D)
+rantai properti,2,OK,requiresElement dan hasEvidence
+aksioma logis,637,OK,dari 1435 aksioma
+uji aturan fixture,6 status + gap,OK,Terbukti lewat pellet realize
+validasi profil DL,belum,PERLU,ROBOT/OWL API belum dijalankan
+katalog frontend,36 profil O*NET,OK,sebelumnya 133 (36 O*NET + 97 ESCO)
+unit test frontend,22 lulus,OK,6 berkas
+unit test backend,6 lulus,OK,backend/tests
+build frontend,OK,OK,halaman unggah ikut ter-build
+data ESCO,0 berkas,OK,dihapus dari data/
+crosswalk ESCO-O*NET,0 berkas,OK,dihapus dari data/
+backup TBox 0.2.2,di luar proyek,OK,disimpan sementara di temp

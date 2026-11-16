@@ -1,0 +1,11 @@
+{
+  "analysisId": "an-20261117-caff57",
+  "file": "tif2024.pdf",
+  "profile": "ProfilInformatika2024",
+  "degree": "DegreeS1",
+  "createdAt": "2026-11-16T17:22:43+00:00",
+  "status": "evaluated",
+  "pages": 100,
+  "courses": 66,
+  "adapter": "tif"
+}

@@ -1,0 +1,51 @@
+fixture: 2390 triple
+    https://example.org/ontology/curriculum-onet#AssessmentCriticalGap - (https://example.org/kb/analysis/test#a1)
+    https://example.org/ontology/curriculum-onet#AssessmentFullyCovered - (https://example.org/kb/analysis/test#a5)
+    https://example.org/ontology/curriculum-onet#AssessmentHotTechGap - (https://example.org/kb/analysis/test#s1)
+    https://example.org/ontology/curriculum-onet#AssessmentInsufficientEvidence - (https://example.org/kb/analysis/test#a6)
+    https://example.org/ontology/curriculum-onet#AssessmentIntroductory - (https://example.org/kb/analysis/test#a2)
+    https://example.org/ontology/curriculum-onet#AssessmentNotCovered - (https://example.org/kb/analysis/test#a1)
+    https://example.org/ontology/curriculum-onet#AssessmentPartial - (https://example.org/kb/analysis/test#a3)
+    https://example.org/ontology/curriculum-onet#AssessmentSubstantial - (https://example.org/kb/analysis/test#a4)
+    https://example.org/ontology/curriculum-onet#CoverageAssessment - (https://example.org/kb/analysis/test#a6, https://example.org/kb/analysis/test#a2, https://example.org/kb/analysis/test#a1, https://example.org/kb/analysis/test#a5, https://example.org/kb/analysis/test#a3, https://example.org/kb/analysis/test#s1, https://example.org/kb/analysis/test#a4)
+       https://example.org/ontology/curriculum-onet#AssessmentEvidence
+    https://example.org/ontology/curriculum-onet#NeedsReviewMapping - (https://example.org/kb/analysis/test#m1)
+    https://example.org/ontology/curriculum-onet#RunJobZoneWarning - (https://example.org/kb/analysis/test#run2)
+
+--- mapping individu -> kelas ---
+AssessmentCriticalGap -> ['a1']
+AssessmentFullyCovered -> ['a5']
+AssessmentHotTechGap -> ['s1']
+AssessmentInsufficientEvidence -> ['a6']
+AssessmentIntroductory -> ['a2']
+AssessmentNotCovered -> ['a1']
+AssessmentPartial -> ['a3']
+AssessmentSubstantial -> ['a4']
+KnowledgeElement -> ['elem1']
+CompetencyFramework -> ['FrameworkONET']
+CoverageAssessment -> ['a6', 'a2', 'a1', 'a5', 'a3', 's1', 'a4']
+CoverageStatus -> ['Partial', 'Substantial', 'FullyCovered', 'NotCovered', 'InsufficientEvidence', 'Introductory']
+Curriculum -> ['cur1']
+DegreeLevel -> ['DegreeS1', 'DegreeD3', 'DegreeD4']
+EvaluationPolicy -> ['KebijakanDefaultS1']
+EvaluationRun -> ['run1', 'run2']
+EvidenceIndicator -> ['IndStructuredPracticum', 'IndComplexProjectRubric', 'IndTheoryWithExercise', 'IndIntroMention', 'IndIndependentProject']
+EvidenceStrength -> ['InsufficientEvidenceStrength', 'DirectEvidence', 'RelatedEvidence']
+GapType -> ['CompetencyGap', 'HotTechGap', 'CriticalGap', 'DepthGap']
+JobZone -> ['JobZone3', 'JobZone1', 'JobZone5', 'JobZone2', 'JobZone4']
+MappingCandidate -> ['m1']
+MappingMethod -> ['KeywordMatch', 'EmbeddingSimilarity', 'NamedEntityMatch', 'ThesaurusMatch', 'ManualMapping', 'OfficialCrosswalk', 'HierarchyRollUp']
+NeedsReviewMapping -> ['m1']
+OnetOccupation -> ['https://example.org/kb/onet/occupation/15-1211.00', 'https://example.org/kb/onet/occupation/15-2041.00', 'https://example.org/kb/onet/occupation/15-1212.00', 'https://example.org/kb/onet/occupation/15-1242.00', 'https://example.org/kb/onet/occupation/15-2051.01', 'https://example.org/kb/onet/occupation/15-2051.00', 'https://example.org/kb/onet/occupation/15-1252.00', 'https://example.org/kb/onet/occupation/15-1244.00']
+OutcomeAspect -> ['AspectKnowledge', 'AspectAttitude', 'AspectGeneralSkill', 'AspectSpecificSkill']
+ProgramProfile -> ['ProfilTeknologiInformasi2024', 'ProfilSistemInformasi2024', 'ProfilD3Test', 'ProfilInformatika2024', 'ProfilSainsData2024']
+ReadinessVerdict -> ['Ready', 'ReadyWithImprovements', 'NotReady']
+RecommendationType -> ['AddTopicToCourse', 'UpdatePracticumSoftware', 'CreateNewElective']
+ElementRequirement -> ['req1']
+SoftwareRequirement -> ['tool1', 'sreq1']
+ReviewPolicy -> ['AmbangPemetaanV1']
+ReviewStatus -> ['Accepted', 'PendingReview', 'AutoCandidate', 'Rejected']
+RuleSpec -> ['RuleSpecR5', 'RuleSpecR8', 'RuleSpecR1', 'RuleSpecR2b', 'RuleSpecR6', 'RuleSpecR2c', 'RuleSpecR4', 'RuleSpecR7', 'RuleSpecR3', 'RuleSpecR2a']
+RunJobZoneWarning -> ['run2']
+SoftwareTool -> ['tool1']
+TermLexicon -> ['LexAnalisis', 'LexMachineLearning', 'LexBasisData', 'LexKeamanan', 'LexSql', 'LexPemrograman', 'LexStatistika', 'LexJaringan']

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.local
+backend/instance/
+analyses/*/tmp/
+*.log
+*.mp4
+data/database ONET/
+dokumen/
+instance/

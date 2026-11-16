@@ -1,0 +1,34 @@
+course_id,course_name,element_id,element_label,software,field,page,quote,score,decision,status_expected,note
+CIF60038-1,Devsecops,2.A.2.d,Monitoring,,cpmk,92,"Mahasiswa mampu menjelaskan konsep dan prinsip dasar DevOps, termasuk integrasi dan pengiriman berkelanjutan (CI/CD), kolaborasi tim, serta otomatisasi proses p",0.97,,,
+CIF61121-1,Pola Perancangan,2.C.3.c,Design,,cpmk,79,"Mampu memahami konsep dasar design pattern (CPL: IF_CPL_P2, IF_CPL_KK1)
+Mampu memahami dan menerapkan konsep creational patterns (CPL: IF_CPL_KU2, IF_CPL_KK1) 7",0.97,,,
+CIF61125-1,Pemrograman Gim,2.B.3.e,Programming,,materi,82,1. Introduction to Game Programming 2. Game engine 3. Math for Games 4. Game Graphics 5. Input Handling 6. Collision Detection 7. Audio 8. Graphical User Interf,0.97,,,
+CIF61230-1,Jaringan Komputer Lanjut,2.A.2.d,Monitoring,,materi,86,"1. Arsitektur Internet, Routing dan Switching 2. IP Addressing: IPv4 dan IPv6 3. VLAN 4. Algoritma Routing: Distance Vector (Bellman-Ford) dan Link-State (Dijks",0.97,,,
+CIF61230-1,Jaringan Komputer Lanjut,2.B.3.k,Troubleshooting,,materi,86,"1. Arsitektur Internet, Routing dan Switching 2. IP Addressing: IPv4 dan IPv6 3. VLAN 4. Algoritma Routing: Distance Vector (Bellman-Ford) dan Link-State (Dijks",0.97,,,
+CIF62123-1,Perancangan Pengalaman Pengguna,2.C.3.c,Design,,cpmk,81,"Mahasiswa mampu memahami perancangan pengalaman pengguna yang berpusat pada manusia (human-centered). (CPL: IF_CPL_P1)
+Mahasiswa mampu memahami berbagai teknik ",0.97,,,
+CIF62342-1,Algoritma Evolusi dan Kecerdasan Berkoloni,2.C.10,Transportation,,materi,95,1) Konsep dasar dan prinsip kerja metode optimasi Algoritma Evolusi dan Kecerdasan Berkoloni 2) Optimasi dengan teknik pengkodean real 3) Optimasi masalah kombi,0.97,,,
+CIF62344-1,Analitik Big Data,1.A.1.f.2,Visualization,,cpmk,97,"Mampu mendeskripsikan dan menjelaskan konsep dasar, perjalanan, dan eksplorasi data, serta metodologi dan alat utama dalam sains data dan big data, termasuk kon",0.97,,,
+CIF62345-1,Rekayasa Data dan Visualisasi,1.A.1.f.2,Visualization,,cpmk,98,"Memahami dan mampu menggunakan alat-alat pengolahan data (seperti Apache Spark, Hadoop, dsb), teknil ETL (Extract, Transform, Load). (CPL: IF_CPL_S2, IF_CPL_KK1",0.97,,,
+CIF63109-1,Interaksi Manusia dan Komputer,2.C.3.c,Design,,cpmk,65,"Mahasiswa mampu memahami karakteristik manusia sebagai pengguna (user), komputer, dan interaksi yang terjadi diantara keduanya. (CPL: IF_CPL_P1)
+Mahasiswa memah",0.97,,,
+CIF64112-1,Desain dan Analisis Algoritma,2.B.3.e,Programming,,cpmk,71,Mampu memahami konsep desain dan analisis algoritme dalam penyelesaian permasalahan yang luas serta mampu mengkaji berbagai macam contoh algoritme dan penerapan,0.97,,,
+CIF64213-1,Keamanan Informasi,2.A.2.d,Monitoring,,materi,71,"1) Pengantar Keamanan Informasi 2) Standar, Etika, dan Hukum 3) Manajemen Risiko 4) Perencanaan Keamanan Informasi 5) Malicious Attack 6) Kerentanan dan Seranga",0.97,,,
+COM60016-1,Pengantar Keilmuan Komputer,2.A.2.a,Critical Thinking,,cpmk,50,"Mahasiswa mampu menjelaskan berbagai rumpun keilmuan komputer dalam kaitannya dengan kompetensi dasar lulusan TI dan literasi 4.0 (CPL: CPL-1, IF_CPL_P1)
+Mahasi",0.97,,,
+COM60024-1,Pemrograman Lanjut,2.B.3.e,Programming,,cpmk,62,"Mahasiswa mampu memahami dan menerapkan konsep dasar pendekatan berorientasi objek, pewarisan, polimorfisme, dan memodelkan dengan menggunakan notasi UML (class",0.97,,,
+CIF60038-1,Devsecops,,C,C,nama,92,Devsecops,0.95,,,
+CIF60038-1,Devsecops,,Docker,Docker,cpmk,92,"Mahasiswa mampu menjelaskan konsep dan prinsip dasar DevOps, termasuk integrasi dan pengiriman berkelanjutan (CI/CD), kolaborasi tim, serta otomatisasi proses p",0.95,,,
+CIF60038-1,Devsecops,,J,J,cpmk,92,"Mahasiswa mampu menjelaskan konsep dan prinsip dasar DevOps, termasuk integrasi dan pengiriman berkelanjutan (CI/CD), kolaborasi tim, serta otomatisasi proses p",0.95,,,
+CIF60038-1,Devsecops,,Kubernetes,Kubernetes,cpmk,92,"Mahasiswa mampu menjelaskan konsep dan prinsip dasar DevOps, termasuk integrasi dan pengiriman berkelanjutan (CI/CD), kolaborasi tim, serta otomatisasi proses p",0.95,,,
+CIF60038-1,Devsecops,,R,R,cpmk,92,"Mahasiswa mampu menjelaskan konsep dan prinsip dasar DevOps, termasuk integrasi dan pengiriman berkelanjutan (CI/CD), kolaborasi tim, serta otomatisasi proses p",0.95,,,
+CIF60038-1,Devsecops,,SAS,SAS,cpmk,92,"Mahasiswa mampu menjelaskan konsep dan prinsip dasar DevOps, termasuk integrasi dan pengiriman berkelanjutan (CI/CD), kolaborasi tim, serta otomatisasi proses p",0.95,,,
+CIF60050-1,Machine Learning Operations (MLOps),,C,C,nama,100,Machine Learning Operations (MLOps),0.95,,,
+CIF60050-1,Machine Learning Operations (MLOps),,R,R,nama,100,Machine Learning Operations (MLOps),0.95,,,
+CIF60050-1,Machine Learning Operations (MLOps),,Ada,Ada,cpmk,100,"Konsep dasar MLOps dan perbedaannya dengan DevOps. (CPL: IF_CPL_S2, IF_CPL_KK2)
+CI/CD untuk pembelajaran mesin (CPL: IF_CPL_S2, IF_CPL_KK2)
+Pengelolaan model pe",0.95,,,
+CIF60050-1,Machine Learning Operations (MLOps),,J,J,cpmk,100,"Konsep dasar MLOps dan perbedaannya dengan DevOps. (CPL: IF_CPL_S2, IF_CPL_KK2)
+CI/CD untuk pembelajaran mesin (CPL: IF_CPL_S2, IF_CPL_KK2)
+Pengelolaan model pe",0.95,,,
+CIF61101-1,Rekayasa Perangkat Lunak,,R,R,nama,53,Rekayasa Perangkat Lunak,0.95,,,

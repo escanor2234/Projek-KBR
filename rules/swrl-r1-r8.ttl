@@ -1,0 +1,492 @@
+@prefix ces: <https://example.org/ontology/curriculum-onet#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ces:RuleR1 a swrl:Imp ;
+    rdfs:label "RuleR1" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db4 ;
+                    swrl:classPredicate ces:CoverageAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db4 ;
+                            swrl:argument2 1 ;
+                            swrl:propertyPredicate ces:extractionQuality ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db4 ;
+                                    swrl:argument2 0 ;
+                                    swrl:propertyPredicate ces:evidenceCount ] ;
+                            rdf:rest () ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db4 ;
+                    swrl:classPredicate ces:AssessmentNotCovered ] ;
+            rdf:rest () ] .
+
+ces:RuleR2a a swrl:Imp ;
+    rdfs:label "RuleR2a" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db13 ;
+                    swrl:classPredicate ces:CoverageAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db13 ;
+                            swrl:argument2 1 ;
+                            swrl:propertyPredicate ces:extractionQuality ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db13 ;
+                                    swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db18 ;
+                                    swrl:propertyPredicate ces:evidenceCount ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments [ a swrl:AtomList ;
+                                                    rdf:first _:nbbaef499212048c3b0f6e86aa462d57db18 ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first 0 ;
+                                                            rdf:rest () ] ] ;
+                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db13 ;
+                                                    swrl:argument2 false ;
+                                                    swrl:propertyPredicate ces:hasPracticumEvidence ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db13 ;
+                                                            swrl:argument2 false ;
+                                                            swrl:propertyPredicate ces:hasAssessmentEvidence ] ;
+                                                    rdf:rest () ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db13 ;
+                    swrl:classPredicate ces:AssessmentIntroductory ] ;
+            rdf:rest () ] .
+
+ces:RuleR2bAssessment a swrl:Imp ;
+    rdfs:label "RuleR2bAssessment" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db31 ;
+                    swrl:classPredicate ces:CoverageAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db31 ;
+                            swrl:argument2 1 ;
+                            swrl:propertyPredicate ces:extractionQuality ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db31 ;
+                                    swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db36 ;
+                                    swrl:propertyPredicate ces:evidenceCount ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments [ a swrl:AtomList ;
+                                                    rdf:first _:nbbaef499212048c3b0f6e86aa462d57db36 ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first 0 ;
+                                                            rdf:rest () ] ] ;
+                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db31 ;
+                                                    swrl:argument2 false ;
+                                                    swrl:propertyPredicate ces:hasPracticumEvidence ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db31 ;
+                                                            swrl:argument2 true ;
+                                                            swrl:propertyPredicate ces:hasAssessmentEvidence ] ;
+                                                    rdf:rest () ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db31 ;
+                    swrl:classPredicate ces:AssessmentPartial ] ;
+            rdf:rest () ] .
+
+ces:RuleR2bPracticum a swrl:Imp ;
+    rdfs:label "RuleR2bPracticum" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db49 ;
+                    swrl:classPredicate ces:CoverageAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db49 ;
+                            swrl:argument2 1 ;
+                            swrl:propertyPredicate ces:extractionQuality ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db49 ;
+                                    swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db54 ;
+                                    swrl:propertyPredicate ces:evidenceCount ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments [ a swrl:AtomList ;
+                                                    rdf:first _:nbbaef499212048c3b0f6e86aa462d57db54 ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first 0 ;
+                                                            rdf:rest () ] ] ;
+                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db49 ;
+                                                    swrl:argument2 true ;
+                                                    swrl:propertyPredicate ces:hasPracticumEvidence ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db49 ;
+                                                            swrl:argument2 false ;
+                                                            swrl:propertyPredicate ces:hasAssessmentEvidence ] ;
+                                                    rdf:rest () ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db49 ;
+                    swrl:classPredicate ces:AssessmentPartial ] ;
+            rdf:rest () ] .
+
+ces:RuleR2c a swrl:Imp ;
+    rdfs:label "RuleR2c" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db67 ;
+                    swrl:classPredicate ces:CoverageAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db67 ;
+                            swrl:argument2 1 ;
+                            swrl:propertyPredicate ces:extractionQuality ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db67 ;
+                                    swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db72 ;
+                                    swrl:propertyPredicate ces:evidenceCount ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments [ a swrl:AtomList ;
+                                                    rdf:first _:nbbaef499212048c3b0f6e86aa462d57db72 ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first 0 ;
+                                                            rdf:rest () ] ] ;
+                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db67 ;
+                                                    swrl:argument2 true ;
+                                                    swrl:propertyPredicate ces:hasPracticumEvidence ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db67 ;
+                                                            swrl:argument2 true ;
+                                                            swrl:propertyPredicate ces:hasAssessmentEvidence ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db67 ;
+                                                                    swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db83 ;
+                                                                    swrl:propertyPredicate ces:currentLevel ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db67 ;
+                                                                            swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db86 ;
+                                                                            swrl:propertyPredicate ces:requiredLevel ] ;
+                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                            rdf:first [ a swrl:BuiltinAtom ;
+                                                                                    swrl:arguments [ a swrl:AtomList ;
+                                                                                            rdf:first _:nbbaef499212048c3b0f6e86aa462d57db83 ;
+                                                                                            rdf:rest [ a swrl:AtomList ;
+                                                                                                    rdf:first _:nbbaef499212048c3b0f6e86aa462d57db86 ;
+                                                                                                    rdf:rest () ] ] ;
+                                                                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                                                                            rdf:rest () ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db67 ;
+                    swrl:classPredicate ces:AssessmentSubstantial ] ;
+            rdf:rest () ] .
+
+ces:RuleR3 a swrl:Imp ;
+    rdfs:label "RuleR3" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db95 ;
+                    swrl:classPredicate ces:CoverageAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db95 ;
+                            swrl:argument2 1 ;
+                            swrl:propertyPredicate ces:extractionQuality ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db95 ;
+                                    swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db100 ;
+                                    swrl:propertyPredicate ces:evidenceCount ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments [ a swrl:AtomList ;
+                                                    rdf:first _:nbbaef499212048c3b0f6e86aa462d57db100 ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first 0 ;
+                                                            rdf:rest () ] ] ;
+                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db95 ;
+                                                    swrl:argument2 true ;
+                                                    swrl:propertyPredicate ces:hasPracticumEvidence ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db95 ;
+                                                            swrl:argument2 true ;
+                                                            swrl:propertyPredicate ces:hasAssessmentEvidence ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db95 ;
+                                                                    swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db111 ;
+                                                                    swrl:propertyPredicate ces:currentLevel ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db95 ;
+                                                                            swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db114 ;
+                                                                            swrl:propertyPredicate ces:requiredLevel ] ;
+                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                            rdf:first [ a swrl:BuiltinAtom ;
+                                                                                    swrl:arguments [ a swrl:AtomList ;
+                                                                                            rdf:first _:nbbaef499212048c3b0f6e86aa462d57db111 ;
+                                                                                            rdf:rest [ a swrl:AtomList ;
+                                                                                                    rdf:first _:nbbaef499212048c3b0f6e86aa462d57db114 ;
+                                                                                                    rdf:rest () ] ] ;
+                                                                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                                                                            rdf:rest () ] ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db95 ;
+                    swrl:classPredicate ces:AssessmentFullyCovered ] ;
+            rdf:rest () ] .
+
+ces:RuleR4 a swrl:Imp ;
+    rdfs:label "RuleR4" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db123 ;
+                    swrl:classPredicate ces:CoverageAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db123 ;
+                            swrl:argument2 0 ;
+                            swrl:propertyPredicate ces:extractionQuality ] ;
+                    rdf:rest () ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db123 ;
+                    swrl:classPredicate ces:AssessmentInsufficientEvidence ] ;
+            rdf:rest () ] .
+
+ces:RuleR5 a swrl:Imp ;
+    rdfs:label "RuleR5" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db130 ;
+                    swrl:classPredicate ces:AssessmentNotCovered ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db130 ;
+                            swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db133 ;
+                            swrl:propertyPredicate ces:assessesRequirement ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db133 ;
+                                    swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db136 ;
+                                    swrl:propertyPredicate ces:importanceValue ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments [ a swrl:AtomList ;
+                                                    rdf:first _:nbbaef499212048c3b0f6e86aa462d57db136 ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first 4.0 ;
+                                                            rdf:rest () ] ] ;
+                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db130 ;
+                    swrl:classPredicate ces:AssessmentCriticalGap ] ;
+            rdf:rest () ] .
+
+ces:RuleR6 a swrl:Imp ;
+    rdfs:label "RuleR6" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db145 ;
+                    swrl:classPredicate ces:CoverageAssessment ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db145 ;
+                            swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db148 ;
+                            swrl:propertyPredicate ces:assessesSoftware ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db145 ;
+                                    swrl:argument2 0 ;
+                                    swrl:propertyPredicate ces:toolEvidenceCount ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db148 ;
+                                            swrl:argument2 true ;
+                                            swrl:propertyPredicate ces:isHotTechnology ] ;
+                                    rdf:rest () ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db145 ;
+                    swrl:classPredicate ces:AssessmentHotTechGap ] ;
+            rdf:rest () ] .
+
+ces:RuleR7 a swrl:Imp ;
+    rdfs:label "RuleR7" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db157 ;
+                    swrl:classPredicate ces:EvaluationRun ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db157 ;
+                            swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db160 ;
+                            swrl:propertyPredicate ces:hasProfile ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db160 ;
+                                    swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db163 ;
+                                    swrl:propertyPredicate ces:profileDegreeLevel ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:IndividualPropertyAtom ;
+                                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db160 ;
+                                            swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db166 ;
+                                            swrl:propertyPredicate ces:hasTargetOccupation ] ;
+                                    rdf:rest [ a swrl:AtomList ;
+                                            rdf:first [ a swrl:IndividualPropertyAtom ;
+                                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db166 ;
+                                                    swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db169 ;
+                                                    swrl:propertyPredicate ces:hasJobZone ] ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db169 ;
+                                                            swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db172 ;
+                                                            swrl:propertyPredicate ces:jobZoneNumber ] ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                                                                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db163 ;
+                                                                    swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db175 ;
+                                                                    swrl:propertyPredicate ces:maxToleratedJobZone ] ;
+                                                            rdf:rest [ a swrl:AtomList ;
+                                                                    rdf:first [ a swrl:BuiltinAtom ;
+                                                                            swrl:arguments [ a swrl:AtomList ;
+                                                                                    rdf:first _:nbbaef499212048c3b0f6e86aa462d57db172 ;
+                                                                                    rdf:rest [ a swrl:AtomList ;
+                                                                                            rdf:first _:nbbaef499212048c3b0f6e86aa462d57db175 ;
+                                                                                            rdf:rest () ] ] ;
+                                                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db157 ;
+                    swrl:classPredicate ces:RunJobZoneWarning ] ;
+            rdf:rest () ] .
+
+ces:RuleR8 a swrl:Imp ;
+    rdfs:label "RuleR8" ;
+    swrl:body [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db184 ;
+                    swrl:classPredicate ces:MappingCandidate ] ;
+            rdf:rest [ a swrl:AtomList ;
+                    rdf:first [ a swrl:DatavaluedPropertyAtom ;
+                            swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db184 ;
+                            swrl:argument2 _:nbbaef499212048c3b0f6e86aa462d57db187 ;
+                            swrl:propertyPredicate ces:similarityScore ] ;
+                    rdf:rest [ a swrl:AtomList ;
+                            rdf:first [ a swrl:BuiltinAtom ;
+                                    swrl:arguments [ a swrl:AtomList ;
+                                            rdf:first _:nbbaef499212048c3b0f6e86aa462d57db187 ;
+                                            rdf:rest [ a swrl:AtomList ;
+                                                    rdf:first 0.65 ;
+                                                    rdf:rest () ] ] ;
+                                    swrl:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:rest [ a swrl:AtomList ;
+                                    rdf:first [ a swrl:BuiltinAtom ;
+                                            swrl:arguments [ a swrl:AtomList ;
+                                                    rdf:first _:nbbaef499212048c3b0f6e86aa462d57db187 ;
+                                                    rdf:rest [ a swrl:AtomList ;
+                                                            rdf:first 0.85 ;
+                                                            rdf:rest () ] ] ;
+                                            swrl:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
+    swrl:head [ a swrl:AtomList ;
+            rdf:first [ a swrl:ClassAtom ;
+                    swrl:argument1 _:nbbaef499212048c3b0f6e86aa462d57db184 ;
+                    swrl:classPredicate ces:NeedsReviewMapping ] ;
+            rdf:rest () ] .
+
+_:nbbaef499212048c3b0f6e86aa462d57db100 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db111 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db114 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db133 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db136 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db148 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db163 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db166 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db169 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db172 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db175 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db18 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db36 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db54 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db72 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db83 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db86 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db123 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db130 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db157 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db160 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db184 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db187 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db145 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db4 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db13 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db31 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db49 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db67 a swrl:Variable .
+
+_:nbbaef499212048c3b0f6e86aa462d57db95 a swrl:Variable .
+

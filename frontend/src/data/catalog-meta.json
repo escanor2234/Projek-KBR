@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-11-16T16:59:31+00:00",
+  "counts": {
+    "total": 36,
+    "onet": 36
+  },
+  "notes": [
+    "Katalog hanya memuat profil O*NET.",
+    "Pemetaan occupation-competency belum divalidasi pakar (UNVERIFIED).",
+    "Bobot dihitung dari Importance O*NET yang dinormalisasi per pekerjaan."
+  ],
+  "sources": [
+    {
+      "id": "ONET",
+      "label": "O*NET",
+      "version": "31.0",
+      "url": "https://www.onetcenter.org/database.html",
+      "extractionScope": "Pekerjaan IT dengan kode O*NET-SOC berawalan 15- (Computer and Mathematical Occupations). Importance dan Level diambil dari file knowledge, transferable_skills, dan essential_skills.",
+      "excludedOccupations": [
+        {
+          "id": "15-1299.00",
+          "title": "Computer Occupations, All Other"
+        },
+        {
+          "id": "15-2099.00",
+          "title": "Mathematical Science Occupations, All Other"
+        }
+      ],
+      "licenses": [
+        "O*NET 31.0 Database, U.S. Department of Labor / Employment and Training Administration (CC BY 4.0)."
+      ],
+      "files": [
+        {
+          "name": "occupation_data.csv",
+          "sha256": "a09eae1d6609686e44e05b7290993a1c8b523d8ca224bc0eedc194c855c3ee02"
+        },
+        {
+          "name": "job_zones.csv",
+          "sha256": "093f01891ac2e602a8cc6c859ecb619b5bc00eb50cd3f3c1134c05b704481944"
+        },
+        {
+          "name": "knowledge.csv",
+          "sha256": "88092e17d16096cdebe292fee4389deb460edda24ae8b4637212c69c71562f55"
+        },
+        {
+          "name": "transferable_skills.csv",
+          "sha256": "f17d0419e818a3bf2f55076510c76c4aef01cc8f5aee2670d2f44f6f44ac60f7"
+        },
+        {
+          "name": "essential_skills.csv",
+          "sha256": "68c4d31d8c55077238395dca40cc4e6d32e6a608b5474bb8264b1f98ae415bd7"
+        },
+        {
+          "name": "software_skills.csv",
+          "sha256": "6aabb96b464288db849580e6510530efff3f80e25dde2bb23f1fc36bb526b016"
+        }
+      ]
+    }
+  ]
+}

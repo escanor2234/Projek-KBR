@@ -1,0 +1,12 @@
+﻿Information about file:///C:/Users/asus/AppData/Local/Temp/opencode/tbox-final.owl (<https://example.org/ontology/curriculum-onet>)
+OWL Profile = OWL 2
+DL Expressivity = ALUROIQ(D)
+Axioms = 1435
+Logical Axioms = 637
+GCI Axioms = 0
+Individuals = 80
+Classes = 68
+Object Properties = 56
+Data Properties = 86
+Annotation Properties = 7
+
