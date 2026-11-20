@@ -1,9 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Globe, Link2, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Logo } from "./Logo";
 import { site } from "../../content/site";
-
-const linkIcons = [Globe, Link2, Mail];
 
 export function SiteFooter() {
   return (
@@ -15,23 +13,6 @@ export function SiteFooter() {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
               {site.tagline}
             </p>
-            <div className="mt-5 flex items-center gap-2">
-              {site.developer.links.map((link, index) => {
-                const Icon = linkIcons[index] ?? ArrowUpRight;
-                return (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={link.label}
-                    className="inline-flex size-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-blue hover:bg-blue/5 hover:text-navy"
-                  >
-                    <Icon className="size-4" aria-hidden="true" />
-                  </a>
-                );
-              })}
-            </div>
           </div>
 
           <div>
