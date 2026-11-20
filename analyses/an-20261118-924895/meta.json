@@ -1,0 +1,11 @@
+{
+  "analysisId": "an-20261118-924895",
+  "file": "Buku-Pedoman-Pelaksanaan-Kurikulum-2024-TIF-V.1.0.pdf",
+  "profile": "ProfilInformatika2024",
+  "degree": "DegreeS1",
+  "createdAt": "2026-11-17T18:44:19+00:00",
+  "status": "evaluated",
+  "pages": 100,
+  "courses": 66,
+  "adapter": "tif"
+}

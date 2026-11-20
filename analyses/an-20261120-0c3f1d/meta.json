@@ -1,0 +1,12 @@
+{
+  "analysisId": "an-20261120-0c3f1d",
+  "file": "Dokumen-Kurikulum-Prodi-S1-Teknologi-Informasi_2023.pdf",
+  "profile": "ProfilInformatika2024",
+  "degree": "DegreeS1",
+  "createdAt": "2026-11-20T03:35:36+00:00",
+  "status": "evaluated",
+  "pages": 897,
+  "courses": 169,
+  "adapter": "generic",
+  "mappings": 383
+}
