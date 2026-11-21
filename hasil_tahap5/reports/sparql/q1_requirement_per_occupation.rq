@@ -1,0 +1,7 @@
+PREFIX ces: <https://example.org/ontology/curriculum-onet#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+# Jumlah requirement elemen per occupation, dipisah menurut flag Not Relevant
+SELECT ?title ?notRelevant (COUNT(?r) AS ?jumlah) WHERE {
+  ?occ ces:hasRequirement ?r ; rdfs:label ?title .
+  ?r ces:forElement ?e ; ces:notRelevant ?notRelevant .
+} GROUP BY ?title ?notRelevant ORDER BY ?title ?notRelevant

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluasi Cakupan dan Kedalaman O*NET</title>
+  <style>
+    :root { color-scheme: light; --ink: #142b27; --muted: #46605b; --accent: #005c4f; --line: #becfc8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #f4f5eb; font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 68rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+    header { border-top: .35rem solid var(--accent); padding: 1.4rem 0; }
+    h1, h2 { line-height: 1.16; margin: .3rem 0; }
+    h1 { font: bold clamp(2rem, 6vw, 3.7rem)/1.03 Georgia, serif; }
+    small, .hint, #occupation, .number { color: var(--muted); }
+    .layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.4rem; align-items: start; }
+    form, aside { border: 1px solid var(--line); padding: clamp(1rem, 3vw, 1.6rem); background: #fffef9; }
+    aside { background: #e4efe7; }
+    fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
+    legend { font-weight: bold; }
+    .skill-header, .review { display: flex; align-items: flex-start; gap: .7rem; }
+    .skill { border-top: 1px solid var(--line); padding: .5rem 0; }
+    .number { margin-left: auto; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    input[type="checkbox"] { accent-color: var(--accent); width: 1.15rem; height: 1.15rem; margin-top: .2rem; flex-shrink: 0; }
+    .depth { margin: .4rem 0 .3rem 1.85rem; }
+    .depth input { width: 6rem; max-width: 100%; padding: .25rem .4rem; font: inherit; }
+    .depth details { margin-top: .35rem; }
+    .review { border-top: 1px solid var(--line); padding-top: 1rem; margin: .4rem 0 1rem; }
+    button { padding: .7rem 1.1rem; border: 0; background: var(--accent); color: white; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    :focus-visible { outline: 3px solid #946021; outline-offset: 3px; }
+    #score { display: block; color: var(--accent); font: bold clamp(2rem, 5vw, 3.4rem)/1.2 Georgia, serif; }
+    #status { color: #8a291b; }
+    @media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <small>DEMO ONTOLOGI / O*NET</small>
+      <h1>Evaluasi cakupan dan kedalaman kursus</h1>
+      <p id="occupation">Memuat pekerjaan target&hellip;</p>
+    </header>
+    <div class="layout">
+      <form id="evaluation">
+        <fieldset id="controls" disabled>
+          <legend>Essential skills</legend>
+          <p class="hint">Centang kompetensi yang diajarkan, lalu isi level (0&ndash;7) berdasarkan kemampuan yang dilatih dan dinilai dalam kurikulum. IM menunjukkan kepentingan, bukan kedalaman.</p>
+          <div id="competencies"></div>
+          <label class="review"><input id="review" type="checkbox" required> <span>Saya sudah meninjau seluruh daftar. Kompetensi yang tidak dicentang berarti tidak diajarkan.</span></label>
+          <button type="submit">Hitung evaluasi</button>
+        </fieldset>
+        <p id="status" role="alert" hidden></p>
+      </form>
+      <aside aria-labelledby="result-title">
+        <h2 id="result-title">Hasil Evaluasi</h2>
+        <p id="placeholder">Skor muncul setelah daftar ditinjau dan dikirim.</p>
+        <div id="results" hidden>
+          <output id="score" aria-label="Coverage berbobot"></output>
+          <p id="summary"></p>
+          <h3>Belum tercakup</h3>
+          <p id="no-gaps" hidden>Semua kompetensi tercakup.</p>
+          <ol id="gaps"></ol>
+          <h3>Kedalaman kompetensi yang diajarkan</h3>
+          <p id="depth-summary"></p>
+          <ul id="depth-results"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

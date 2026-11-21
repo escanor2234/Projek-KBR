@@ -1,595 +1,431 @@
 # Rencana Proyek Expert System Evaluasi Kurikulum Akademik Berbasis Kompetensi
 
-> **Status dokumen:** Rencana awal yang dapat diperbarui\
-> **Fokus:** Menilai kesesuaian kurikulum akademik terhadap kebutuhan
-> kompetensi berbagai pekerjaan di bidang IT.
+> **Status dokumen:** Dokumen Perencanaan (Diperbarui — Sumber Data Murni O*NET)\
+> **Fokus:** Menilai keselarasan dan cakupan kurikulum akademik terhadap standar kompetensi industri bidang Information Technology (IT) menggunakan **Database O\*NET (Release 31.0)** sebagai sumber data tunggal.
+
+---
 
 ## 1. Ringkasan Proyek
 
-Proyek ini bertujuan membangun **expert system untuk mengevaluasi
-keselarasan kurikulum akademik dengan kompetensi yang dibutuhkan dunia
-kerja**, dengan fokus awal pada seluruh *occupation* di bidang
-Information Technology (IT).
+Proyek ini bertujuan membangun **sistem pakar (*expert system*) berbasis pengetahuan untuk mengevaluasi keselarasan kurikulum akademik dengan standar kompetensi dunia kerja riil**, dengan fokus utama pada seluruh profil pekerjaan (*occupations*) di bidang **Information Technology (IT)**.
 
-Sistem menghubungkan: 1. Kebutuhan kompetensi dari suatu pekerjaan. 2.
-Bobot dan tingkat kompetensi yang dibutuhkan pekerjaan tersebut. 3.
-Bukti pembelajaran dalam kurikulum, seperti mata kuliah, SKS, CPL, CPMK,
-RPS, dan materi. 4. Aturan inferensi untuk menilai cakupan kompetensi.
-5. Perhitungan *weighted coverage rate* untuk menghasilkan nilai
-keselarasan kurikulum.
+Dalam pembaruan arsitektur ini, sistem secara penuh mengadopsi **O\*NET (Occupational Information Network) Database** sebagai **sumber pengetahuan standar tunggal (*single source of occupational truth*)**. Taksonomi komprehensif O\*NET *Content Model* menyediakan metrik empiris terstandarisasi yang tidak hanya mencakup klasifikasi peran dan tugas, melainkan juga bobot kepentingan (*Importance*) serta kedalaman penguasaan (*Level*) dari setiap elemen kompetensi.
 
-Sistem ini **mengevaluasi kurikulum**, bukan menilai kesiapan atau
-kemampuan individu mahasiswa.
+### Hubungan yang Dibangun oleh Sistem:
+1. **Kebutuhan Kompetensi Industri (O\*NET):** Pengetahuan (*Knowledge*), Keterampilan Terapan (*Transferable Skills*), Keterampilan Dasar (*Essential Skills*), Piranti Lunak/Teknologi (*Software Skills / Hot Technologies*), dan Tugas Kerja (*Core Tasks*).
+2. **Ukuran Empiris Industri:** Nilai *Importance* ($IM$) sebagai bobot kepentingan dan nilai *Level* ($LV$) sebagai ambang kedalaman yang dibutuhkan di dunia kerja.
+3. **Bukti Pembelajaran Kurikulum:** Capaian Pembelajaran Lulusan (CPL), Capaian Pembelajaran Mata Kuliah (CPMK), Rencana Pembelajaran Semester (RPS), topik/silabus materi perkuliahan, beban SKS, praktikum/proyek, dan metode asesmen.
+4. **Mesin Inferensi Berbasis Aturan (*Rule Engine*):** Aturan penalaran formal untuk menilai kecukupan cakupan kompetensi, pemenuhan standar kedalaman (*Depth Sufficiency*), dan modernitas teknologi perkuliahan.
+5. **Kalkulasi Kuantitatif Berbobot (*Weighted Coverage Rate* / WCR):** Perhitungan skor agregat keselarasan kurikulum terhadap profil pekerjaan target.
 
-### Tujuan utama
+> [!NOTE]
+> Sistem ini **mengevaluasi kurikulum program studi**, bukan menilai performa atau kesiapan individu mahasiswa.
 
--   Memetakan kompetensi yang dibutuhkan oleh pekerjaan IT.
--   Menilai kompetensi mana yang sudah, sebagian, atau belum tercakup
-    kurikulum.
--   Menghasilkan skor keselarasan berbobot.
--   Menampilkan kesenjangan kompetensi (*competency gap*).
--   Memberikan rekomendasi perbaikan kurikulum berdasarkan bukti dan
-    aturan yang dapat dijelaskan.
+### Tujuan Utama:
+-   Memetakan profil kompetensi standar industri IT berbasis taksonomi O\*NET-SOC (`15-xxxx.xx`).
+-   Menilai ketercakupan kompetensi dalam kurikulum akademik (kategori: *Fully Covered*, *Partially Covered*, *Not Covered*, *Insufficient Evidence*).
+-   Menghitung skor keselarasan berbobot (*Weighted Coverage Rate* - WCR) yang objektif dan terukur.
+-   Mendeteksi kesenjangan kurikulum (*competency gap*, *depth gap*, dan *hot technology gap*).
+-   Memberikan rekomendasi perbaikan kurikulum dan pemutakhiran silabus yang dapat ditelusuri (*explainable and traceable*).
+
+---
 
 ## 2. Ruang Lingkup
 
-### Cakupan awal
+### Cakupan Proyek:
+-   **Domain Pekerjaan:** Pekerjaan bidang IT yang terdaftar dalam O\*NET Standard Occupational Classification (SOC) kelompok utama **15-0000** (*Computer and Mathematical Occupations*), seperti *Software Developers*, *Data Scientists*, *Database Administrators*, *Information Security Analysts*, *Network Architects*, dll.
+-   **Katalog Kompetensi O\*NET:**
+    -   *Knowledge Elements* (area teori keilmuan, misal *Computers and Electronics*, *Engineering and Technology*).
+    -   *Transferable & Essential Skills* (keterampilan praktis, *Programming*, *Systems Analysis*, *Complex Problem Solving*, *Critical Thinking*).
+    -   *Software Skills* (bahasa pemrograman, *framework*, database, dan piranti lunak dengan penanda *Hot Technology*).
+    -   *Core Tasks & Detailed Work Activities (DWA)* (aktivitas dan tugas kerja nyata).
+-   **Unit Evaluasi Kurikulum:** Dokumen kurikulum resmi program studi (D3, D4, atau S1), mencakup daftar mata kuliah, CPL, CPMK, RPS, silabus, dan asesmen.
+-   **Analisis Kesenjangan:** Gap cakupan materi, kesenjangan kedalaman (*depth gap* terhadap target Level O\*NET), dan ketertinggalan teknologi (*outdated tools vs hot tech*).
+-   **Validasi Tingkat Pendidikan:** Pemanfaatan *Job Zones* O\*NET untuk memastikan target pekerjaan selaras dengan jenjang akademik program studi.
 
--   Pekerjaan (*occupations*) di bidang IT.
--   Kompetensi, keterampilan (*skills*), dan pengetahuan (*knowledge*)
-    yang dibutuhkan tiap pekerjaan.
--   Evaluasi satu kurikulum atau program studi terhadap satu atau
-    beberapa pekerjaan target.
--   Analisis cakupan dan kesenjangan kompetensi.
--   Penjelasan hasil berdasarkan data sumber, bukti pembelajaran, dan
-    aturan inferensi.
+### Di Luar Cakupan:
+-   Penilaian kompetensi atau transkrip nilai individu mahasiswa.
+-   Jaminan serapan kerja lulusan di industri.
+-   Pengganti otoritas dosen/senat akademik dalam penetapan kurikulum (sistem berfungsi sebagai *decision support system* bagi pengelola kurikulum/kaprodi).
+-   Pencocokan dangkal berbasis judul mata kuliah semata (*string matching* judul tanpa meneliti RPS/CPMK).
 
-### Di luar cakupan awal
+---
 
--   Menilai kemampuan aktual individu mahasiswa.
--   Menjamin bahwa lulusan pasti diterima bekerja.
--   Menggantikan keputusan akademik dosen atau pengelola program studi.
--   Menganggap kecocokan judul mata kuliah sebagai bukti bahwa
-    kompetensi telah dikuasai.
+## 3. Sumber Pengetahuan: Database O\*NET
 
-## 3. Sumber Pengetahuan
+Proyek ini sepenuhnya memanfaatkan **O\*NET Database (Release 31.0)** sebagai basis data standar kompetensi dunia kerja. Rincian struktur, skema tabel, dan analisis fungsional 45 file CSV O\*NET telah didokumentasikan secara rinci pada:
+👉 [Panduan dan Penjelasan Dataset O\*NET (Release 31.0)](file:///d:/PELAJARAN/Semester%205/KBR/Projek/data/database%20ONET/penjelasan_dataset_onet.md)
 
-### 3.1 ESCO
+### 3.1 Mengapa O\*NET Menjadi Sumber Tunggal yang Memadai?
+Pilihan untuk menggunakan O\*NET secara eksklusif (tanpa klasifikasi eksternal seperti ESCO) menyederhanakan arsitektur integrasi data dan menghilangkan inkonsistensi *crosswalk*, dengan keunggulan utama:
+1. **Model Pengetahuan Terintegrasi (*Content Model*):** O\*NET memiliki hierarki terstruktur yang menghubungkan pekerjaan, karakteristik pekerja, pengetahuan, keterampilan, aktivitas kerja, hingga konteks organisasi secara konsisten.
+2. **Ukuran Empiris Kuat (*Importance* & *Level*):** Tidak seperti taksonomi kualitatif murni, O\*NET menyertakan skor kepentingan (*Importance*) dan jangkar perilaku kedalaman (*Level with behavioral anchors*) yang dihasilkan dari survei ribuan praktisi dan analis jabatan.
+3. **Katalog Teknologi Mutakhir (*Software Skills & Hot Tech*):** O\*NET memelihara daftar piranti lunak riil dan menandai tren industri terkini (*Hot Technology* dan *In Demand*), memudahkan audit modernitas kurikulum IT.
+4. **Validasi Jenjang Akademik (*Job Zones*):** Menetapkan tingkat persiapan kerja (Job Zone 1 s.d. 5) dan profil tingkat pendidikan (`education.csv`), memastikan kesesuaian target program studi (misal jenjang S1 umumnya menyasar Job Zone 4).
 
-ESCO (*European Skills, Competences, Qualifications and Occupations*)
-digunakan untuk: - Mengidentifikasi pekerjaan dan konsep
-keterampilan/pengetahuan. - Mengambil relasi antara pekerjaan dengan
-keterampilan. - Memanfaatkan hierarki, URI, dan relasi konsep untuk
-membangun knowledge graph. - Menjadi sumber klasifikasi dan pengayaan
-hubungan antarkonsep.
+### 3.2 Dataset O\*NET Prioritas (Arsitektur Bertahap)
 
-Sumber resmi: - Klasifikasi:
-https://esco.ec.europa.eu/en/classification - Unduhan:
-https://esco.ec.europa.eu/en/use-esco/download - API:
-https://esco.ec.europa.eu/en/use-esco/use-esco-services-api/esco-web-service-api
+Untuk memastikan implementasi terarah, pemanfaatan dataset O\*NET dibagi menjadi dua fase:
 
-**Pilihan unduhan yang disarankan untuk tahap awal:** - Dataset: ESCO
-dataset v1.2.1 (atau versi resmi terbaru yang dipilih dan dicatat). -
-Content: Classification. - File type: CSV. - Language: English, jika
-tersedia dan sesuai kebutuhan.
+```mermaid
+graph LR
+    subgraph MVP["Fase MVP (6 File Wajib)"]
+        F1["occupation_data.csv"]
+        F2["knowledge.csv"]
+        F3["transferable_skills.csv"]
+        F4["software_skills.csv"]
+        F5["job_zones.csv"]
+        F6["scales_reference.csv & level_scale_anchors.csv"]
+    end
 
-Prioritaskan file yang memuat occupations, skills/knowledge, serta
-relasi occupation--skill. Nama file persis dapat berbeda menurut
-paket/versi yang diunduh; periksa isi paket sebelum membuat pipeline.
+    subgraph Expansion["Fase Pengayaan (Lanjutan)"]
+        E1["task_statements.csv & task_ratings.csv"]
+        E2["essential_skills.csv"]
+        E3["work_styles.csv & abilities.csv"]
+        E4["job_titles.csv & sample_of_reported_titles.csv"]
+        E5["tasks_to_dwas.csv & work_activities.csv"]
+    end
 
-Bagian *ESCO datamodel* bersifat tambahan untuk tahap awal. Format RDF
-dapat dipertimbangkan jika sistem memerlukan representasi
-semantik/ontologi langsung.
+    MVP --> Expansion
+```
 
-### 3.2 O\*NET
+#### A. Komponen Prioritas Utama (MVP):
+1. **`occupation_data.csv` (🔴 Wajib):** Master katalog pekerjaan untuk memfilter kelompok profesi IT (prefix kode SOC `15-`).
+2. **`knowledge.csv` (🔴 Wajib):** Standar area pengetahuan teori kurikulum lengkap dengan nilai *Importance* ($IM$) dan *Level* ($LV$).
+3. **`transferable_skills.csv` (🔴 Wajib):** Standar keterampilan terapan dan pemecahan masalah (*Programming, Systems Analysis, Technology Design*) beserta $IM$ dan $LV$.
+4. **`software_skills.csv` (🔴 Wajib):** Audit modernitas teknologi di silabus kurikulum dengan memanfaatkan flag `Hot Technology = 'Y'`.
+5. **`job_zones.csv` (🔴 Wajib):** Validasi kelayakan jenjang pendidikan target pekerjaan terhadap program studi (misal Sarjana S1 $\leftrightarrow$ Job Zone 4).
+6. **`scales_reference.csv` & `level_scale_anchors.csv` (🔴 Wajib):** Kamus skala normalisasi serta tolok ukur perilaku nyata untuk menentukan standar kedalaman materi.
 
-O\*NET digunakan terutama untuk informasi pekerjaan dan ukuran kebutuhan
-kompetensi, termasuk: - **Importance**: seberapa penting suatu
-skill/knowledge untuk pekerjaan. - **Level**: tingkat atau kedalaman
-yang dibutuhkan pada kompetensi tertentu, jika tersedia untuk elemen
-terkait.
+#### B. Komponen Pengayaan (Fase Lanjutan):
+1. **`task_statements.csv` & `task_ratings.csv`:** Uraian tugas kerja inti (*Core Tasks*) untuk validasi kesesuaian modul praktikum dan tugas besar perkuliahan.
+2. **`essential_skills.csv`:** Evaluasi keterampilan literasi dasar (*Critical Thinking, Active Learning, Mathematics*).
+3. **`abilities.csv` & `work_styles.csv`:** Evaluasi capaian kemampuan kognitif tingkat tinggi (HOTS) dan CPL aspek sikap (*Analytical Thinking, Attention to Detail*).
+4. **`job_titles.csv`:** Kamus alias dan sinonim posisi industri untuk mendukung modul pencocokan NLP profil lulusan.
 
-Sumber resmi: - Database: https://www.onetcenter.org/database.html -
-Portal pekerjaan: https://www.onetonline.org/ - Crosswalk:
-https://www.onetcenter.org/crosswalks.html
+### 3.3 Sumber Data Kurikulum Akademik
+Data kurikulum program studi yang diinputkan ke dalam sistem:
+- **Identitas Program Studi & Jenjang:** Nama prodi, jenjang (D3/D4/S1), total SKS kelulusan.
+- **Profil Lulusan & CPL:** Rumusan Capaian Pembelajaran Lulusan ranah Pengetahuan, Keterampilan Khusus, dan Sikap.
+- **Katalog Mata Kuliah:** Kode MK, Nama MK, Bobot SKS (Teori/Praktikum), Semester, Mata Kuliah Prasyarat.
+- **Rencana Pembelajaran Semester (RPS):**
+    - CPMK (Capaian Pembelajaran Mata Kuliah) dan Sub-CPMK.
+    - Deskripsi materi/topik mingguan.
+    - Daftar tools / software / bahasa pemrograman yang digunakan di laboratorium.
+    - Metode pembelajaran (*Project-Based Learning*, *Case Method*, praktikum).
+    - Metode dan instrumen asesmen (soal ujian, rubrik tugas/proyek).
 
-Importance dan Level **tidak memiliki arti yang sama**. Importance dapat
-digunakan sebagai bobot utama, sedangkan Level dapat membantu menentukan
-standar kedalaman kompetensi yang perlu dicapai.
-
-### 3.3 Crosswalk ESCO--O\*NET
-
-Crosswalk membantu menghubungkan pekerjaan pada dua klasifikasi.
-Crosswalk occupation **tidak otomatis memetakan semua skill secara
-satu-ke-satu**.
-
-Strategi: 1. Gunakan crosswalk jika tersedia dan dapat diunduh. 2.
-Simpan ID/URI asli ESCO dan kode O\*NET. 3. Verifikasi hasil pemetaan
-pekerjaan. 4. Lakukan penyelarasan kompetensi secara terpisah. 5. Jangan
-menggabungkan dua konsep hanya karena labelnya mirip.
-
-Jika crosswalk tidak dapat diakses, pengembangan dapat dimulai dari ESCO
-dan O\*NET secara terpisah. Crosswalk dapat ditambahkan kemudian sebagai
-lapisan integrasi.
-
-### 3.4 Data kurikulum
-
-Data masukan ideal: - Daftar mata kuliah dan SKS. - CPL (Capaian
-Pembelajaran Lulusan). - CPMK (Capaian Pembelajaran Mata Kuliah). -
-RPS. - Materi atau topik pembelajaran. - Bentuk pembelajaran/asesmen,
-bila tersedia.
-
-Jika data hanya berisi nama mata kuliah dan SKS, hasilnya harus
-diperlakukan sebagai **estimasi awal berkeyakinan rendah**. CPL, CPMK,
-RPS, dan bukti asesmen memberikan dasar penilaian yang lebih kuat.
+---
 
 ## 4. Konsep dan Model Pengetahuan
 
-Gunakan lapisan konsep bersama (*canonical competency layer*) untuk
-menghubungkan istilah dari ESCO, O\*NET, dan dokumen kurikulum tanpa
-menghapus asal-usul data.
-
-### Entitas utama
-
-  -----------------------------------------------------------------------
-  Entitas                             Fungsi
-  ----------------------------------- -----------------------------------
-  `Occupation`                        Pekerjaan IT yang dievaluasi
-
-  `Competency`                        Konsep kompetensi umum yang telah
-                                      diselaraskan
-
-  `Skill`                             Keterampilan yang diperlukan
-
-  `Knowledge`                         Pengetahuan yang diperlukan
-
-  `CompetencyRequirement`             Kebutuhan kompetensi khusus untuk
-                                      suatu pekerjaan, termasuk bobot dan
-                                      level
-
-  `Curriculum`                        Kurikulum atau program studi yang
-                                      dievaluasi
-
-  `Course`                            Mata kuliah beserta SKS
-
-  `LearningOutcome`                   CPL/CPMK yang menjadi target
-                                      pembelajaran
-
-  `LearningEvidence`                  Bukti dari RPS, materi, tugas,
-                                      praktikum, atau asesmen
-
-  `CoverageAssessment`                Penilaian cakupan kompetensi
-                                      beserta alasan dan sumber bukti
-
-  `EvaluationResult`                  Skor, gap, dan rekomendasi akhir
-  -----------------------------------------------------------------------
-
-### Relasi yang disarankan
-
--   `Occupation` ---requires→ `CompetencyRequirement`
--   `CompetencyRequirement` ---refers_to→ `Competency`
--   `Competency` ---has_subskill/related_to→ `Competency`
--   `Course` ---has_outcome→ `LearningOutcome`
--   `LearningOutcome` ---supports→ `Competency`
--   `LearningEvidence` ---supports→ `CoverageAssessment`
--   `CoverageAssessment` ---assesses→ `CompetencyRequirement`
--   `EvaluationResult` ---evaluates→ `Curriculum` terhadap `Occupation`
-
-Relasi perlu memiliki sumber, versi, dan status validasi. Jika
-memungkinkan, simpan jenis relasi seperti `exact_match`, `broader_than`,
-`narrower_than`, atau `related_to`.
-
-### Prinsip integrasi data
-
--   Pertahankan URI ESCO dan kode O\*NET sebagai ID sumber.
--   Simpan label asli dan label hasil normalisasi.
--   Simpan provenance: sumber, versi dataset, tanggal ekstraksi, dan
-    metode pemetaan.
--   Hindari *double counting* ketika dua sumber merepresentasikan
-    kompetensi yang sama.
--   Bedakan kompetensi yang setara dari kompetensi yang hanya
-    berhubungan.
-
-## 5. Strategi Pembobotan
-
-Pembobotan dilakukan pada **dua sisi yang berbeda**:
-
-1.  **Bobot kebutuhan pekerjaan**: seberapa penting kompetensi bagi
-    pekerjaan target.
-2.  **Bukti cakupan kurikulum**: seberapa jauh kompetensi diajarkan dan
-    didukung oleh bukti pembelajaran.
-
-Bobot pekerjaan dan SKS adalah besaran yang berbeda. Jangan langsung
-mengalikan Importance O\*NET dengan jumlah SKS sebagai satu ukuran tanpa
-normalisasi dan definisi yang jelas.
-
-### 5.1 Bobot kebutuhan kompetensi
-
-Misalkan (I_i) adalah nilai Importance kompetensi ke-(i). Bobot
-ternormalisasi:
-
-\[ w_i = `\frac{I_i}{\sum_{j=1}^{n} I_j}`{=tex} \]
-
-Dengan demikian, total bobot semua kompetensi dalam satu pekerjaan
-adalah 1.
-
-Jika Importance tidak tersedia, jangan otomatis menetapkan bobot 0.
-Tandai sebagai data hilang dan tentukan kebijakan yang eksplisit,
-misalnya melengkapi dari sumber lain atau meminta penilaian pakar. Catat
-metode tersebut.
-
-### 5.2 Menilai cakupan kurikulum
-
-Untuk setiap kompetensi, tentukan nilai cakupan (C_i) dalam rentang
-0--1. Rubrik awal yang dapat diuji:
-
-  -----------------------------------------------------------------------
-                                     Nilai Interpretasi awal
-  ---------------------------------------- ------------------------------
-                                      0.00 Tidak ditemukan bukti
-                                           pembelajaran yang relevan
-
-                                      0.25 Pengenalan sangat terbatas
-
-                                      0.50 Dibahas sebagian, tetapi
-                                           kedalaman/latihan belum
-                                           memadai
-
-                                      0.75 Cakupan cukup kuat, tetapi
-                                           masih ada aspek penting yang
-                                           kurang
-
-                                      1.00 Cakupan dan kedalaman memenuhi
-                                           kriteria yang ditetapkan
-  -----------------------------------------------------------------------
-
-Rubrik ini adalah **usulan desain**, bukan standar resmi ESCO atau
-O\*NET. Definisi operasionalnya perlu disesuaikan dengan jenis
-kompetensi dan divalidasi oleh dosen/pakar.
-
-### 5.3 Peran SKS
-
-SKS adalah indikator intensitas pembelajaran, bukan bukti kompetensi
-secara langsung. SKS dapat menjadi salah satu faktor dalam menilai
-cakupan, bersama: - Kesesuaian CPL/CPMK. - Proporsi materi yang
-relevan. - Kedalaman materi. - Praktikum, proyek, dan tugas. - Bentuk
-asesmen yang menguji kompetensi.
-
-Contoh ilustratif: mata kuliah 3 SKS dengan perkiraan 50% konten SQL
-memiliki sekitar 1,5 SKS ekuivalen yang relevan dengan SQL. Mata kuliah
-lain 3 SKS dengan 20% konten SQL memiliki sekitar 0,6 SKS ekuivalen.
-Total 2,1 SKS ekuivalen **tidak otomatis berarti cakupan SQL 100%**;
-kedalaman, hasil pembelajaran, dan asesmennya tetap harus dinilai.
-
-Hindari menghitung materi yang sama berulang kali pada beberapa mata
-kuliah tanpa aturan deduplikasi.
-
-## 6. Rumus Weighted Coverage Rate
-
-Jika (w_i) adalah bobot kebutuhan pekerjaan dan (C_i) adalah skor
-cakupan kurikulum:
-
-\[ WCR =
-`\frac{\sum_{i=1}^{n} w_i C_i}{\sum_{i=1}^{n} w_i}`{=tex}`\times 100`{=tex}%
-\]
-
-Jika bobot telah dinormalisasi sehingga (`\sum `{=tex}w_i=1), rumus
-menjadi:
-
-\[ WCR = `\left`{=tex}(`\sum`{=tex}\_{i=1}\^{n} w_i
-C_i`\right`{=tex})`\times 100`{=tex}% \]
-
-Interpretasi: WCR menunjukkan seberapa besar kebutuhan kompetensi
-berbobot dari pekerjaan target yang telah dicakup kurikulum menurut
-rubrik sistem. WCR **bukan probabilitas diterima kerja dan bukan bukti
-bahwa lulusan pasti kompeten**.
-
-### Skor pendamping
-
-Selain WCR, laporkan: - **Coverage count/rate**: proporsi jumlah
-kompetensi yang tercakup, tanpa bobot. - **Critical gaps**: kompetensi
-penting yang belum atau baru sebagian tercakup. - **Evidence
-completeness**: proporsi kompetensi yang memiliki bukti kurikulum
-memadai. - **Confidence**: tingkat keyakinan penilaian berdasarkan
-kualitas data dan validasi.
-
-Hindari menetapkan label seperti "baik", "cukup", atau "buruk" sebelum
-ambang batasnya divalidasi dengan pakar dan diuji pada kurikulum nyata.
-
-## 7. Aturan Inferensi
-
-Sistem menggabungkan aturan berbasis pengetahuan dengan pembobotan
-numerik.
-
-Contoh aturan awal:
-
--   **R1 --- Tidak tercakup:** Jika tidak ada CPL/CPMK, materi, atau
-    bukti pembelajaran relevan yang ditemukan, tetapkan status
-    `NOT_COVERED` dan (C_i=0).
--   **R2 --- Tercakup sebagian:** Jika bukti relevan ada tetapi hanya
-    mencakup sebagian aspek atau kedalamannya belum memenuhi kriteria,
-    tetapkan `PARTIAL` dan berikan skor sesuai rubrik.
--   **R3 --- Tercakup:** Jika CPL/CPMK, materi, dan asesmen memberikan
-    bukti yang memenuhi kriteria kompetensi, tetapkan `COVERED` dengan
-    skor sesuai rubrik.
--   **R4 --- Bukti tidak cukup:** Jika informasi kurikulum terlalu minim
-    atau ambigu, tetapkan `INSUFFICIENT_EVIDENCE`; jangan otomatis
-    menyimpulkan bahwa kompetensi tidak diajarkan.
--   **R5 --- Konflik bukti:** Jika dokumen saling bertentangan, tandai
-    `NEEDS_REVIEW` untuk pemeriksaan ahli.
--   **R6 --- Validasi pemetaan:** Jika pemetaan occupation atau
-    kompetensi belum tervalidasi, beri status `UNVERIFIED` dan jangan
-    memperlakukannya sebagai fakta pasti.
-
-Setiap hasil inferensi sebaiknya menyimpan: aturan yang dipicu, data
-masukan, sumber bukti, skor, alasan, dan status validasi.
-
-## 8. Alur Sistem
-
-1.  **Ingest data pekerjaan:** impor dataset ESCO dan O\*NET.
-2.  **Normalisasi:** bersihkan label, ID, bahasa, duplikasi, dan versi.
-3.  **Pemetaan pekerjaan:** hubungkan occupation ESCO dan O\*NET bila
-    memungkinkan.
-4.  **Penyelarasan kompetensi:** bangun lapisan kompetensi bersama
-    dengan provenance.
-5.  **Input kurikulum:** impor mata kuliah, SKS, CPL, CPMK, RPS, materi,
-    dan asesmen.
-6.  **Ekstraksi dan pemetaan:** hubungkan hasil pembelajaran dengan
-    kompetensi yang relevan.
-7.  **Validasi ahli:** tinjau kandidat pemetaan dan bukti yang ambigu.
-8.  **Inferensi:** tentukan status cakupan per kompetensi.
-9.  **Perhitungan:** hitung WCR dan metrik pendamping.
-10. **Gap analysis:** urutkan kekurangan berdasarkan bobot, skor
-    cakupan, dan tingkat kepentingan.
-11. **Pelaporan:** tampilkan hasil, bukti, sumber, ketidakpastian, dan
-    rekomendasi.
-
-## 9. Pemanfaatan NLP dan Embedding
-
-NLP/embedding dapat membantu: - Mencocokkan istilah kompetensi dengan
-CPL/CPMK dan materi. - Menemukan kandidat relasi dari dokumen teks. -
-Mengelompokkan istilah yang mirip dan mendeteksi kemungkinan duplikasi.
-
-Namun, kemiripan semantik **tidak cukup untuk menetapkan kompetensi
-telah tercakup**. Contohnya, penyebutan "database" dalam deskripsi mata
-kuliah tidak membuktikan bahwa mahasiswa mempelajari optimasi query atau
-desain basis data.
-
-Strategi yang disarankan: 1. Gunakan pencocokan kata kunci dan embedding
-untuk menghasilkan kandidat. 2. Gunakan aturan dan konteks untuk
-menyaring kandidat. 3. Minta validasi ahli pada pemetaan berisiko atau
-berkeyakinan rendah. 4. Simpan keputusan validasi sebagai data yang
-dapat diaudit.
-
-## 10. Arsitektur Teknologi Awal
-
-Arsitektur yang disarankan dan masih dapat diubah:
-
-  -----------------------------------------------------------------------
-  Komponen                Opsi awal               Peran
-  ----------------------- ----------------------- -----------------------
-  Pengolahan data         Python, pandas          Impor, pembersihan,
-                                                  normalisasi,
-                                                  perhitungan
-
-  Penyimpanan knowledge   Neo4j                   Menyimpan occupation,
-  graph                                           competency, course,
-                                                  evidence, dan relasi
-
-  API/backend             FastAPI                 Menyediakan endpoint
-                                                  evaluasi dan
-                                                  pengelolaan data
-
-  Antarmuka               React                   Input kurikulum,
-                                                  memilih occupation,
-                                                  melihat hasil
-
-  Penyimpanan             CSV saat prototipe;     Menyimpan data mentah,
-  dokumen/data            database sesuai         dokumen, dan hasil
-                          kebutuhan               evaluasi
-
-  NLP/embedding           Model embedding yang    Mengusulkan pemetaan
-                          sesuai                  teks
-
-  Pengujian               Unit test, integration  Memastikan aturan dan
-                          test, validasi pakar    skor dapat dipercaya
-  -----------------------------------------------------------------------
-
-Neo4j merupakan pilihan praktis untuk prototipe knowledge graph, bukan
-satu-satunya pilihan. RDF/OWL, SHACL, dan SPARQL dapat dipertimbangkan
-jika dibutuhkan ontologi formal dan validasi semantik. Pilih satu
-pendekatan utama pada prototipe agar lingkup tidak melebar.
+Dengan mengadopsi O\*NET sebagai sumber tunggal, **sistem tidak lagi memerlukan lapisan rekonsiliasi antar-taksonomi (*canonical crosswalk layer*)** yang rumit. Sistem mengadopsi secara langsung struktur hierarkis **O\*NET Content Model**.
+
+### 4.1 Entitas Pengetahuan Utama
+
+| Entitas | Deskripsi / Fungsi | Sumber Data |
+|:---|:---|:---|
+| `OnetOccupation` | Entitas profesi IT (kode O\*NET-SOC dan nama jabatan) | `occupation_data.csv` |
+| `KnowledgeElement` | Area pengetahuan teoritis terstandar (misal: *Computers and Electronics*) | `knowledge.csv` |
+| `SkillElement` | Keterampilan praktis/terapan (misal: *Programming*, *Systems Analysis*) | `transferable_skills.csv`, `essential_skills.csv` |
+| `SoftwareTool` | Tools, piranti lunak, dan bahasa pemrograman industri | `software_skills.csv` |
+| `TaskStatement` | Deskripsi tugas konkret di dunia kerja | `task_statements.csv` |
+| `CompetencyRequirement` | Relasi kebutuhan kompetensi pekerjaan tertentu, memuat skor $IM$ dan $LV$ | Tabel asosiasi O\*NET |
+| `Curriculum` | Kurikulum atau program studi yang dievaluasi | Dokumen Kurikulum |
+| `Course` | Mata kuliah beserta beban SKS dan semester | Kurikulum Program Studi |
+| `LearningOutcome` | CPL dan CPMK yang menjadi target capaian | Kurikulum / RPS |
+| `LearningEvidence` | Bukti silabus, materi kuliah, praktikum, dan instrumen asesmen | RPS / Modul Ajar |
+| `CoverageAssessment` | Hasil inferensi pemenuhan kompetensi beserta skor dan penjelasan | Output Rule Engine |
+| `EvaluationResult` | Hasil agregat evaluasi keselarasan (WCR, gap, rekomendasi) | Output Sistem Pakar |
+
+### 4.2 Skema Relasi (Graph Schema)
+
+```mermaid
+graph TD
+    Curriculum["Curriculum (Program Studi)"] -->|has_course| Course["Course (Mata Kuliah)"]
+    Course -->|has_outcome| LO["LearningOutcome (CPL / CPMK)"]
+    Course -->|provides_evidence| Evidence["LearningEvidence (Silabus, Praktikum, Asesmen)"]
+    
+    Evidence -->|supports| Assessment["CoverageAssessment (Evaluasi Cakupan & Level)"]
+    LO -->|mapped_to| Assessment
+
+    Assessment -->|evaluates| Requirement["CompetencyRequirement (IM, LV, Target)"]
+    
+    Occ["OnetOccupation (O*NET-SOC 15-xxxx)"] -->|requires| Requirement
+    Requirement -->|specifies_knowledge| Know["KnowledgeElement"]
+    Requirement -->|specifies_skill| Skill["SkillElement"]
+    Requirement -->|specifies_software| Soft["SoftwareTool (Hot Tech)"]
+    Requirement -->|specifies_task| Task["TaskStatement"]
+    
+    Assessment -->|aggregates_to| Result["EvaluationResult (WCR, Gaps, Recommendations)"]
+    Occ -->|target_of| Result
+```
+
+### 4.3 Prinsip Representasi Data:
+- **Identitas Baku O\*NET:** Menggunakan `O*NET-SOC Code` (contoh: `15-1252.00`) dan `Element ID` O\*NET (contoh: `2.C.3.a`, `2.A.1.a`) sebagai *primary key* unik.
+- **Integritas Versi:** Mencatat metadata versi database (`O*NET Release 31.0`).
+- **Keterlacakan (*Provenance*):** Setiap penilaian dalam `CoverageAssessment` merekam ID mata kuliah, baris RPS/CPMK pendukung, dan elemen O\*NET yang dipetakan.
+
+---
+
+## 5. Strategi Pembobotan dan Ambang Kedalaman
+
+Pembobotan dalam sistem ini bersumber langsung dari metrik empiris O\*NET:
+
+### 5.1 Bobot Kepentingan Pekerjaan ($w_i$)
+Nilai *Importance* ($IM_i \in [1.00, 5.00]$) dari `knowledge.csv` dan `transferable_skills.csv` digunakan sebagai dasar penentuan bobot kebutuhan industri.
+
+Normalisasi skala $IM$ ke interval $[0, 1]$:
+$$IM_{norm, i} = \frac{IM_i - IM_{min}}{IM_{max} - IM_{min}} = \frac{IM_i - 1.0}{5.0 - 1.0}$$
+
+Bobot relatif kompetensi ke-$i$ terhadap seluruh kompetensi yang disyaratkan untuk pekerjaan target:
+$$w_i = \frac{IM_{norm, i}}{\sum_{j=1}^{n} IM_{norm, j}}$$
+Sehingga: $\sum_{i=1}^{n} w_i = 1.0$
+
+### 5.2 Standar Ambang Kedalaman ($L_{req}$)
+O\*NET menyediakan ukuran kedalaman melalui skala *Level* ($LV_i \in [0.00, 7.00]$):
+- **$L_{req, i} = LV_i$**: Tingkat kemahiran minimum yang diharapkan industri.
+- Deskripsi perilaku pada `level_scale_anchors.csv` dijadikan rubrik standar untuk menentukan estimasi kedalaman yang dicapai materi kurikulum ($L_{curr, i}$).
+
+### 5.3 Rubrik Penilaian Cakupan Kurikulum ($C_i$)
+Nilai pemenuhan cakupan kurikulum ($C_i \in [0.00, 1.00]$) dihitung berdasarkan integrasi bukti materi, kedalaman, dan asesmen:
+
+| Nilai ($C_i$) | Status | Kriteria Operasional |
+|:---:|:---:|:---|
+| **0.00** | `NOT_COVERED` | Tidak ditemukan bukti CPL, CPMK, maupun materi pembelajaran yang relevan. |
+| **0.25** | `INTRODUCTORY` | Disebutkan dalam silabus sebatas pengantar teoretis tanpa latihan terapan ($L_{curr} \ll L_{req}$). |
+| **0.50** | `PARTIAL` | Dibahas dalam perkuliahan dengan praktikum terbatas, namun instrumen asesmen atau kedalaman belum memenuhi standar industri ($L_{curr} < L_{req}$). |
+| **0.75** | `SUBSTANTIAL` | Cakupan materi dan praktikum kuat, namun bukti asesmen proyek komprehensif belum lengkap ($L_{curr} \approx L_{req}$). |
+| **1.00** | `FULLY_COVERED` | Materi diajarkan tuntas, didukung praktikum/proyek mandiri, dan diuji dalam asesmen dengan tingkat kedalaman memenuhi standar ($L_{curr} \ge L_{req}$). |
+
+### 5.4 Peran SKS sebagai Pengali Intensitas
+SKS merefleksikan alokasi waktu dan beban studi mahasiswa, bukan jaminan kompetensi. Dalam evaluasi, SKS berfungsi memvalidasi apakah waktu pembelajaran memadai untuk mencapai level kedalaman yang ditargetkan:
+- **Intensitas Ekuivalen:** Jika topik diajarkan selama 4 minggu pada mata kuliah 3 SKS (16 minggu), SKS ekuivalen $= \frac{4}{16} \times 3 = 0.75$ SKS.
+- Aturan konsistensi: Suatu kompetensi dengan target $L_{req} > 5.0$ (kategori lanjut/spesialis) mustahil mencapai status `FULLY_COVERED` hanya dengan alokasi $\le 0.5$ SKS ekuivalen.
+
+---
+
+## 6. Rumus Weighted Coverage Rate (WCR) dan Metrik Evaluasi
+
+### 6.1 Rumus Utama WCR
+Skor keselarasan keseluruhan kurikulum terhadap pekerjaan IT target dihitung dengan rumus *Weighted Coverage Rate*:
+
+$$WCR = \left( \sum_{i=1}^{n} w_i \times C_i \right) \times 100\%$$
+
+*Di mana:*
+- $w_i$: Bobot ternormalisasi kompetensi ke-$i$ (berdasarkan $IM$ O\*NET).
+- $C_i$: Skor pemenuhan kurikulum untuk kompetensi ke-$i$ ($0.00 \le C_i \le 1.00$).
+- $WCR$: Persentase keselarasan tertimbang kurikulum terhadap profil pekerjaan target ($0\% - 100\%$).
+
+### 6.2 Metrik Evaluasi Pendamping
+Untuk menghindari kesimpulan bias, WCR wajib didampingi 4 metrik spesifik:
+
+1. **Unweighted Coverage Rate (UCR):**
+   $$UCR = \frac{N_{\text{covered}}}{N_{\text{total}}} \times 100\%$$
+   Menunjukkan persentase murni jumlah kompetensi yang tersentuh kurikulum tanpa pembobotan.
+
+2. **Depth Alignment Index (DAI):**
+   $$DAI = \frac{1}{|K_{\text{eval}}|} \sum_{i \in K_{\text{eval}}} \min\left(1.0, \frac{L_{curr, i}}{L_{req, i}}\right) \times 100\%$$
+   Mengukur apakah kurikulum mengajarkan kompetensi hingga kedalaman yang diharapkan industri.
+
+3. **Hot Technology Coverage Index (HTCI):**
+   $$HTCI = \frac{N_{\text{hot tools in curriculum}}}{N_{\text{hot tools in O*NET for occupation}}} \times 100\%$$
+   Mengukur modernitas piranti lunak/teknologi di laboratorium terhadap software berlabel `Hot Technology = 'Y'` pada O\*NET `software_skills.csv`.
+
+4. **Evidence Confidence Score:**
+   Rasio keterpenuhan bukti (CPL + CPMK + Silabus + Asesmen) terhadap total klaim cakupan, memastikan penilaian tidak didasarkan pada spekulasi.
+
+---
+
+## 7. Basis Aturan Inferensi (*Rule Engine*)
+
+Mesin inferensi menggabungkan logika penalaran berbasis aturan dengan parameter O\*NET:
+
+```mermaid
+graph TD
+    Start["Input: Elemen Kompetensi O*NET (IM, LV, HotTech)"] --> R_Evidence{"Apakah Ada Bukti Pembelajaran?"}
+    R_Evidence -- Tidak --> R1["R1: Set NOT_COVERED (C_i = 0.0)"]
+    R_Evidence -- Bukti Ambigu/Kurang --> R4["R4: Set INSUFFICIENT_EVIDENCE (C_i = 0.0, Flag Review)"]
+    R_Evidence -- Ada Bukti --> R_Depth{"Evaluasi Kedalaman vs O*NET Level"}
+    
+    R_Depth -- "L_curr >= L_req & Asesmen Teruji" --> R3["R3: Set FULLY_COVERED (C_i = 1.0)"]
+    R_Depth -- "L_curr < L_req atau Asesmen Kurang" --> R2["R2: Set PARTIAL / SUBSTANTIAL (C_i = 0.25 - 0.75)"]
+    
+    Start --> R_Tech{"Pemeriksaan Software Skills"}
+    R_Tech -- "Hot Technology = 'Y' & Tidak di Silabus" --> R7["R7: Picu HOT_TECH_GAP Alert"]
+    
+    Start --> R_Zone{"Validasi Jenjang Akademik"}
+    R_Zone -- "Prodi S1 vs O*NET Job Zone 5" --> R8["R8: Picu ADVANCED_PREPARATION Warning"]
+```
+
+### Rincian Aturan:
+- **R1 (Not Covered):** JIKA tidak ditemukan kata kunci, CPL, CPMK, maupun topik silabus yang berkorelasi dengan elemen O\*NET, MAKA tetapkan status `NOT_COVERED`, $C_i = 0.0$, dan catat sebagai *Competency Gap*.
+- **R2 (Partial Coverage & Depth Gap):** JIKA topik dibahas di silabus TETAPI $L_{curr} < L_{req}$ (berdasarkan jangkar perilaku `level_scale_anchors.csv`), MAKA tetapkan status `PARTIAL`, $C_i = 0.50$, dan tandai sebagai *Depth Gap*.
+- **R3 (Full Coverage):** JIKA topik dibahas, didukung praktikum, diuji dalam evaluasi asesmen, dan memenuhi $L_{curr} \ge L_{req}$, MAKA tetapkan status `FULLY_COVERED` dan $C_i = 1.00$.
+- **R4 (Insufficient Evidence):** JIKA hanya ditemukan nama mata kuliah tanpa rincian silabus/CPMK yang jelas, MAKA tetapkan status `INSUFFICIENT_EVIDENCE` (sistem tidak boleh mengasumsikan materi telah diajarkan).
+- **R5 (Critical Gap Priority):** JIKA suatu elemen O\*NET memiliki $IM_i \ge 4.0$ (kategori sangat penting) DAN kurikulum memiliki $C_i \le 0.25$, MAKA klasifikasikan sebagai **`CRITICAL_GAP`** dengan prioritas rekomendasi tertinggi.
+- **R6 (Hot Technology Audit):** JIKA sebuah software pada `software_skills.csv` memiliki status `Hot Technology = 'Y'` untuk pekerjaan sasaran TETAPI tidak tercantum dalam modul perkuliahan/praktikum, MAKA bangkitkan rekomendasi pemutakhiran tools teknologi perkuliahan (*Hot Tech Gap*).
+- **R7 (Job Zone Validation):** JIKA kurikulum yang dievaluasi adalah jenjang Sarjana (S1) TETAPI pekerjaan sasaran memiliki `Job Zone = 5` (*requires Master/Ph.D.*), MAKA berikan notifikasi bahwa kesenjangan wajar terjadi pada kompetensi riset tingkat lanjut.
+
+---
+
+## 8. Alur Kerja Sistem (*End-to-End Pipeline*)
+
+```mermaid
+flowchart TD
+    subgraph S1["1. Pipeline Ingesti O*NET"]
+        A1["Unduh Dataset O*NET 31.0"] --> A2["Filter IT Occupations (SOC 15-xxxx)"]
+        A2 --> A3["Ekstrak Knowledge, Skills, Tools, Level Anchors"]
+        A3 --> A4["Bangun Knowledge Graph O*NET (Neo4j / Graph DB)"]
+    end
+
+    subgraph S2["2. Pipeline Dokumen Kurikulum"]
+        B1["Dokumen Kurikulum (RPS, CPL, CPMK, Silabus)"] --> B2["Ekstraksi Teks & Metadata SKS"]
+        B2 --> B3["Multilingual Embedding & Keyword Matcher"]
+    end
+
+    subgraph S3["3. Mesin Inferensi & Evaluasi"]
+        A4 & B3 --> C1["Pemetaan Kandidat Bukti Pembelajaran"]
+        C1 --> C2["Rule Engine (Aturan R1 - R7)"]
+        C2 --> C3["Kalkulasi Skor (WCR, UCR, DAI, HTCI)"]
+    end
+
+    subgraph S4["4. Pelaporan & Rekomendasi"]
+        C3 --> D1["Dashboard Visualisasi (Radar Chart & Matrix)"]
+        C3 --> D2["Daftar Critical Gaps & Hot Tech Gaps"]
+        C3 --> D3["Rekomendasi Pemutakhiran Kurikulum"]
+    end
+```
+
+### Langkah Operasional:
+1. **Ingest & Filter O\*NET:** Mengimpor tabel O\*NET, melakukan query filter terhadap pekerjaan IT (`O*NET-SOC Code LIKE '15-%'`), serta membangun relasi antar elemen.
+2. **Ingest Kurikulum:** Mengurai dokumen CPL, CPMK, silabus, dan SKS mata kuliah ke dalam struktur entitas sistem.
+3. **Penyelarasan Semantik (Bilingual Semantic Mapping):** Menggunakan teknik *multilingual embedding* untuk menjembatani terminologi kurikulum (Bahasa Indonesia) dengan taksonomi O\*NET (Bahasa Inggris).
+4. **Verifikasi Bukti Pembelajaran:** Meninjau kecocokan bukti terhadap jangkar perilaku level kompetensi.
+5. **Eksekusi Rule Engine:** Menetapkan status cakupan ($C_i$) dan skor kedalaman ($L_{curr}$).
+6. **Kalkulasi Metrik:** Menghitung skor WCR, UCR, indeks kedalaman (DAI), dan gap teknologi (HTCI).
+7. **Penyusunan Rekomendasi:** Menghasilkan laporan analitik per pekerjaan beserta usulan revisi silabus/mata kuliah.
+
+---
+
+## 9. Penyelarasan Bahasa dan Pemanfaatan NLP
+
+Salah satu pertimbangan utama penggunaan O\*NET tunggal adalah perbedaan bahasa antara **taksonomi O\*NET (Bahasa Inggris)** dan **dokumen kurikulum Indonesia (Bahasa Indonesia)**.
+
+### Strategi Pemetaan Semantik Terarah:
+1. **Multilingual Sentence Embeddings:**
+   Memanfaatkan model representasi lintas bahasa (seperti `paraphrase-multilingual-mpnet-base-v2` atau OpenAI text-embedding) untuk menghitung kesamaan semantik antara deskripsi CPMK/RPS berbahasa Indonesia dengan deskripsi elemen O\*NET berbahasa Inggris.
+2. **Kamus Istilah IT Khusus (*Domain Thesaurus*):**
+   Membangun tabel padanan terminologi IT lokal vs standar internasional (contoh: *"Rekayasa Perangkat Lunak"* $\leftrightarrow$ *"Software Engineering"*, *"Struktur Data"* $\leftrightarrow$ *"Data Structures"*, *"Basis Data"* $\leftrightarrow$ *"Database Management Systems"*).
+3. **Pencocokan Entitas Piranti Lunak (*Named Entity Recognition - NER*):**
+   Mencocokkan nama-nama software, library, dan bahasa pemrograman dari `software_skills.csv` (misal *Python, Docker, React, PostgreSQL*) langsung pada teks RPS dan silabus tanpa kendala bahasa.
+4. **Human-in-the-Loop Validation:**
+   Kandidat pemetaan otomatis dengan tingkat kemiripan ambang menengah ($0.65 \le \text{similarity} < 0.85$) diberi status `PENDING_REVIEW` untuk divalidasi oleh kaprodi/dosen pengampu.
+
+---
+
+## 10. Arsitektur Teknologi
+
+| Lapisan Sistem | Teknologi Pilihan | Peran dan Tanggung Jawab |
+|:---|:---|:---|
+| **Data Ingestion & ETL** | Python, Pandas, SQLite | Ekstraksi, filtering kode SOC `15-`, dan normalisasi file CSV O\*NET 31.0. |
+| **Knowledge Graph Storage** | Neo4j (Cypher) | Menyimpan graph relasi O\*NET (`Occupation` $\to$ `Element` $\to$ `Level/Anchors`) dan relasi kurikulum. |
+| **Backend & Rule Engine** | Python, FastAPI | Menyediakan REST API, eksekusi aturan inferensi, dan perhitungan formula WCR. |
+| **NLP & Semantic Matching** | Sentence-Transformers / LangChain | Ekstraksi teks RPS, embedding lintas bahasa, dan kalkulasi kesamaan semantik. |
+| **Frontend / Antarmuka** | React / Next.js, Tailwind CSS / Vanilla CSS, Chart.js / Recharts | Dashboard evaluasi kurikulum, visualisasi radar chart keselarasan, dan audit gap. |
+| **Penyimpanan Dokumen** | PostgreSQL / SQLite | Penyimpanan dokumen kurikulum, riwayat evaluasi, dan catatan validasi pakar. |
+
+---
 
 ## 11. Modul Aplikasi yang Direncanakan
 
-1.  **Data occupation:** cari dan lihat pekerjaan target.
-2.  **Competency profile:** daftar kompetensi, bobot, level, dan sumber.
-3.  **Curriculum management:** unggah/kelola mata kuliah dan dokumen
-    pendukung.
-4.  **Competency mapping:** tinjau hubungan kompetensi dengan
-    CPL/CPMK/materi.
-5.  **Inference engine:** terapkan aturan cakupan.
-6.  **Coverage calculator:** hitung WCR dan metrik pendamping.
-7.  **Gap analysis:** tampilkan kompetensi yang paling membutuhkan
-    perbaikan.
-8.  **Recommendation module:** berikan saran berbasis gap yang
-    ditemukan.
-9.  **Audit/provenance:** tampilkan alasan, sumber, versi data, dan
-    validasi.
-10. **Dashboard/report:** hasil per occupation, per kompetensi, dan
-    lintas occupation.
+1. **IT Occupation Explorer:** Modul penelusuran katalog profesi IT O\*NET-SOC (`15-xxxx.xx`), deskripsi peran, dan daftar pekerjaan terkait.
+2. **Competency Profile Viewer:** Modul penampil profil kompetensi pekerjaan (Knowledge, Skills, Software Tools, Tasks) beserta nilai Importance dan Level.
+3. **Curriculum Manager:** Modul pengunggahan dan pengelolaan kurikulum, mata kuliah, SKS, CPL, CPMK, dan silabus RPS.
+4. **Bilingual Competency Mapper:** Antarmuka peninjauan kecocokan materi kurikulum dengan elemen O\*NET dengan skor kemiripan semantik.
+5. **Inference & Depth Engine:** Modul eksekusi aturan penalaran untuk menentukan status cakupan dan kepatuhan level kedalaman.
+6. **WCR Calculator & Analytics:** Modul perhitungan skor WCR, UCR, DAI, dan HTCI secara real-time.
+7. **Gap & Recommendation Explorer:** Tampilan rinci kesenjangan kurikulum (*critical gaps*, materi kurang mendalam, dan software usang) beserta rekomendasi solutif.
+8. **Audit & Traceability Log:** Transparansi pembuktian (alasan sistem memberikan skor tertentu beserta kutipan silabus dan jangkar O\*NET).
 
-## 12. Bentuk Keluaran
+---
 
-Untuk setiap occupation yang dievaluasi, laporan sebaiknya memuat: -
-Nama dan ID pekerjaan serta sumbernya. - Daftar kompetensi dan bobot. -
-Status cakupan dan skor per kompetensi. - Bukti kurikulum yang mendasari
-skor. - WCR dan coverage rate tanpa bobot. - Daftar critical gaps. -
-Rekomendasi perbaikan yang terhubung dengan gap. - Kompetensi yang belum
-dapat dinilai karena data tidak memadai. - Sumber, versi dataset, dan
-catatan validasi.
+## 12. Format Laporan Evaluasi Kurikulum
 
-## 13. Strategi Validasi dan Evaluasi
+Untuk setiap pekerjaan IT yang dievaluasi, sistem menghasilkan laporan terstruktur:
+1. **Ringkasan Eksekutif:**
+   - Nama Pekerjaan & Kode O\*NET-SOC.
+   - Nilai Akhir: **Weighted Coverage Rate (WCR)**, UCR, dan Depth Alignment Index.
+   - Status Keselarasan Kurikulum.
+2. **Distribusi Cakupan per Ranah:**
+   - Ranah Teori (*Knowledge Coverage*).
+   - Ranah Keterampilan Praktis (*Skills Coverage*).
+   - Ranah Piranti Lunak (*Software & Hot Tech Coverage*).
+3. **Daftar Kesenjangan Kritis (*Critical Competency Gaps*):**
+   - Elemen dengan bobot tinggi ($IM \ge 4.0$) yang belum diajarkan di kurikulum.
+4. **Analisis Kesenjangan Kedalaman (*Depth Gaps*):**
+   - Topik yang sudah diajarkan namun kedalamannya belum memenuhi standar $L_{req}$ industri.
+5. **Audit Modernitas Teknologi (*Hot Tech Gaps*):**
+   - Daftar software berstatus *Hot Technology* yang absen dari silabus praktikum.
+6. **Rekomendasi Aksi Perbaikan Kurikulum:**
+   - Usulan penambahan materi pada mata kuliah tertentu.
+   - Usulan pembaruan software praktikum di laboratorium.
+   - Usulan pembuatan mata kuliah pilihan baru.
 
-Validasi sistem perlu dilakukan pada dua level.
+---
 
-### Validasi pengetahuan dan pemetaan
+## 13. Manajemen Risiko dan Mitigasi
 
--   Pakar/dosen menilai apakah occupation--competency mapping masuk
-    akal.
--   Pakar meninjau kecocokan CPL/CPMK/materi terhadap kompetensi.
--   Ukur kesepakatan antarpenilai bila beberapa pakar terlibat.
--   Catat kasus ambigu dan revisi rubrik berdasarkan hasil evaluasi.
+| Risiko Potensial | Dampak | Strategi Mitigasi Sistem |
+|:---|:---|:---|
+| **Perbedaan Bahasa (ID vs EN)** | Kesalahan pemetaan istilah lokal dengan O\*NET | Menggunakan *multilingual embeddings*, *domain-specific thesaurus*, dan validasi pakar (*Human-in-the-loop*). |
+| **SKS Dianggap Kualitas Pengajaran** | Bias asumsi SKS besar pasti kompeten | Memperlakukan SKS hanya sebagai indikator intensitas waktu; evaluasi utama tetap pada CPMK, silabus, dan asesmen. |
+| **Nama Mata Kuliah Terlalu Umum** | Estimasi bias berkeyakinan rendah | Mengharuskan input silabus mingguan/RPS; jika hanya ada nama MK, sistem membatasi status pada `INSUFFICIENT_EVIDENCE`. |
+| **Granularitas Elemen O\*NET Berbeda** | *Knowledge* bersifat makro, sedangkan *Software* mikro | Memisahkan metrik evaluasi ke dalam domain tersendiri (*Knowledge Index*, *Skill Index*, *Software Index*) sebelum diagregasi. |
+| **Skor WCR Diartikan Jaminan Kerja** | Salah paham interpretasi pengguna | Menampilkan batasan interpretasi secara eksplisit pada dashboard: WCR mengevaluasi kurikulum, bukan kemampuan lulusan. |
+| **Pembaruan Database O\*NET** | Perubahan kode SOC atau bobot survei | Mencatat versi rilis database secara ketat (`O*NET 31.0`) pada setiap log evaluasi untuk menjamin reproduktifitas. |
 
-### Validasi hasil numerik
+---
 
--   Uji perhitungan WCR dengan contoh yang dihitung manual.
--   Pastikan bobot dinormalisasi per occupation.
--   Uji data kosong, kompetensi duplikat, dan bobot yang hilang.
--   Pastikan kompetensi tanpa bukti tidak disamakan dengan kompetensi
-    yang belum dapat dinilai.
--   Lakukan analisis sensitivitas terhadap bobot dan rubrik cakupan.
--   Bandingkan hasil sistem dengan evaluasi ahli, lalu dokumentasikan
-    perbedaan.
+## 14. Rencana Tahapan Pengembangan (Roadmap)
 
-## 14. Risiko dan Mitigasi
+### Fase 1: Pra-Pemrosesan Data O\*NET (Minggu 1)
+- Ekstrak dan bersihkan 6 file CSV prioritas dari O\*NET Database 31.0.
+- Lakukan filter khusus untuk seluruh pekerjaan IT kelompok SOC `15-`.
+- Buat skrip normalisasi skala Importance ($IM$) dan pemetaan level ($LV$).
+- **Luaran:** Database relasional/graph lokal berisi master data kompetensi IT O\*NET.
 
-  -----------------------------------------------------------------------
-  Risiko                              Mitigasi
-  ----------------------------------- -----------------------------------
-  Istilah ESCO dan O\*NET tidak       Gunakan lapisan kompetensi bersama
-  sepenuhnya sama                     dan tipe relasi pemetaan
+### Fase 2: Struktur Data Kurikulum & Pipeline NLP (Minggu 2)
+- Susun skema input data kurikulum (mata kuliah, SKS, CPL, CPMK, silabus RPS).
+- Bangun modul *multilingual embedding* dan pencocokan teks kurikulum terhadap elemen O\*NET.
+- **Luaran:** Modul ekstraksi teks kurikulum dan penemu kandidat relasi kompetensi.
 
-  Crosswalk pekerjaan tidak memetakan Lakukan penyelarasan kompetensi
-  semua skill                         terpisah dan validasi ahli
+### Fase 3: Rule Engine & Kalkulator WCR (Minggu 3)
+- Implementasikan aturan penalaran R1 hingga R7.
+- Implementasikan kalkulasi WCR, UCR, Depth Alignment Index, dan Hot Tech Gap.
+- Uji konsistensi perhitungan menggunakan *dummy dataset* kurikulum dan verifikasi manual.
+- **Luaran:** *Evaluation engine* berbasis Python yang teruji secara fungsional.
 
-  SKS dianggap bukti kompetensi       Gunakan SKS hanya sebagai salah
-                                      satu indikator intensitas
+### Fase 4: Pengembangan Aplikasi Web & Visualisasi (Minggu 4 - 5)
+- Bangun backend API menggunakan FastAPI.
+- Bangun antarmuka dashboard menggunakan React: pemilihan occupation O\*NET, input kurikulum, visualisasi grafik keselarasan, dan audit gap.
+- **Luaran:** Prototipe aplikasi web sistem pakar siap pakai.
 
-  Nama mata kuliah terlalu umum       Evaluasi CPL, CPMK, RPS, materi,
-                                      proyek, dan asesmen
+### Fase 5: Pengujian & Validasi Ahli (Minggu 6)
+- Uji sistem menggunakan dokumen kurikulum nyata dari program studi IT (misal Teknik Informatika / Sistem Informasi).
+- Libatkan dosen/kaprodi untuk memvalidasi kesahihan pemetaan dan rekomendasi.
+- **Luaran:** Dokumen laporan pengujian sistem dan evaluasi akurasi keselarasan kurikulum.
 
-  Kompetensi terhitung dua kali       Deduplikasi berdasarkan identitas
-                                      konsep dan aturan agregasi
+---
 
-  Bobot tidak tersedia                Tandai missing; dokumentasikan
-                                      kebijakan penanganannya
+## 15. Referensi Resmi
 
-  NLP salah mencocokkan istilah       Gunakan sebagai kandidat, bukan
-                                      keputusan final
+- **O\*NET Resource Center & Database Releases:** <https://www.onetcenter.org/database.html>
+- **O\*NET Online Occupational Directory:** <https://www.onetonline.org/>
+- **O\*NET Content Model & Data Dictionary:** <https://www.onetcenter.org/content.html>
+- **Panduan Dataset O\*NET Proyek:** [penjelasan_dataset_onet.md](file:///d:/PELAJARAN/Semester%205/KBR/Projek/data/database%20ONET/penjelasan_dataset_onet.md)
 
-  Skor dipahami sebagai jaminan       Jelaskan batas interpretasi WCR dan
-  kesiapan kerja                      tampilkan evidence/confidence
+---
 
-  Data berubah antarversi             Catat versi, tanggal unduh, dan
-                                      provenance
-
-  Rekomendasi terlalu umum            Kaitkan rekomendasi langsung ke gap
-                                      dan bukti yang ditemukan
-  -----------------------------------------------------------------------
-
-## 15. Tahapan Pengembangan
-
-### Fase 1 --- Eksplorasi data
-
--   Unduh ESCO Classification dalam CSV.
--   Ambil data O\*NET yang relevan.
--   Periksa skema, ID, relasi, lisensi, dan ketersediaan nilai
-    Importance/Level.
--   Pilih beberapa occupation IT untuk prototipe.
-
-**Output:** data dictionary dan dataset awal yang terdokumentasi.
-
-### Fase 2 --- Model pengetahuan
-
--   Definisikan entitas, relasi, dan canonical competency layer.
--   Rancang aturan penyelarasan occupation/competency.
--   Tentukan provenance dan kebijakan duplikasi.
-
-**Output:** skema knowledge graph dan contoh graph.
-
-### Fase 3 --- Data kurikulum dan rubrik
-
--   Tentukan format input kurikulum.
--   Susun rubrik coverage dan aturan inferensi.
--   Validasi rubrik dengan dosen/pakar.
-
-**Output:** template kurikulum, rubrik, dan aturan awal.
-
-### Fase 4 --- Prototipe evaluasi
-
--   Implementasikan pemetaan kompetensi.
--   Implementasikan rule engine dan WCR.
--   Uji dengan data kecil dan perhitungan manual.
-
-**Output:** pipeline evaluasi yang dapat direproduksi.
-
-### Fase 5 --- Aplikasi dan visualisasi
-
--   Buat API, antarmuka, dashboard, dan laporan.
--   Tambahkan pencarian occupation serta drill-down bukti kompetensi.
-
-**Output:** aplikasi prototipe yang dapat digunakan.
-
-### Fase 6 --- Validasi dan perluasan
-
--   Bandingkan hasil dengan pakar.
--   Perbaiki aturan, rubrik, dan mapping.
--   Perluas ke lebih banyak occupation IT setelah kualitas prototipe
-    memadai.
-
-**Output:** evaluasi validitas, dokumentasi keterbatasan, dan rencana
-pengembangan.
-
-## 16. Keputusan yang Masih Perlu Ditetapkan
-
-Sebelum implementasi penuh, tetapkan: 1. **Sumber utama occupation:**
-ESCO, O*NET, atau kombinasi dengan aturan integrasi yang jelas. 2.
-**Definisi "occupation IT":** gunakan kategori resmi yang tersedia dan
-dokumentasikan kriteria inklusinya. 3. **Kelengkapan input kurikulum:**
-apakah tersedia hanya nama mata kuliah/SKS atau juga CPL, CPMK, RPS,
-materi, dan asesmen. 4. **Bobot:** apakah Importance O*NET menjadi bobot
-utama dan bagaimana menangani kompetensi tanpa nilai. 5. **Rubrik
-coverage:** definisi operasional setiap nilai 0--1 dan siapa yang
-memvalidasi. 6. **Agregasi SKS:** bagaimana menghitung proporsi materi
-relevan dan mencegah penghitungan ganda. 7. **Teknologi graph:** Neo4j
-atau pendekatan RDF/OWL. 8. **Ambang interpretasi WCR:** ditetapkan
-hanya setelah validasi, bukan secara arbitrer. 9. **Bahasa data:**
-bahasa Inggris untuk sumber internasional dan strategi pemetaan dokumen
-kurikulum berbahasa Indonesia. 10. **Lisensi dan atribusi:** periksa
-ketentuan penggunaan serta distribusi dataset dari setiap sumber.
-
-## 17. Prinsip Desain yang Harus Dipertahankan
-
--   **Explainability:** setiap skor harus memiliki alasan dan bukti.
--   **Traceability:** setiap konsep dan relasi dapat ditelusuri ke
-    sumber.
--   **Separation of concerns:** bobot kebutuhan pekerjaan berbeda dari
-    intensitas pembelajaran.
--   **Human-in-the-loop:** pakar memvalidasi pemetaan dan kasus ambigu.
--   **No false certainty:** data yang tidak tersedia harus dibedakan
-    dari kompetensi yang tidak tercakup.
--   **Reproducibility:** versi dataset, parameter, aturan, dan hasil
-    dicatat.
--   **No double counting:** konsep atau bukti yang sama tidak boleh
-    meningkatkan skor secara tidak wajar.
--   **Iterative scope:** mulai dari prototipe beberapa occupation IT,
-    kemudian perluas ke seluruh cakupan IT setelah pipeline tervalidasi.
-
-## 18. Referensi Resmi
-
--   ESCO Classification: https://esco.ec.europa.eu/en/classification
--   ESCO Downloads: https://esco.ec.europa.eu/en/use-esco/download
--   ESCO API:
-    https://esco.ec.europa.eu/en/use-esco/use-esco-services-api/esco-web-service-api
--   O\*NET Database: https://www.onetcenter.org/database.html
--   O\*NET Online: https://www.onetonline.org/
--   O\*NET Crosswalks: https://www.onetcenter.org/crosswalks.html
-
-------------------------------------------------------------------------
-
-**Ringkasan satu kalimat:** sistem ini menggabungkan data occupation dan
-kebutuhan kompetensi dari ESCO/O\*NET, bukti pembelajaran dari
-kurikulum, aturan inferensi yang dapat dijelaskan, dan weighted coverage
-rate untuk mengevaluasi keselarasan kurikulum akademik dengan kebutuhan
-pekerjaan IT.
+**Ringkasan Satu Kalimat:**  
+Sistem pakar ini mengevaluasi keselarasan dan kedalaman kurikulum akademik terhadap kebutuhan industri IT menggunakan **Database O\*NET 31.0** sebagai sumber data tunggal melalui pemetaan semantik multibahasa, mesin inferensi berbasis aturan kedalaman, dan kalkulasi *Weighted Coverage Rate* (WCR) yang transparan dan dapat dijelaskan.

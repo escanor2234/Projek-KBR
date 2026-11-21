@@ -1,0 +1,37 @@
+﻿pemeriksaan,nilai,status,catatan
+versi TBox,0.2.2,OK,harus 0.2.2 (memuat ces:notRelevant)
+ces:notRelevant ada di TBox,1,OK,
+triple ABox,25934,OK,
+individual OnetOccupation,5 (CSV: 5),OK,
+individual TaskStatement,84 (CSV: 84),OK,
+individual TaskRequirement,84 (CSV: 84),OK,
+individual SoftwareTool,660 (CSV: 660),OK,
+individual SoftwareRequirement,1361 (CSV: 1361),OK,
+individual EssentialSkillElement,10 (CSV: 10),OK,
+individual TransferableSkillElement,25 (CSV: 25),OK,
+individual KnowledgeElement,33 (CSV: 33),OK,
+individual AbilityElement,52 (CSV: 52),OK,
+individual WorkActivityElement,41 (CSV: 41),OK,
+individual SkillRequirement (tipe tepat),175 (CSV: 175),OK,
+individual KnowledgeRequirement (tipe tepat),165 (CSV: 165),OK,
+individual WorkActivityRequirement (tipe tepat),205 (CSV: 205),OK,
+individual ElementRequirement (tipe tepat),260 (CSV: 260),OK,
+total requirement elemen,805 (CSV: 805),OK,
+individual dengan != 1 tipe,0,OK,
+pelanggaran functional property,0,OK,
+property ces: yang dipakai tapi tidak ada di ontologi,0,OK,
+pelanggaran domain,0,OK,
+pelanggaran range (termasuk batas skala dari ontologi),0,OK,batas: ImportanceScale=1.0..5.0; LevelScale=0.0..7.0; PercentValue=0.0..100.0
+pelanggaran qualifiedCardinality,0,OK,
+pelanggaran allValuesFrom,0,OK,
+restriksi jenis lain pada class individual (tidak diperiksa skrip),0,OK,dicek oleh reasoner bila --reason
+kunci onetSocCode unik,5/5,OK,
+kunci onetElementId unik,161/161,OK,
+uji telusur requirement TTL -> CSV mentah,0,OK,1610 nilai IM/LV + flag Not Relevant dicocokkan ke baris sumber
+uji telusur task requirement TTL -> task_ratings.csv,0,OK,
+triple gabungan (TBox + ABox),28014,OK,
+parse ulang onet_abox.ttl,25934 triple,OK,
+SPARQL q1 = hitungan pandas (per occupation x notRelevant),10 kelompok,OK,
+SPARQL q2 top-10 Knowledge Data Scientists = pandas,10 baris; nilai tertinggi 4.52,OK,
+SPARQL q3 Hot Technology Software Developers = pandas,152 alat,OK,
+HermiT: konsistensi TBox + ABox,konsisten (136 dtk),OK,tidak ada class tidak satisfiable
