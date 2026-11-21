@@ -1,2 +1,7 @@
 .venv/
 __pycache__/
+.openchamber/
+tools/fuseki/
+data/fuseki/
+frontend/node_modules/
+frontend/dist/

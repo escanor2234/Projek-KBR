@@ -67,10 +67,12 @@ Angka lengkap dataset penuh ada di Lampiran A. Daftar pekerjaan teknologi ada di
 
 | File | Isi | Triple |
 |---|---|---:|
-| `onet_elearning_tbox.ttl` | Definisi kelas, relasi, aturan, skala, jenis task | 547 |
+| `onet_elearning_tbox.ttl` | Definisi kelas, relasi, aksioma, skala, jenis task | 559 |
+| `swrl/onet_elearning_rules.ttl` | Aturan SWRL R1–R4 untuk evaluasi cakupan | 312 |
+| `swrl/inferred.ttl` | Hasil inferensi Pellet pada data contoh | 4 |
 | `onet_elearning_abox.ttl` | Data 40 pekerjaan teknologi | 508.307 |
 | `onet_elearning_abox_sample.ttl` | Data Scientists dan dua course contoh | 38.354 |
-| `onet_elearning_ontology.ttl` | TBox + ABox contoh, siap dibuka di Protégé | 38.901 |
+| `onet_elearning_ontology.ttl` | TBox + ABox contoh, siap dibuka di Protégé | 38.919 |
 | `generate_abox.py` | Program pembuat ABox dari folder Turtle | — |
 | `README-ontology.md` | Petunjuk dan hasil validasi | — |
 
@@ -895,11 +897,45 @@ Jika satu individu diklaim sebagai `Skill` dan `Ability`, reasoner menyatakan on
 
 Reasoner tidak menghitung skor, tidak mengurutkan kekurangan, dan tidak menyimpulkan "tidak diajarkan" hanya karena fakta tidak ada. Semua itu dilakukan oleh query dan program.
 
+### 10.10 Aturan SWRL
+
+Aksioma OWL tidak dapat membandingkan dua nilai data. Perbandingan `coverageLevel` dengan Level O*NET, serta Importance dengan ambang 4.0, karena itu dipindahkan ke modul SWRL terpisah: `swrl/onet_elearning_rules.ttl`. Modul ini tidak mengubah TBox SROIQ-D; ia dimuat bersama ontologi dan dijalankan Pellet.
+
+Empat aturan yang sudah aktif:
+
+| Kode | Premis inti | Kesimpulan |
+|---|---|---|
+| R1 | `confirmed` dan `coverageLevel >= Level O*NET` | `MeetsDepthRequirement` |
+| R2 | `confirmed` dan `coverageLevel < Level O*NET` | `DepthGap` |
+| R3 | `notFound` dan `Importance >= 4.0` | `CriticalGap` |
+| R4 | `confirmed` pada elemen dengan `Importance >= 4.0` | `AddressesCriticalCompetency` |
+
+Agar aturan tahu pekerjaan pembanding, kelas `ELearningCourse` mendapat properti `targetsOccupation`. Level dan Importance tidak disalin ke elemen; aturan tetap membaca pasangan `OccupationalAssessment` (skala `LV` dan `IM`) milik pekerjaan target.
+
+Hasil pada dua course contoh:
+
+| Individu | Kondisi | Hasil |
+|---|---|---|
+| `cov-ds-reading` | level 4.0 < Level 4.62 | `DepthGap` |
+| `cov-ds-critical` | level 5.0 >= Level 4.62, Importance 4.25 | `MeetsDepthRequirement`, `AddressesCriticalCompetency` pada course |
+| `cov-ds-math` | `notFound`, Importance 4.38 | `CriticalGap` |
+
+Menjalankan ulang:
+
+```powershell
+python swrl/run_swrl.py
+python swrl/test_swrl.py
+```
+
+`run_swrl.py` menggabungkan ontologi dan aturan, menjalankan Pellet, lalu menulis `swrl/inferred.ttl`. `test_swrl.py` memeriksa lima hal: R1, R2, R3, R4, dan tidak ada individu di luar yang diharapkan.
+
+Batas yang disengaja: SWRL tidak melakukan agregasi skor dan tidak punya negasi-asumsi-tertutup. Skor WCR/DAI serta keputusan "tidak tercakup" tetap di SPARQL/Python. R5 (hot technology gap) dan R6 (job zone) belum diaktifkan karena membutuhkan status pemakaian tool dan data job zone.
+
 ---
 
 ## 11. Query SPARQL
 
-Query dipakai untuk mengambil data yang dibutuhkan aplikasi. Berikut contoh-contoh utamanya.
+Query dipakai untuk mengambil data yang dibutuhkan aplikasi. Query berikut dijalankan ke Fuseki oleh `src/build_index.py` dan halaman **Query SPARQL**. Berikut contoh-contoh utamanya.
 
 ### 11.1 Skill suatu pekerjaan beserta Importance dan Level
 
@@ -1187,11 +1223,20 @@ Ontologi dibagi menjadi beberapa file agar dapat dipakai sesuai kebutuhan.
 
 | File | Isi | Ukuran |
 |---|---|---:|
-| `onet_elearning_tbox.ttl` | definisi kelas, relasi, aturan, skala, jenis task | 547 triple |
+| `onet_elearning_tbox.ttl` | definisi kelas, relasi, aksioma, skala, jenis task | 559 triple |
+| `swrl/onet_elearning_rules.ttl` | aturan SWRL R1–R4 | 312 triple |
 | `onet_elearning_abox.ttl` | data 40 pekerjaan teknologi | 508.307 triple, 23 MB |
 | `onet_elearning_abox_sample.ttl` | Data Scientists dan dua course contoh | 38.354 triple |
-| `onet_elearning_ontology.ttl` | gabungan TBox dan ABox contoh | 38.901 triple |
+| `onet_elearning_ontology.ttl` | gabungan TBox dan ABox contoh | 38.919 triple |
 | `generate_abox.py` | program pembuat ABox | — |
+| `src/build_index.py` | membuat indeks JSON dari TBox + ABox | — |
+| `src/sparql_client.py` | klien SPARQL ke Fuseki | — |
+| `src/sparql/*.rq` | sembilan query SPARQL untuk data dan evaluasi | — |
+| `scripts/fuseki-*.ps1` | setup, start, load, stop Fuseki | — |
+| `src/data/index.json` | indeks 40 pekerjaan, 6.440 kompetensi, task, software | ±4 MB |
+| `src/main.py` | API FastAPI | — |
+| `src/web/` | halaman dan skrip frontend | — |
+| `swrl/run_swrl.py` | menjalankan Pellet pada course contoh | — |
 
 Proses pembuatannya sebagai berikut.
 
@@ -1254,6 +1299,8 @@ ABox penuh tidak diuji dengan HermiT karena ukurannya besar. Untuk ABox penuh, g
 | 10 | Menjalankan reasoner | Pemeriksaan konsistensi |
 | 11 | Menyusun query | Query cakupan, skor, dan kekurangan |
 | 12 | Menghubungkan backend | Perhitungan skor dan laporan |
+| 13 | Menyusun aturan SWRL | R1–R4 di `swrl/onet_elearning_rules.ttl` |
+| 14 | Menjalankan Pellet dan uji | `swrl/inferred.ttl` dan `swrl/test_swrl.py` |
 
 ---
 
@@ -1266,6 +1313,54 @@ Yang berubah adalah penyesuaian dengan data nyata. Data O*NET 31.0 berbentuk Tur
 Dengan penyesuaian itu, ontologi dapat dibuka di Protégé, diperiksa dengan HermiT, dan dipakai untuk query evaluasi. ABox penuh disimpan terpisah karena ukurannya besar, sedangkan ABox contoh disediakan untuk demonstrasi dan pengujian.
 
 Hasil akhirnya adalah tiga hal: struktur pengetahuan yang konsisten, data yang dapat ditelusuri ke sumber O*NET, dan dasar perhitungan yang jelas untuk menilai cakupan course terhadap kebutuhan kompetensi bidang teknologi.
+
+Lapisan SWRL menambahkan penalaran yang tidak bisa dilakukan aksioma OWL: membandingkan level course dengan Level O*NET dan Importance dengan ambang prioritas. Hasilnya adalah kelas `MeetsDepthRequirement`, `DepthGap`, `CriticalGap`, dan `AddressesCriticalCompetency`, yang diuji pada dua course contoh.
+
+---
+
+## 18. Aplikasi web
+
+Aplikasi demo ada di `src/`. Frontend memakai **React + Vite** (`frontend/`)
+dan hasil build-nya dilayani dari `src/web/`. Data kompetensi dibaca dari
+`src/data/index.json` yang dibuat oleh `src/build_index.py` dari Fuseki,
+sehingga server tidak mem-parse 508 ribu triple setiap kali start.
+
+| Halaman/Endpoint | Isi |
+|---|---|
+| `/` | Form evaluasi: pilih pekerjaan, filter kategori, cari kompetensi, isi level |
+| **Elemen O*NET** | Tab Task, Work Style, Work Context, dan Software |
+| `GET /api/occupations` | 40 pekerjaan + statistik indeks |
+| `GET /api/competencies?occupation=...` | 161 kompetensi IM/LV, task, software |
+| `POST /api/evaluate` | coverage berbobot, gap, kedalaman, ringkasan per kategori, cakupan elemen pendukung |
+| `GET /api/swrl` | aturan R1–R4 dan hasil Pellet pada course contoh |
+| `GET /api/sparql/status` | status koneksi Fuseki |
+| `GET /api/sparql/queries` | katalog query SPARQL |
+| `GET /api/sparql/run?name=...&occupation=...` | hasil query live dari Fuseki |
+
+Lima kategori yang dievaluasi adalah Essential Skill, Transferable Skill,
+Knowledge, Ability, dan Work Activity. Task, Work Style, Work Context, dan
+software ditampilkan di halaman **Elemen O*NET** dan dapat dicentang; cakupannya
+dilaporkan terpisah, bukan dicampur ke skor IM/LV.
+
+Menjalankan:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\scripts\fuseki-setup.ps1
+.\.venv\Scripts\python.exe src\build_index.py
+cd frontend
+npm install
+npm run build
+cd ..
+.\.venv\Scripts\python.exe -m uvicorn src.main:app
+```
+
+`build_index.py` menjalankan query dari `src/sparql/` ke dataset Fuseki
+`http://127.0.0.1:3030/onet`, lalu menulis `src/data/index.json`. Halaman
+**Query SPARQL** menjalankan query yang sama secara live dan menampilkan teks
+query beserta tabel hasilnya. Script `scripts/fuseki-start.ps1`,
+`fuseki-load.ps1`, dan `fuseki-stop.ps1` disediakan untuk Windows.
 
 ---
 

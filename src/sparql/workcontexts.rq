@@ -1,0 +1,17 @@
+PREFIX : <http://example.org/onet-elearning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Work Context beserta Context (CX).
+# Bila satu pekerjaan dipilih, SparqlClient menambahkan VALUES di dalam WHERE.
+SELECT ?occCode ?elementId ?label ?cx WHERE {
+  ?occ a :Occupation ;
+       :hasOccupationCode ?occCode .
+  ?occ :hasOccupationalAssessment ?cxRat .
+  ?cxRat :assessesElement ?element ;
+         :usesScale :scale-CX ;
+         :hasValue ?cx .
+  ?element :hasElementID ?elementId ;
+           rdfs:label ?label .
+  # {{OCCUPATION}}
+}
+ORDER BY ?occCode ?label

@@ -166,6 +166,17 @@
 :CompetencyCoverage a owl:Class .
 :CoverageStatus a owl:Class .
 
+# Kelas hasil inferensi SWRL (lihat swrl/onet_elearning_rules.ttl)
+:MeetsDepthRequirement a owl:Class ;
+    rdfs:subClassOf :CompetencyCoverage ;
+    owl:disjointWith :DepthGap .
+:DepthGap a owl:Class ;
+    rdfs:subClassOf :CompetencyCoverage .
+:CriticalGap a owl:Class ;
+    rdfs:subClassOf :CompetencyCoverage .
+:AddressesCriticalCompetency a owl:Class ;
+    rdfs:subClassOf :ELearningCourse .
+
 :CompetencyCoverage rdfs:subClassOf
     [ a owl:Restriction ;
       owl:onProperty :coverageFor ;
@@ -306,6 +317,10 @@
 
 :hasPrerequisite a owl:ObjectProperty , owl:AsymmetricProperty , owl:IrreflexiveProperty ;
     rdfs:domain :ELearningCourse ; rdfs:range :ELearningCourse .
+
+# Pekerjaan target course; dipakai aturan SWRL untuk memilih standar IM/LV.
+:targetsOccupation a owl:ObjectProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range :Occupation .
 
 :demonstratesSkill a owl:ObjectProperty ;
     rdfs:domain :LearningTask ; rdfs:range :Skill .

@@ -1,0 +1,24 @@
+PREFIX : <http://example.org/onet-elearning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Kedalaman: level course vs Level O*NET untuk elemen yang dicakup.
+# Bila satu pekerjaan dipilih, SparqlClient menambahkan VALUES di dalam WHERE.
+SELECT ?occCode ?course ?courseLabel ?elementId ?label ?level ?required ?status WHERE {
+  ?occ a :Occupation ;
+       :hasOccupationCode ?occCode .
+  ?course a :ELearningCourse ;
+          :targetsOccupation ?occ ;
+          :hasCoverage ?coverage .
+  ?course rdfs:label ?courseLabel .
+  ?coverage :coverageFor ?element ;
+            :coverageLevel ?level ;
+            :coverageStatus ?status .
+  ?element :hasElementID ?elementId ;
+           rdfs:label ?label .
+  ?occ :hasOccupationalAssessment ?lvRat .
+  ?lvRat :assessesElement ?element ;
+         :usesScale :scale-LV ;
+         :hasValue ?required .
+  # {{OCCUPATION}}
+}
+ORDER BY ?courseLabel ?label

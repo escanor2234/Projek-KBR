@@ -1,0 +1,17 @@
+PREFIX : <http://example.org/onet-elearning#>
+
+# Distribusi Frequency of Task (FT) per task.
+# Bila satu pekerjaan dipilih, SparqlClient menambahkan VALUES di dalam WHERE.
+SELECT ?occCode ?task ?categoryLabel ?value WHERE {
+  ?occ a :Occupation ;
+       :hasOccupationCode ?occCode ;
+       :hasTask ?task .
+  ?occ :hasOccupationalAssessment ?ftRat .
+  ?ftRat :assessesElement ?task ;
+         :usesScale :scale-FT ;
+         :usesCategory ?category ;
+         :hasValue ?value .
+  ?category :categoryDescription ?categoryLabel .
+  # {{OCCUPATION}}
+}
+ORDER BY ?occCode ?task ?categoryLabel

@@ -1,0 +1,13 @@
+PREFIX : <http://example.org/onet-elearning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Daftar pekerjaan teknologi beserta kode dan deskripsi.
+SELECT ?occCode ?label (SAMPLE(?description) AS ?description) WHERE {
+  ?occ a :Occupation ;
+       :hasOccupationCode ?occCode ;
+       rdfs:label ?label .
+  ?occ :hasOccupationalAssessment ?assessment .
+  OPTIONAL { ?occ :hasDescription ?description }
+}
+GROUP BY ?occCode ?label
+ORDER BY ?label

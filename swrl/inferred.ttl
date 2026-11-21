@@ -1,0 +1,9 @@
+@prefix : <http://example.org/onet-elearning#> .
+
+:course-contoh-data-science a :AddressesCriticalCompetency .
+
+:cov-ds-critical a :MeetsDepthRequirement .
+
+:cov-ds-math a :CriticalGap .
+
+:cov-ds-reading a :DepthGap .

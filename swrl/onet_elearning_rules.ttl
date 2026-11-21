@@ -1,0 +1,244 @@
+@prefix :      <http://example.org/onet-elearning#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix swrl:  <http://www.w3.org/2003/11/swrl#> .
+@prefix swrlb: <http://www.w3.org/2003/11/swrlb#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/onet-elearning-swrl> a owl:Ontology ;
+    rdfs:label "Aturan SWRL evaluasi cakupan course O*NET" ;
+    rdfs:comment "Modul aturan terpisah dari TBox. Muat bersama onet_elearning_ontology.ttl, lalu jalankan dengan Pellet (lihat swrl/run_swrl.py)." .
+
+# ============================================================
+# VARIABEL SWRL
+# ============================================================
+
+:v-c        a swrl:Variable .
+:v-e        a swrl:Variable .
+:v-course   a swrl:Variable .
+:v-o        a swrl:Variable .
+:v-cl       a swrl:Variable .
+:v-aim      a swrl:Variable .
+:v-alv      a swrl:Variable .
+:v-im       a swrl:Variable .
+:v-req      a swrl:Variable .
+
+# ============================================================
+# R1 — Cakupan memenuhi kedalaman
+# ============================================================
+
+:r1-meets-depth a swrl:Imp ;
+    rdfs:label "R1 MeetsDepthRequirement" ;
+    rdfs:comment "Coverage berstatus confirmed dan level course >= Level O*NET untuk pekerjaan target." ;
+    swrl:body (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :CompetencyCoverage ;
+          swrl:argument1 :v-c ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :coverageStatus ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :status-confirmed ]
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :coverageLevel ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :v-cl ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :coverageFor ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :v-e ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :coverageOfCourse ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :v-course ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :targetsOccupation ;
+          swrl:argument1 :v-course ;
+          swrl:argument2 :v-o ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :hasOccupationalAssessment ;
+          swrl:argument1 :v-o ;
+          swrl:argument2 :v-alv ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :assessesElement ;
+          swrl:argument1 :v-alv ;
+          swrl:argument2 :v-e ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :usesScale ;
+          swrl:argument1 :v-alv ;
+          swrl:argument2 :scale-LV ]
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :hasValue ;
+          swrl:argument1 :v-alv ;
+          swrl:argument2 :v-req ]
+        [ a swrl:BuiltinAtom ;
+          swrl:builtin swrlb:greaterThanOrEqual ;
+          swrl:arguments ( :v-cl :v-req ) ]
+    ) ;
+    swrl:head (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :MeetsDepthRequirement ;
+          swrl:argument1 :v-c ]
+    ) .
+
+# ============================================================
+# R2 — Cakupan ada, tetapi kedalamannya kurang
+# ============================================================
+
+:r2-depth-gap a swrl:Imp ;
+    rdfs:label "R2 DepthGap" ;
+    rdfs:comment "Coverage berstatus confirmed, tetapi level course < Level O*NET untuk pekerjaan target." ;
+    swrl:body (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :CompetencyCoverage ;
+          swrl:argument1 :v-c ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :coverageStatus ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :status-confirmed ]
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :coverageLevel ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :v-cl ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :coverageFor ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :v-e ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :coverageOfCourse ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :v-course ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :targetsOccupation ;
+          swrl:argument1 :v-course ;
+          swrl:argument2 :v-o ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :hasOccupationalAssessment ;
+          swrl:argument1 :v-o ;
+          swrl:argument2 :v-alv ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :assessesElement ;
+          swrl:argument1 :v-alv ;
+          swrl:argument2 :v-e ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :usesScale ;
+          swrl:argument1 :v-alv ;
+          swrl:argument2 :scale-LV ]
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :hasValue ;
+          swrl:argument1 :v-alv ;
+          swrl:argument2 :v-req ]
+        [ a swrl:BuiltinAtom ;
+          swrl:builtin swrlb:lessThan ;
+          swrl:arguments ( :v-cl :v-req ) ]
+    ) ;
+    swrl:head (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :DepthGap ;
+          swrl:argument1 :v-c ]
+    ) .
+
+# ============================================================
+# R3 — Gap kritis: tidak ditemukan, tetapi Importance tinggi
+# ============================================================
+
+:r3-critical-gap a swrl:Imp ;
+    rdfs:label "R3 CriticalGap" ;
+    rdfs:comment "Coverage berstatus notFound pada elemen dengan Importance >= 4.0 untuk pekerjaan target." ;
+    swrl:body (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :CompetencyCoverage ;
+          swrl:argument1 :v-c ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :coverageStatus ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :status-notFound ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :coverageFor ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :v-e ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :coverageOfCourse ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :v-course ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :targetsOccupation ;
+          swrl:argument1 :v-course ;
+          swrl:argument2 :v-o ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :hasOccupationalAssessment ;
+          swrl:argument1 :v-o ;
+          swrl:argument2 :v-aim ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :assessesElement ;
+          swrl:argument1 :v-aim ;
+          swrl:argument2 :v-e ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :usesScale ;
+          swrl:argument1 :v-aim ;
+          swrl:argument2 :scale-IM ]
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :hasValue ;
+          swrl:argument1 :v-aim ;
+          swrl:argument2 :v-im ]
+        [ a swrl:BuiltinAtom ;
+          swrl:builtin swrlb:greaterThanOrEqual ;
+          swrl:arguments ( :v-im "4.0"^^xsd:float ) ]
+    ) ;
+    swrl:head (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :CriticalGap ;
+          swrl:argument1 :v-c ]
+    ) .
+
+# ============================================================
+# R4 — Course menjawab kompetensi kritis
+# ============================================================
+
+:r4-addresses-critical a swrl:Imp ;
+    rdfs:label "R4 AddressesCriticalCompetency" ;
+    rdfs:comment "Course memiliki coverage confirmed pada elemen dengan Importance >= 4.0 untuk pekerjaan target." ;
+    swrl:body (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :ELearningCourse ;
+          swrl:argument1 :v-course ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :targetsOccupation ;
+          swrl:argument1 :v-course ;
+          swrl:argument2 :v-o ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :hasCoverage ;
+          swrl:argument1 :v-course ;
+          swrl:argument2 :v-c ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :coverageStatus ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :status-confirmed ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :coverageFor ;
+          swrl:argument1 :v-c ;
+          swrl:argument2 :v-e ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :hasOccupationalAssessment ;
+          swrl:argument1 :v-o ;
+          swrl:argument2 :v-aim ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :assessesElement ;
+          swrl:argument1 :v-aim ;
+          swrl:argument2 :v-e ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :usesScale ;
+          swrl:argument1 :v-aim ;
+          swrl:argument2 :scale-IM ]
+        [ a swrl:DatavaluedPropertyAtom ;
+          swrl:propertyPredicate :hasValue ;
+          swrl:argument1 :v-aim ;
+          swrl:argument2 :v-im ]
+        [ a swrl:BuiltinAtom ;
+          swrl:builtin swrlb:greaterThanOrEqual ;
+          swrl:arguments ( :v-im "4.0"^^xsd:float ) ]
+    ) ;
+    swrl:head (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :AddressesCriticalCompetency ;
+          swrl:argument1 :v-course ]
+    ) .

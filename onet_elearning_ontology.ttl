@@ -166,6 +166,17 @@
 :CompetencyCoverage a owl:Class .
 :CoverageStatus a owl:Class .
 
+# Kelas hasil inferensi SWRL (lihat swrl/onet_elearning_rules.ttl)
+:MeetsDepthRequirement a owl:Class ;
+    rdfs:subClassOf :CompetencyCoverage ;
+    owl:disjointWith :DepthGap .
+:DepthGap a owl:Class ;
+    rdfs:subClassOf :CompetencyCoverage .
+:CriticalGap a owl:Class ;
+    rdfs:subClassOf :CompetencyCoverage .
+:AddressesCriticalCompetency a owl:Class ;
+    rdfs:subClassOf :ELearningCourse .
+
 :CompetencyCoverage rdfs:subClassOf
     [ a owl:Restriction ;
       owl:onProperty :coverageFor ;
@@ -306,6 +317,10 @@
 
 :hasPrerequisite a owl:ObjectProperty , owl:AsymmetricProperty , owl:IrreflexiveProperty ;
     rdfs:domain :ELearningCourse ; rdfs:range :ELearningCourse .
+
+# Pekerjaan target course; dipakai aturan SWRL untuk memilih standar IM/LV.
+:targetsOccupation a owl:ObjectProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range :Occupation .
 
 :demonstratesSkill a owl:ObjectProperty ;
     rdfs:domain :LearningTask ; rdfs:range :Skill .
@@ -40167,10 +40182,16 @@
 # COURSE CONTOH (bukan data nyata; untuk demonstrasi model)
 # ============================================================
 
+:occ-15-1212.00 a :Occupation ;
+    rdfs:label "Information Security Analysts" ;
+    :hasOccupationCode "15-1212.00" ;
+    :hasDescription "Plan, implement, upgrade, or monitor security measures for the protection of computer networks and information. Assess system vulnerabilities for security risks and propose and implement risk mitigation strategies. May ensure appropriate security controls are in place that will safeguard digital files and vital electronic infrastructure. May respond to computer security breaches and viruses." .
+
 :course-contoh-data-science a :ELearningCourse ;
     rdfs:label "Contoh: Data Science Fundamentals" ;
     :courseTitle "Contoh: Data Science Fundamentals" ;
     :courseProvider "Contoh Provider" ;
+    :targetsOccupation :occ-15-2051.00 ;
     :courseDurationHours "40"^^xsd:decimal ;
     :hasLearningTask :lt-ds-1 , :lt-ds-2 ;
     :awardsCertificate :cert-ds ;
@@ -40216,6 +40237,7 @@
     rdfs:label "Contoh: Information Security Fundamentals" ;
     :courseTitle "Contoh: Information Security Fundamentals" ;
     :courseProvider "Contoh Provider" ;
+    :targetsOccupation :occ-15-1212.00 ;
     :courseDurationHours "30"^^xsd:decimal ;
     :hasLearningTask :lt-sec-1 ;
     :hasCoverage :cov-sec-reading ;
