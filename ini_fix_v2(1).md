@@ -1339,8 +1339,8 @@ sehingga server tidak mem-parse 508 ribu triple setiap kali start.
 
 Lima kategori yang dievaluasi adalah Essential Skill, Transferable Skill,
 Knowledge, Ability, dan Work Activity. Task, Work Style, Work Context, dan
-software ditampilkan di halaman **Elemen O*NET** dan dapat dicentang; cakupannya
-dilaporkan terpisah, bukan dicampur ke skor IM/LV.
+software ditampilkan di halaman **Elemen O*NET**; pemilihan dan cakupannya
+dilakukan di tabel **Evaluasi Course** dan dilaporkan terpisah dari skor IM/LV.
 
 Menjalankan:
 

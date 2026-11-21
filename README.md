@@ -68,8 +68,8 @@ UI Fuseki: `http://127.0.0.1:3030`.
 
 ## Frontend React
 
-Sumber frontend ada di `frontend/` (React + Vite). Hasil build ditulis ke
-`src/web/` dan dilayani FastAPI.
+Sumber frontend ada di `frontend/` (React 19.3.1 + Vite 6.4.6 + TypeScript
+5.7.3). Hasil build ditulis ke `src/web/` dan dilayani FastAPI.
 
 ```powershell
 cd frontend
@@ -91,13 +91,15 @@ Hentikan Fuseki dengan:
 
 | Halaman | Isi |
 |---|---|
-| **Evaluasi Course** | Pilih pekerjaan, isi identitas course, centang kompetensi, isi level, lihat hasil |
-| **Elemen O*NET** | Tab Task, Work Style, Work Context, Software; centang elemen yang dicakup course |
+| **Evaluasi Course** | Seluruh elemen O*NET (161 kompetensi IM/LV + elemen pendukung); centang, isi level, lihat hasil |
+| **Elemen O*NET** | Tampilan detail tab Task, Work Style, Work Context, Software (tanpa checkbox) |
 | **Query SPARQL** | Katalog query, teks query, hasil langsung dari Fuseki (disembunyikan sementara) |
 
-Tabel kompetensi memuat 161 elemen per pekerjaan: Essential Skill,
-Transferable Skill, Knowledge, Ability, dan Work Activity. Importance (IM)
-menjadi bobot; Level O*NET (LV) menjadi target kedalaman.
+Tabel kompetensi memuat 161 elemen IM/LV per pekerjaan: Essential Skill,
+Transferable Skill, Knowledge, Ability, dan Work Activity. Tabel evaluasi juga
+menampilkan elemen pendukung (Task, Work Style, Work Context, Software) — untuk
+Data Scientists ada 179 elemen pendukung. Hanya kompetensi IM/LV yang masuk
+skor berbobot; elemen pendukung dihitung sebagai cakupan terpisah.
 
 Contoh: Data Scientists, Reading Comprehension level 3 + Critical Thinking
 level 7 → **2,12% coverage berbobot** (IM 8,13 dari 384,07), **1,24% tanpa

@@ -3,6 +3,36 @@ import { fmt, int, Tag } from "./ui";
 import Results from "./Results";
 
 const PAGE_SIZE = 25;
+const EXTRA_KINDS = [
+  { key: "task", label: "Task" },
+  { key: "workstyle", label: "Work Style" },
+  { key: "workcontext", label: "Work Context" },
+  { key: "software", label: "Software" },
+];
+
+function measure(row) {
+  if (row.scored) {
+    const level =
+      row.required_level === null ? "—" : fmt.format(row.required_level);
+    return `IM ${fmt.format(row.importance)} · LV ${level}`;
+  }
+  if (row.kind === "task") {
+    return `IM ${row.importance == null ? "—" : fmt.format(row.importance)} · RT ${
+      row.relevance == null ? "—" : fmt.format(row.relevance)
+    }`;
+  }
+  if (row.kind === "workstyle") {
+    return `DR ${row.dr == null ? "—" : fmt.format(row.dr)} · WI ${
+      row.wi == null ? "—" : fmt.format(row.wi)
+    }`;
+  }
+  if (row.kind === "workcontext") {
+    return `CX ${row.cx == null ? "—" : fmt.format(row.cx)}`;
+  }
+  return [row.hot ? "Hot" : "", row.inDemand ? "In demand" : ""]
+    .filter(Boolean)
+    .join(" · ") || "—";
+}
 
 export default function EvaluatePage({
   occupations,
@@ -10,6 +40,10 @@ export default function EvaluatePage({
   occupationCode,
   onOccupationChange,
   competencies,
+  tasks,
+  workstyles,
+  workcontexts,
+  software,
   kinds,
   selected,
   setSelected,
@@ -35,6 +69,47 @@ export default function EvaluatePage({
   const resultsRef = useRef(null);
   const bodyRef = useRef(null);
 
+  const allKinds = useMemo(
+    () => [
+      ...(kinds || []),
+      ...EXTRA_KINDS.filter(
+        (extra) => !(kinds || []).some((kind) => kind.key === extra.key),
+      ),
+    ],
+    [kinds],
+  );
+
+  const elements = useMemo(
+    () => [
+      ...competencies.map((row) => ({ ...row, scored: true })),
+      ...tasks.map((row) => ({
+        ...row,
+        scored: false,
+        kind: "task",
+        kindLabel: "Task",
+      })),
+      ...workstyles.map((row) => ({
+        ...row,
+        scored: false,
+        kind: "workstyle",
+        kindLabel: "Work Style",
+      })),
+      ...workcontexts.map((row) => ({
+        ...row,
+        scored: false,
+        kind: "workcontext",
+        kindLabel: "Work Context",
+      })),
+      ...software.map((row) => ({
+        ...row,
+        scored: false,
+        kind: "software",
+        kindLabel: "Software",
+      })),
+    ],
+    [competencies, tasks, workstyles, workcontexts, software],
+  );
+
   useEffect(() => {
     setSearch("");
     setKindFilter("all");
@@ -58,35 +133,38 @@ export default function EvaluatePage({
   }, [results]);
 
   const counts = useMemo(() => {
-    const values = new Map((kinds || []).map((kind) => [kind.key, 0]));
-    competencies.forEach((row) => {
+    const values = new Map(allKinds.map((kind) => [kind.key, 0]));
+    elements.forEach((row) => {
       values.set(row.kind, (values.get(row.kind) || 0) + 1);
     });
     return values;
-  }, [competencies, kinds]);
+  }, [allKinds, elements]);
 
   const filtered = useMemo(() => {
     const needle = search.trim().toLowerCase();
-    return competencies.filter((row) => {
+    return elements.filter((row) => {
       if (kindFilter !== "all" && row.kind !== kindFilter) return false;
       if (!needle) return true;
-      return `${row.id} ${row.label} ${row.kindLabel}`
+      return `${row.id || ""} ${row.label} ${row.kindLabel}`
         .toLowerCase()
         .includes(needle);
     });
-  }, [competencies, kindFilter, search]);
+  }, [elements, kindFilter, search]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, pages);
   const start = (currentPage - 1) * PAGE_SIZE;
   const pageRows = filtered.slice(start, start + PAGE_SIZE);
-  const selectedOnPage = pageRows.filter((row) => selected.has(row.id)).length;
+
+  const isSelected = (row) =>
+    row.scored ? selected.has(row.id) : covered.has(row.id);
+
+  const selectedOnPage = pageRows.filter(isSelected).length;
   const missing = [...selected.values()].filter(
     (value) => value === "" || value === null || value === undefined,
   ).length;
   const selectedCount = selected.size;
   const supportCount = covered.size;
-
   const message = status || error;
 
   const showMessage = (text, info = false) => {
@@ -94,12 +172,21 @@ export default function EvaluatePage({
     setStatusInfo(info);
   };
 
-  const toggle = (id) => {
+  const toggle = (row) => {
     setInvalidId(null);
-    setSelected((previous) => {
-      const next = new Map(previous);
-      if (next.has(id)) next.delete(id);
-      else next.set(id, "");
+    if (row.scored) {
+      setSelected((previous) => {
+        const next = new Map(previous);
+        if (next.has(row.id)) next.delete(row.id);
+        else next.set(row.id, "");
+        return next;
+      });
+      return;
+    }
+    setCovered((previous) => {
+      const next = new Set(previous);
+      if (next.has(row.id)) next.delete(row.id);
+      else next.add(row.id);
       return next;
     });
   };
@@ -113,14 +200,21 @@ export default function EvaluatePage({
     setSelected((previous) => {
       const next = new Map(previous);
       for (const row of pageRows) {
-        if (!next.has(row.id)) {
+        if (row.scored && !next.has(row.id)) {
           next.set(row.id, String(row.required_level ?? 4));
         }
       }
       return next;
     });
+    setCovered((previous) => {
+      const next = new Set(previous);
+      for (const row of pageRows) {
+        if (!row.scored) next.add(row.id);
+      }
+      return next;
+    });
     showMessage(
-      "Level untuk kompetensi yang baru dipilih diisi target O*NET; sesuaikan bila perlu.",
+      "Level kompetensi yang baru dipilih diisi target O*NET; sesuaikan bila perlu.",
       true,
     );
   };
@@ -133,12 +227,22 @@ export default function EvaluatePage({
   };
 
   const togglePage = () => {
+    const allSelected = pageRows.every(isSelected);
     setSelected((previous) => {
       const next = new Map(previous);
-      const allSelected = pageRows.every((row) => next.has(row.id));
       for (const row of pageRows) {
+        if (!row.scored) continue;
         if (allSelected) next.delete(row.id);
         else if (!next.has(row.id)) next.set(row.id, String(row.required_level ?? 4));
+      }
+      return next;
+    });
+    setCovered((previous) => {
+      const next = new Set(previous);
+      for (const row of pageRows) {
+        if (row.scored) continue;
+        if (allSelected) next.delete(row.id);
+        else next.add(row.id);
       }
       return next;
     });
@@ -195,13 +299,12 @@ export default function EvaluatePage({
           <div className="breadcrumb">Evaluasi / Course</div>
           <h1>Evaluasi Cakupan Course</h1>
           <p>
-            Nilai keselarasan course dengan kebutuhan kompetensi pekerjaan.
-            Importance (IM) menjadi bobot; Level O*NET (LV) menjadi target
-            kedalaman.
+            Nilai keselarasan course dengan seluruh elemen O*NET. Importance (IM)
+            menjadi bobot; Level (LV) menjadi target kedalaman.
           </p>
           <p className="occupation-summary" id="occupation-summary">
             {occupation
-              ? `${occupation.label} (${occupation.code}) · ${int.format(competencies.length)} kompetensi IM/LV`
+              ? `${occupation.label} (${occupation.code}) · ${int.format(competencies.length)} kompetensi IM/LV + ${int.format(elements.length - competencies.length)} elemen pendukung`
               : "Memuat pekerjaan…"}
           </p>
         </div>
@@ -216,15 +319,16 @@ export default function EvaluatePage({
         <summary>Panduan singkat — 4 langkah</summary>
         <div className="guide-grid">
           <div>
-            <b>1.</b> Pilih pekerjaan target. Daftar kompetensi di bawah otomatis
-            menyesuaikan pekerjaan itu.
+            <b>1.</b> Pilih pekerjaan target. Seluruh elemen O*NET di bawah
+            otomatis menyesuaikan pekerjaan itu.
           </div>
           <div>
-            <b>2.</b> Cari atau filter kategori, lalu centang kompetensi yang
-            benar-benar diajarkan course.
+            <b>2.</b> Cari atau filter kategori, lalu centang elemen yang
+            benar-benar dicakup course.
           </div>
           <div>
-            <b>3.</b> Isi level course 0–7 untuk setiap kompetensi yang dicentang.
+            <b>3.</b> Isi level course 0–7 untuk kompetensi IM/LV. Task, work
+            style, work context, dan software cukup dicentang.
           </div>
           <div>
             <b>4.</b> Centang konfirmasi peninjauan, lalu klik{" "}
@@ -272,9 +376,9 @@ export default function EvaluatePage({
         <div className="panel" id="competency-panel" ref={tableRef}>
           <div className="panel-head">
             <h2>
-              Kompetensi untuk {occupation?.label || "pekerjaan terpilih"}{" "}
+              Elemen untuk {occupation?.label || "pekerjaan terpilih"}{" "}
               <span className="sub">
-                {int.format(competencies.length)} kompetensi
+                {int.format(elements.length)} elemen
               </span>
             </h2>
             <div className="toolbar">
@@ -286,10 +390,11 @@ export default function EvaluatePage({
                   setSearch(event.target.value);
                   setPage(1);
                 }}
-                placeholder="Cari kode atau nama kompetensi…"
-                aria-label="Cari kompetensi"
+                placeholder="Cari kode atau nama elemen…"
+                aria-label="Cari elemen"
               />
               <select
+                id="kind-filter"
                 value={kindFilter}
                 onChange={(event) => {
                   setKindFilter(event.target.value);
@@ -298,9 +403,9 @@ export default function EvaluatePage({
                 aria-label="Filter kategori"
               >
                 <option value="all">
-                  Semua kategori ({int.format(competencies.length)})
+                  Semua kategori ({int.format(elements.length)})
                 </option>
-                {(kinds || []).map((kind) => (
+                {allKinds.map((kind) => (
                   <option key={kind.key} value={kind.key}>
                     {kind.label} ({int.format(counts.get(kind.key) || 0)})
                   </option>
@@ -310,7 +415,7 @@ export default function EvaluatePage({
                 className="btn"
                 type="button"
                 onClick={selectVisible}
-                title="Centang semua kompetensi yang tampil di halaman ini"
+                title="Centang semua elemen yang tampil di halaman ini"
               >
                 Centang halaman ini
               </button>
@@ -321,17 +426,15 @@ export default function EvaluatePage({
           </div>
 
           <div className="level-guide">
-            <b>Panduan level:</b> 0 tidak diajarkan · 2 pengenalan · 4 penerapan
-            terbimbing · 6 penerapan mandiri · 7 ahli.
+            <b>Panduan:</b> kompetensi IM/LV memakai level 0–7 (0 tidak
+            diajarkan · 2 pengenalan · 4 penerapan terbimbing · 6 mandiri · 7
+            ahli). Task, work style, work context, dan software cukup dicentang.
             <span className="guide-note">
-              Tidak perlu centang semua. Centang hanya kompetensi yang
-              diajarkan; sisanya dihitung sebagai gap. Filter kategori hanya
-              memfilter tampilan — skor tetap dihitung terhadap{" "}
-              {int.format(competencies.length)} kompetensi IM/LV. Task, work
-              style, work context, dan software dicentang di menu Elemen O*NET.
+              Skor berbobot dihitung dari {int.format(competencies.length)}{" "}
+              kompetensi IM/LV; elemen pendukung dilaporkan terpisah.
             </span>
             <button className="link-btn" type="button" onClick={onOpenElements}>
-              Lihat task, work style, work context, dan software →
+              Lihat detail elemen O*NET →
             </button>
           </div>
 
@@ -353,13 +456,8 @@ export default function EvaluatePage({
                       aria-label="Pilih semua di halaman ini"
                     />
                   </th>
-                  <th>Kompetensi</th>
-                  <th className="num" style={{ width: 62 }}>
-                    IM
-                  </th>
-                  <th className="num" style={{ width: 62 }}>
-                    LV
-                  </th>
+                  <th>Elemen</th>
+                  <th style={{ width: 180 }}>Ukuran</th>
                   <th className="num" style={{ width: 96 }}>
                     Level course
                   </th>
@@ -369,36 +467,38 @@ export default function EvaluatePage({
               <tbody id="competency-body" ref={bodyRef}>
                 {loading ? (
                   <tr>
-                    <td colSpan={6} className="empty">
-                      Memuat kompetensi…
+                    <td colSpan={5} className="empty">
+                      Memuat elemen…
                     </td>
                   </tr>
                 ) : pageRows.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="empty">
-                      Tidak ada kompetensi yang cocok dengan filter.
+                    <td colSpan={5} className="empty">
+                      Tidak ada elemen yang cocok dengan filter.
                     </td>
                   </tr>
                 ) : (
                   pageRows.map((row) => {
-                    const isSelected = selected.has(row.id);
-                    const value = selected.get(row.id) ?? "";
-                    const statusText = !isSelected
+                    const active = isSelected(row);
+                    const value = row.scored ? selected.get(row.id) ?? "" : "";
+                    const statusText = !active
                       ? ["—", ""]
-                      : value === ""
-                        ? ["Belum diisi", "warn"]
-                        : ["Terisi", "ok"];
+                      : row.scored
+                        ? value === ""
+                          ? ["Belum diisi", "warn"]
+                          : ["Terisi", "ok"]
+                        : ["Tercakup", "ok"];
                     return (
                       <tr
                         key={row.id}
                         data-id={row.id}
-                        className={isSelected ? "selected" : ""}
+                        className={active ? "selected" : ""}
                       >
                         <td>
                           <input
                             type="checkbox"
-                            checked={isSelected}
-                            onChange={() => toggle(row.id)}
+                            checked={active}
+                            onChange={() => toggle(row)}
                             aria-label={`Pilih ${row.label}`}
                           />
                         </td>
@@ -408,26 +508,27 @@ export default function EvaluatePage({
                             {row.id} · {row.kindLabel}
                           </span>
                         </td>
-                        <td className="num">{fmt.format(row.importance)}</td>
+                        <td className="measure">{measure(row)}</td>
                         <td className="num">
-                          {row.required_level === null
-                            ? "—"
-                            : fmt.format(row.required_level)}
-                        </td>
-                        <td className="num">
-                          <input
-                            type="number"
-                            min="0"
-                            max="7"
-                            step="0.01"
-                            className={`cell-input ${invalidId === row.id ? "invalid" : ""}`}
-                            value={value}
-                            disabled={!isSelected}
-                            onChange={(event) => setLevel(row.id, event.target.value)}
-                            placeholder="0–7"
-                            aria-label={`Level course untuk ${row.label}`}
-                            title="0 tidak diajarkan · 2 pengenalan · 4 penerapan terbimbing · 6 mandiri · 7 ahli"
-                          />
+                          {row.scored ? (
+                            <input
+                              type="number"
+                              min="0"
+                              max="7"
+                              step="0.01"
+                              className={`cell-input ${invalidId === row.id ? "invalid" : ""}`}
+                              value={value}
+                              disabled={!active}
+                              onChange={(event) =>
+                                setLevel(row.id, event.target.value)
+                              }
+                              placeholder="0–7"
+                              aria-label={`Level course untuk ${row.label}`}
+                              title="0 tidak diajarkan · 2 pengenalan · 4 penerapan terbimbing · 6 mandiri · 7 ahli"
+                            />
+                          ) : (
+                            "—"
+                          )}
                         </td>
                         <td>
                           <Tag tone={statusText[1]}>{statusText[0]}</Tag>
@@ -443,8 +544,8 @@ export default function EvaluatePage({
           <div className="table-foot">
             <span id="table-info">
               {filtered.length
-                ? `${int.format(start + 1)}–${int.format(start + pageRows.length)} dari ${int.format(filtered.length)} · ${int.format(selectedCount)} dipilih${supportCount ? ` + ${int.format(supportCount)} elemen pendukung` : ""}${missing ? ` · ${int.format(missing)} belum diisi level` : ""}`
-                : "Tidak ada kompetensi yang cocok."}
+                ? `${int.format(start + 1)}–${int.format(start + pageRows.length)} dari ${int.format(filtered.length)} · ${int.format(selectedCount)} kompetensi${supportCount ? ` + ${int.format(supportCount)} elemen pendukung` : ""}${missing ? ` · ${int.format(missing)} belum diisi level` : ""}`
+                : "Tidak ada elemen yang cocok."}
             </span>
             <div className="pager">
               <button
@@ -476,8 +577,8 @@ export default function EvaluatePage({
                 checked={review}
                 onChange={(event) => setReview(event.target.checked)}
               />{" "}
-              Saya sudah meninjau seluruh daftar. Kompetensi yang tidak dicentang
-              berarti tidak diajarkan course ini.
+              Saya sudah meninjau seluruh daftar. Elemen yang tidak dicentang
+              berarti tidak dicakup course ini.
             </label>
             <button className="btn primary" type="submit">
               Hitung evaluasi

@@ -115,6 +115,10 @@ export default function App() {
               occupationCode={occupationCode}
               onOccupationChange={changeOccupation}
               competencies={competencies}
+              tasks={tasks}
+              workstyles={workstyles}
+              workcontexts={workcontexts}
+              software={software}
               kinds={kinds}
               selected={selected}
               setSelected={setSelected}
@@ -136,8 +140,6 @@ export default function App() {
               workstyles={workstyles}
               workcontexts={workcontexts}
               software={software}
-              covered={covered}
-              setCovered={setCovered}
               onBack={() => setView("evaluate")}
             />
           )}
