@@ -1,0 +1,33 @@
+PREFIX : <http://example.org/onet-elearning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Seluruh elemen IM/LV pekerjaan beserta IRI elemennya (untuk membangun
+# fragmen ABox evaluasi). Bila satu pekerjaan dipilih, SparqlClient
+# menambahkan VALUES di dalam WHERE.
+SELECT ?occCode ?element ?elementId ?label ?kind ?im ?lv WHERE {
+  ?occ a :Occupation ;
+       :hasOccupationCode ?occCode .
+  ?occ :hasOccupationalAssessment ?imRat .
+  ?imRat :assessesElement ?element ;
+         :usesScale :scale-IM ;
+         :hasValue ?im .
+  ?element :hasElementID ?elementId ;
+           rdfs:label ?label .
+  VALUES (?cls ?kind) {
+    (:EssentialSkill "skill")
+    (:TransferableSkill "transferable")
+    (:Knowledge "knowledge")
+    (:Ability "ability")
+    (:WorkActivity "activity")
+  }
+  ?element a ?cls .
+  FILTER(?im >= 3.0)
+  OPTIONAL {
+    ?occ :hasOccupationalAssessment ?lvRat .
+    ?lvRat :assessesElement ?element ;
+           :usesScale :scale-LV ;
+           :hasValue ?lv .
+  }
+  # {{OCCUPATION}}
+}
+ORDER BY ?occCode ?kind ?label

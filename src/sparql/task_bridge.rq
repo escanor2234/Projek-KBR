@@ -1,0 +1,35 @@
+PREFIX : <http://example.org/onet-elearning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Task -> elemen yang didemonstrasikan (WorkActivity, Skill, Ability, WorkStyle)
+# melalui DWA -> IWA -> GWA (WorkActivity) dan relatedToWorkActivity.
+# Hirarki ABox: Task --mapsToDWA--> DWA --isPartOf--> IWA --isPartOf--> GWA.
+# Bila satu pekerjaan dipilih, SparqlClient menambahkan VALUES di dalam WHERE.
+SELECT DISTINCT ?occCode ?task ?element ?elementId ?kind WHERE {
+  ?occ a :Occupation ;
+       :hasOccupationCode ?occCode ;
+       :hasTask ?task .
+  ?task :mapsToDWA ?dwa .
+  ?dwa :isPartOf ?iwa .
+  ?iwa :isPartOf ?gwa .
+  ?gwa a :WorkActivity .
+  {
+    ?gwa :hasElementID ?elementId .
+    BIND(?gwa AS ?element)
+    BIND("activity" AS ?kind)
+  }
+  UNION
+  {
+    ?element :relatedToWorkActivity ?gwa .
+    ?element :hasElementID ?elementId .
+    VALUES (?cls ?kind) {
+      (:EssentialSkill "skill")
+      (:TransferableSkill "transferable")
+      (:Ability "ability")
+      (:WorkStyle "workstyle")
+    }
+    ?element a ?cls .
+  }
+  # {{OCCUPATION}}
+}
+ORDER BY ?occCode ?task ?kind ?elementId

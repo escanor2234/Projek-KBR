@@ -1,0 +1,16 @@
+PREFIX : <http://example.org/onet-elearning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Software yang dipakai pekerjaan, termasuk hot technology dan in-demand.
+# Bila satu pekerjaan dipilih, SparqlClient menambahkan VALUES di dalam WHERE.
+SELECT ?occCode ?tool ?label ?hot ?inDemand WHERE {
+  ?occ a :Occupation ;
+       :hasOccupationCode ?occCode ;
+       :hasSoftwareUsage ?usage .
+  ?usage :usageOfTool ?tool ;
+         :inDemand ?inDemand .
+  ?tool rdfs:label ?label ;
+        :isHotTechnology ?hot .
+  # {{OCCUPATION}}
+}
+ORDER BY ?occCode DESC(?hot) ?label

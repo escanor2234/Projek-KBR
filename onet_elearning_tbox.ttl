@@ -1,0 +1,473 @@
+@prefix :      <http://example.org/onet-elearning#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://example.org/onet-elearning>
+    a owl:Ontology ;
+    owl:versionInfo "2.0" ;
+    dcterms:source <https://www.onetcenter.org/rdf/resources/onet/> ;
+    :onetRelease "31.0" ;
+    rdfs:comment "Ontologi evaluasi O*NET 31.0 dan e-learning course untuk bidang teknologi." .
+
+# ============================================================
+# TBOX — KELAS
+# ============================================================
+
+:Occupation a owl:Class .
+:AssessableEntity a owl:Class .
+:OccupationalElement a owl:Class ; rdfs:subClassOf :AssessableEntity .
+:OnetElement a owl:Class .
+
+:OnetCategory a owl:Class ; rdfs:subClassOf :OnetElement .
+
+:Skill a owl:Class ;
+    rdfs:subClassOf :OccupationalElement , :OnetElement .
+:EssentialSkill a owl:Class ; rdfs:subClassOf :Skill .
+:TransferableSkill a owl:Class ; rdfs:subClassOf :Skill .
+
+:Ability a owl:Class ;
+    rdfs:subClassOf :OccupationalElement , :OnetElement .
+
+:Knowledge a owl:Class ;
+    rdfs:subClassOf :OccupationalElement , :OnetElement .
+
+:Task a owl:Class ;
+    rdfs:subClassOf :OccupationalElement .
+
+:WorkActivity a owl:Class ;
+    rdfs:subClassOf :OccupationalElement , :OnetElement .
+
+:WorkActivityGroup a owl:Class ; rdfs:subClassOf :OnetElement .
+:IntermediateWorkActivity a owl:Class ; rdfs:subClassOf :OnetElement .
+:DetailedWorkActivity a owl:Class ; rdfs:subClassOf :OnetElement .
+
+:WorkStyle a owl:Class ;
+    rdfs:subClassOf :AssessableEntity , :OnetElement .
+
+:WorkContext a owl:Class ;
+    rdfs:subClassOf :AssessableEntity , :OnetElement .
+
+:SoftwareCategory a owl:Class ; rdfs:subClassOf :OnetElement .
+
+[] a owl:AllDisjointClasses ;
+   owl:members (
+       :Skill :Ability :Knowledge :Task :WorkActivity
+       :WorkActivityGroup :IntermediateWorkActivity :DetailedWorkActivity
+       :WorkStyle :WorkContext :SoftwareCategory :OnetCategory
+   ) .
+
+:MeasurementScale a owl:Class .
+:Category a owl:Class .
+:FrequencyCategory a owl:Class ; rdfs:subClassOf :Category .
+:WorkContextCategory a owl:Class ; rdfs:subClassOf :Category .
+:TaskType a owl:Class .
+:LevelScaleAnchor a owl:Class .
+
+:OccupationalAssessment a owl:Class ;
+    rdfs:subClassOf
+        [ a owl:Restriction ;
+          owl:onProperty :assessesElement ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :AssessableEntity ] ,
+        [ a owl:Restriction ;
+          owl:onProperty :usesScale ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :MeasurementScale ] ,
+        [ a owl:Restriction ;
+          owl:onProperty :usesCategory ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass :Category ] .
+
+:AbilityAssessment a owl:Class ; rdfs:subClassOf :OccupationalAssessment .
+:EssentialSkillAssessment a owl:Class ; rdfs:subClassOf :OccupationalAssessment .
+:TransferableSkillAssessment a owl:Class ; rdfs:subClassOf :OccupationalAssessment .
+:KnowledgeAssessment a owl:Class ; rdfs:subClassOf :OccupationalAssessment .
+:WorkActivityAssessment a owl:Class ; rdfs:subClassOf :OccupationalAssessment .
+:WorkStyleAssessment a owl:Class ; rdfs:subClassOf :OccupationalAssessment .
+:TaskAssessment a owl:Class ; rdfs:subClassOf :OccupationalAssessment .
+:WorkContextAssessment a owl:Class ; rdfs:subClassOf :OccupationalAssessment .
+:EducationAssessment a owl:Class ; rdfs:subClassOf :OccupationalAssessment .
+:TrainingAndExperienceAssessment a owl:Class ; rdfs:subClassOf :OccupationalAssessment .
+:InterestAssessment a owl:Class ; rdfs:subClassOf :OccupationalAssessment .
+:JobZoneAssessment a owl:Class ; rdfs:subClassOf :OccupationalAssessment .
+
+[] a owl:AllDisjointClasses ;
+   owl:members (
+       :AbilityAssessment :EssentialSkillAssessment :TransferableSkillAssessment
+       :KnowledgeAssessment :WorkActivityAssessment :WorkStyleAssessment
+       :TaskAssessment :WorkContextAssessment :EducationAssessment
+       :TrainingAndExperienceAssessment :InterestAssessment :JobZoneAssessment
+   ) .
+
+:ImportanceAssessment owl:equivalentClass [
+    a owl:Class ;
+    owl:intersectionOf (
+        :OccupationalAssessment
+        [ a owl:Restriction ; owl:onProperty :usesScale ; owl:hasValue :scale-IM ]
+    )
+] .
+
+:LevelAssessment owl:equivalentClass [
+    a owl:Class ;
+    owl:intersectionOf (
+        :OccupationalAssessment
+        [ a owl:Restriction ; owl:onProperty :usesScale ; owl:hasValue :scale-LV ]
+    )
+] .
+
+:FrequencyOfTaskAssessment owl:equivalentClass [
+    a owl:Class ;
+    owl:intersectionOf (
+        :OccupationalAssessment
+        [ a owl:Restriction ; owl:onProperty :usesScale ; owl:hasValue :scale-FT ]
+    )
+] .
+
+:RelevanceOfTaskAssessment owl:equivalentClass [
+    a owl:Class ;
+    owl:intersectionOf (
+        :OccupationalAssessment
+        [ a owl:Restriction ; owl:onProperty :usesScale ; owl:hasValue :scale-RT ]
+    )
+] .
+
+:ContextLevelAssessment owl:equivalentClass [
+    a owl:Class ;
+    owl:intersectionOf (
+        :OccupationalAssessment
+        [ a owl:Restriction ; owl:onProperty :usesScale ; owl:hasValue :scale-CX ]
+    )
+] .
+
+:ContextCategoryAssessment owl:equivalentClass [
+    a owl:Class ;
+    owl:intersectionOf (
+        :OccupationalAssessment
+        [ a owl:Restriction ; owl:onProperty :usesScale ; owl:hasValue :scale-CXP ]
+    )
+] .
+
+:ActivityUnderAnalyzingData owl:equivalentClass [
+    a owl:Class ;
+    owl:intersectionOf (
+        :OnetElement
+        [ a owl:Restriction ; owl:onProperty :isPartOf ; owl:hasValue :gwa-4.A.2.a.4 ]
+    )
+] .
+
+:SoftwareTool a owl:Class .
+:SoftwareUsage a owl:Class .
+:ELearningCourse a owl:Class .
+:LearningTask a owl:Class .
+:Certificate a owl:Class .
+:CompetencyCoverage a owl:Class .
+:CoverageStatus a owl:Class .
+
+# Kelas hasil inferensi SWRL (lihat swrl/onet_elearning_rules.ttl)
+:MeetsDepthRequirement a owl:Class ;
+    rdfs:subClassOf :CompetencyCoverage ;
+    owl:disjointWith :DepthGap .
+:DepthGap a owl:Class ;
+    rdfs:subClassOf :CompetencyCoverage .
+:CriticalGap a owl:Class ;
+    rdfs:subClassOf :CompetencyCoverage .
+:AddressesCriticalCompetency a owl:Class ;
+    rdfs:subClassOf :ELearningCourse .
+
+:CompetencyCoverage rdfs:subClassOf
+    [ a owl:Restriction ;
+      owl:onProperty :coverageFor ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass :AssessableEntity ] ,
+    [ a owl:Restriction ;
+      owl:onProperty :coverageOfCourse ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass :ELearningCourse ] .
+
+:ELearningCourse rdfs:subClassOf
+    [ a owl:Restriction ;
+      owl:onProperty :awardsCertificate ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass :Certificate ] .
+
+:Task rdfs:subClassOf
+    [ a owl:Restriction ;
+      owl:onProperty :hasTaskType ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass :TaskType ] .
+
+# ============================================================
+# RBOX — OBJECT PROPERTY
+# ============================================================
+
+:hasOccupationalAssessment a owl:ObjectProperty ;
+    rdfs:domain :Occupation ;
+    rdfs:range :OccupationalAssessment ;
+    owl:inverseOf :isOccupationalAssessmentOf .
+
+:isOccupationalAssessmentOf a owl:ObjectProperty ;
+    rdfs:domain :OccupationalAssessment ;
+    rdfs:range :Occupation .
+
+:assessesElement a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :OccupationalAssessment ;
+    rdfs:range :AssessableEntity .
+
+:usesScale a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :OccupationalAssessment ;
+    rdfs:range :MeasurementScale .
+
+:usesCategory a owl:ObjectProperty ;
+    rdfs:domain :OccupationalAssessment ;
+    rdfs:range :Category .
+
+:isPartOf a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain :OnetElement ;
+    rdfs:range :OnetElement ;
+    owl:inverseOf :hasPart .
+
+:hasPart a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain :OnetElement ;
+    rdfs:range :OnetElement .
+
+:hasAssessedElement a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( :hasOccupationalAssessment :assessesElement ) .
+
+:hasSkill a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasAssessedElement ;
+    rdfs:domain :Occupation ; rdfs:range :Skill .
+
+:hasAbility a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasAssessedElement ;
+    rdfs:domain :Occupation ; rdfs:range :Ability .
+
+:requiresKnowledge a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasAssessedElement ;
+    rdfs:domain :Occupation ; rdfs:range :Knowledge .
+
+:involvesWorkActivity a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasAssessedElement ;
+    rdfs:domain :Occupation ; rdfs:range :WorkActivity .
+
+:hasWorkContext a owl:ObjectProperty ;
+    rdfs:subPropertyOf :hasAssessedElement ;
+    rdfs:domain :Occupation ; rdfs:range :WorkContext .
+
+:hasTask a owl:ObjectProperty ;
+    rdfs:domain :Occupation ; rdfs:range :Task .
+
+:hasTaskType a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :Task ; rdfs:range :TaskType .
+
+:relatedToWorkActivity a owl:ObjectProperty ;
+    rdfs:domain :OccupationalElement ;
+    rdfs:range :WorkActivity .
+
+:skillRelatedToWorkActivity a owl:ObjectProperty ;
+    rdfs:subPropertyOf :relatedToWorkActivity ;
+    rdfs:domain :Skill ; rdfs:range :WorkActivity .
+
+:transferableSkillRelatedToWorkActivity a owl:ObjectProperty ;
+    rdfs:subPropertyOf :relatedToWorkActivity ;
+    rdfs:domain :TransferableSkill ; rdfs:range :WorkActivity .
+
+:abilityRelatedToWorkActivity a owl:ObjectProperty ;
+    rdfs:subPropertyOf :relatedToWorkActivity ;
+    rdfs:domain :Ability ; rdfs:range :WorkActivity .
+
+:workStyleRelatedToWorkActivity a owl:ObjectProperty ;
+    rdfs:subPropertyOf :relatedToWorkActivity ;
+    rdfs:domain :WorkStyle ; rdfs:range :WorkActivity .
+
+:mapsToDWA a owl:ObjectProperty ;
+    rdfs:domain :Task ; rdfs:range :DetailedWorkActivity .
+
+:hasSoftwareUsage a owl:ObjectProperty ;
+    rdfs:domain :Occupation ; rdfs:range :SoftwareUsage .
+
+:usageOfTool a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain :SoftwareUsage ; rdfs:range :SoftwareTool .
+
+:usageForCategory a owl:ObjectProperty ;
+    rdfs:domain :SoftwareUsage ; rdfs:range :SoftwareCategory .
+
+:associatedWithSoftware a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( :hasSoftwareUsage :usageOfTool ) .
+
+:teachesSkill a owl:ObjectProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range :Skill .
+
+:teachesKnowledge a owl:ObjectProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range :Knowledge .
+
+:teachesAbility a owl:ObjectProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range :Ability .
+
+:usesSoftwareTool a owl:ObjectProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range :SoftwareTool .
+
+:hasLearningTask a owl:ObjectProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range :LearningTask .
+
+:awardsCertificate a owl:ObjectProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range :Certificate .
+
+:hasPrerequisite a owl:ObjectProperty , owl:AsymmetricProperty , owl:IrreflexiveProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range :ELearningCourse .
+
+# Pekerjaan target course; dipakai aturan SWRL untuk memilih standar IM/LV.
+:targetsOccupation a owl:ObjectProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range :Occupation .
+
+:demonstratesSkill a owl:ObjectProperty ;
+    rdfs:domain :LearningTask ; rdfs:range :Skill .
+
+:usesToolInTask a owl:ObjectProperty ;
+    rdfs:domain :LearningTask ; rdfs:range :SoftwareTool .
+
+:hasCoverage a owl:ObjectProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range :CompetencyCoverage ;
+    owl:inverseOf :coverageOfCourse .
+
+:coverageOfCourse a owl:ObjectProperty ;
+    rdfs:domain :CompetencyCoverage ; rdfs:range :ELearningCourse .
+
+:coverageFor a owl:ObjectProperty ;
+    rdfs:domain :CompetencyCoverage ; rdfs:range :AssessableEntity .
+
+:coverageStatus a owl:ObjectProperty ;
+    rdfs:domain :CompetencyCoverage ; rdfs:range :CoverageStatus .
+
+:evidencedBy a owl:ObjectProperty ;
+    rdfs:domain :CompetencyCoverage ; rdfs:range :LearningTask .
+
+:anchorForElement a owl:ObjectProperty ;
+    rdfs:domain :LevelScaleAnchor ; rdfs:range :AssessableEntity .
+
+:anchorForScale a owl:ObjectProperty ;
+    rdfs:domain :LevelScaleAnchor ; rdfs:range :MeasurementScale .
+
+# ============================================================
+# RBOX — DATA PROPERTY
+# ============================================================
+
+:hasValue a owl:DatatypeProperty ;
+    rdfs:domain :OccupationalAssessment ; rdfs:range xsd:float .
+:hasSampleSize a owl:DatatypeProperty ;
+    rdfs:domain :OccupationalAssessment ; rdfs:range xsd:integer .
+:hasStandardError a owl:DatatypeProperty ;
+    rdfs:domain :OccupationalAssessment ; rdfs:range xsd:float .
+:hasLowerConfidenceBound a owl:DatatypeProperty ;
+    rdfs:domain :OccupationalAssessment ; rdfs:range xsd:float .
+:hasUpperConfidenceBound a owl:DatatypeProperty ;
+    rdfs:domain :OccupationalAssessment ; rdfs:range xsd:float .
+:recommendSuppress a owl:DatatypeProperty ;
+    rdfs:domain :OccupationalAssessment ; rdfs:range xsd:boolean .
+:notRelevant a owl:DatatypeProperty ;
+    rdfs:domain :OccupationalAssessment ; rdfs:range xsd:boolean .
+:assessmentDate a owl:DatatypeProperty ;
+    rdfs:domain :OccupationalAssessment ; rdfs:range xsd:dateTime .
+:domainSource a owl:DatatypeProperty ;
+    rdfs:domain :OccupationalAssessment ; rdfs:range xsd:string .
+
+:hasOccupationCode a owl:DatatypeProperty ;
+    rdfs:domain :Occupation ; rdfs:range xsd:string .
+:hasTitle a owl:DatatypeProperty ; rdfs:range xsd:string .
+:hasDescription a owl:DatatypeProperty ; rdfs:range xsd:string .
+:hasElementID a owl:DatatypeProperty ;
+    rdfs:domain :OnetElement ; rdfs:range xsd:string .
+:hasTaskCode a owl:DatatypeProperty ;
+    rdfs:domain :Task ; rdfs:range xsd:integer .
+:hasTaskStatement a owl:DatatypeProperty ;
+    rdfs:domain :Task ; rdfs:range xsd:string .
+:hasScaleID a owl:DatatypeProperty ;
+    rdfs:domain :MeasurementScale ; rdfs:range xsd:string .
+:hasScaleName a owl:DatatypeProperty ;
+    rdfs:domain :MeasurementScale ; rdfs:range xsd:string .
+:scaleMinimum a owl:DatatypeProperty ;
+    rdfs:domain :MeasurementScale ; rdfs:range xsd:integer .
+:scaleMaximum a owl:DatatypeProperty ;
+    rdfs:domain :MeasurementScale ; rdfs:range xsd:integer .
+:categoryCode a owl:DatatypeProperty ;
+    rdfs:domain :Category ; rdfs:range xsd:integer .
+:categoryDescription a owl:DatatypeProperty ;
+    rdfs:domain :Category ; rdfs:range xsd:string .
+:anchorValue a owl:DatatypeProperty ;
+    rdfs:domain :LevelScaleAnchor ; rdfs:range xsd:integer .
+:anchorDescription a owl:DatatypeProperty ;
+    rdfs:domain :LevelScaleAnchor ; rdfs:range xsd:string .
+:isHotTechnology a owl:DatatypeProperty ;
+    rdfs:domain :SoftwareTool ; rdfs:range xsd:boolean .
+:inDemand a owl:DatatypeProperty ;
+    rdfs:domain :SoftwareUsage ; rdfs:range xsd:boolean .
+
+:courseTitle a owl:DatatypeProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range xsd:string .
+:courseProvider a owl:DatatypeProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range xsd:string .
+:courseUrl a owl:DatatypeProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range xsd:anyURI .
+:courseDurationHours a owl:DatatypeProperty ;
+    rdfs:domain :ELearningCourse ; rdfs:range xsd:decimal .
+:coverageLevel a owl:DatatypeProperty ;
+    rdfs:domain :CompetencyCoverage ; rdfs:range xsd:float .
+:coverageEvidence a owl:DatatypeProperty ;
+    rdfs:domain :CompetencyCoverage ; rdfs:range xsd:string .
+
+:sourceIRI a owl:DatatypeProperty ; rdfs:range xsd:anyURI .
+:onetRelease a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+# ============================================================
+# KOSAKATA TERKENDALI (individu skema)
+# ============================================================
+
+:scale-IM a :MeasurementScale ;
+    rdfs:label "Importance" ;
+    :hasScaleID "IM" ; :scaleMinimum 1 ; :scaleMaximum 5 .
+
+:scale-LV a :MeasurementScale ;
+    rdfs:label "Level" ;
+    :hasScaleID "LV" ; :scaleMinimum 0 ; :scaleMaximum 7 .
+
+:scale-DR a :MeasurementScale ;
+    rdfs:label "Distinctiveness Rank" ;
+    :hasScaleID "DR" ; :scaleMinimum 0 ; :scaleMaximum 10 .
+
+:scale-WI a :MeasurementScale ;
+    rdfs:label "Work Styles Impact" ;
+    :hasScaleID "WI" ; :scaleMinimum -3 ; :scaleMaximum 3 .
+
+:scale-FT a :MeasurementScale ;
+    rdfs:label "Frequency of Task (Categories 1-7)" ;
+    :hasScaleID "FT" ; :scaleMinimum 0 ; :scaleMaximum 100 .
+
+:scale-RT a :MeasurementScale ;
+    rdfs:label "Relevance of Task" ;
+    :hasScaleID "RT" ; :scaleMinimum 0 ; :scaleMaximum 100 .
+
+:scale-CT a :MeasurementScale ;
+    rdfs:label "Context" ;
+    :hasScaleID "CT" ; :scaleMinimum 1 ; :scaleMaximum 3 .
+
+:scale-CTP a :MeasurementScale ;
+    rdfs:label "Context (Categories 1-3)" ;
+    :hasScaleID "CTP" ; :scaleMinimum 0 ; :scaleMaximum 100 .
+
+:scale-CX a :MeasurementScale ;
+    rdfs:label "Context" ;
+    :hasScaleID "CX" ; :scaleMinimum 1 ; :scaleMaximum 5 .
+
+:scale-CXP a :MeasurementScale ;
+    rdfs:label "Context (Categories 1-5)" ;
+    :hasScaleID "CXP" ; :scaleMinimum 0 ; :scaleMaximum 100 .
+
+:tasktype-Core a :TaskType ; rdfs:label "Core" .
+:tasktype-Supplemental a :TaskType ; rdfs:label "Supplemental" .
+:tasktype-Unspecified a :TaskType ; rdfs:label "Unspecified" .
+
+:status-confirmed a :CoverageStatus ; rdfs:label "confirmed" .
+:status-notFound a :CoverageStatus ; rdfs:label "not found" .
+:status-unknown a :CoverageStatus ; rdfs:label "unknown" .

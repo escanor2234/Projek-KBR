@@ -1,0 +1,25 @@
+PREFIX : <http://example.org/onet-elearning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Gap kritis: elemen IM >= 4 yang belum dicakup course target pekerjaan.
+# Bila satu pekerjaan dipilih, SparqlClient menambahkan VALUES di dalam WHERE.
+SELECT ?occCode ?elementId ?label ?im WHERE {
+  ?occ a :Occupation ;
+       :hasOccupationCode ?occCode .
+  ?occ :hasOccupationalAssessment ?imRat .
+  ?imRat :assessesElement ?element ;
+         :usesScale :scale-IM ;
+         :hasValue ?im .
+  ?element :hasElementID ?elementId ;
+           rdfs:label ?label .
+  FILTER(?im >= 4.0)
+  FILTER NOT EXISTS {
+    ?course a :ELearningCourse ;
+            :targetsOccupation ?occ ;
+            :hasCoverage ?coverage .
+    ?coverage :coverageFor ?element ;
+              :coverageStatus :status-confirmed .
+  }
+  # {{OCCUPATION}}
+}
+ORDER BY DESC(?im) ?label

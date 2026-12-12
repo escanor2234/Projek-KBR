@@ -1,0 +1,23 @@
+PREFIX : <http://example.org/onet-elearning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Work Style beserta Distinctiveness Rank (DR) dan Work Styles Impact (WI).
+# Bila satu pekerjaan dipilih, SparqlClient menambahkan VALUES di dalam WHERE.
+SELECT ?occCode ?elementId ?label ?dr ?wi WHERE {
+  ?occ a :Occupation ;
+       :hasOccupationCode ?occCode .
+  ?occ :hasOccupationalAssessment ?drRat .
+  ?drRat :assessesElement ?element ;
+         :usesScale :scale-DR ;
+         :hasValue ?dr .
+  ?element :hasElementID ?elementId ;
+           rdfs:label ?label .
+  OPTIONAL {
+    ?occ :hasOccupationalAssessment ?wiRat .
+    ?wiRat :assessesElement ?element ;
+           :usesScale :scale-WI ;
+           :hasValue ?wi .
+  }
+  # {{OCCUPATION}}
+}
+ORDER BY ?occCode ?label

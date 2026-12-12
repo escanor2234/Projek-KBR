@@ -1,0 +1,25 @@
+PREFIX : <http://example.org/onet-elearning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Task per pekerjaan beserta Relevance of Task (RT).
+# Bila satu pekerjaan dipilih, SparqlClient menambahkan VALUES di dalam WHERE.
+SELECT ?occCode ?task ?label ?im ?relevance WHERE {
+  ?occ a :Occupation ;
+       :hasOccupationCode ?occCode ;
+       :hasTask ?task .
+  ?task rdfs:label ?label .
+  OPTIONAL {
+    ?occ :hasOccupationalAssessment ?imRat .
+    ?imRat :assessesElement ?task ;
+           :usesScale :scale-IM ;
+           :hasValue ?im .
+  }
+  OPTIONAL {
+    ?occ :hasOccupationalAssessment ?rtRat .
+    ?rtRat :assessesElement ?task ;
+           :usesScale :scale-RT ;
+           :hasValue ?relevance .
+  }
+  # {{OCCUPATION}}
+}
+ORDER BY ?occCode DESC(?relevance) ?label
