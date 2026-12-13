@@ -68,8 +68,8 @@ function LoginPage() {
   const { ready, user } = useAuth();
   const target = search.redirect ?? "/evaluate";
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(DEMO.email);
+  const [password, setPassword] = useState(DEMO.password);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -170,7 +170,12 @@ function LoginPage() {
               dibawa ke halaman evaluasi kurikulum.
             </p>
 
-            <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
+            <form
+              className="mt-6 space-y-4"
+              onSubmit={handleSubmit}
+              autoComplete="off"
+              noValidate
+            >
               <div className="space-y-1.5">
                 <Label htmlFor="email">Email</Label>
                 <div className="relative">
@@ -178,7 +183,7 @@ function LoginPage() {
                   <Input
                     id="email"
                     type="email"
-                    autoComplete="email"
+                    autoComplete="off"
                     placeholder="nama@kampus.ac.id"
                     className="h-11 pl-9"
                     value={email}
@@ -204,7 +209,7 @@ function LoginPage() {
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
-                    autoComplete="current-password"
+                    autoComplete="new-password"
                     placeholder="Minimal 6 karakter"
                     className="h-11 px-9"
                     value={password}
@@ -271,7 +276,9 @@ function LoginPage() {
                 <span className="font-semibold text-foreground">
                   currimap123
                 </span>
-                . Login masih prototipe: sesi disimpan di browser ini dan email
+                . Form sudah terisi otomatis, cukup tekan{" "}
+                <span className="font-semibold text-foreground">Masuk</span>.
+                Login masih prototipe: sesi disimpan di browser ini dan email
                 lain juga diterima selama kata sandinya minimal 6 karakter.
               </p>
             </div>
