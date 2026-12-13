@@ -144,16 +144,10 @@ function Report() {
     support,
     assessments,
     recommendations,
-    provenance,
   } = result;
   const covered = assessments.filter((a) => (a.coverage ?? 0) >= 0.5);
-  const depthGaps = assessments.filter(
-    (a) =>
-      (a.coverage ?? 0) >= 0.5 &&
-      a.curriculum_level != null &&
-      a.required_level != null &&
-      a.curriculum_level < a.required_level,
-  );
+  const criticalTaskItems = swrl.details?.CriticalTask ?? [];
+  const hotTechItems = swrl.details?.RequiredHotTechnology ?? [];
 
   return (
     <AppShell>
@@ -180,23 +174,40 @@ function Report() {
           <CardHeader>
             <CardTitle className="text-sm">Coverage berbobot (WCR)</CardTitle>
           </CardHeader>
-          <CardContent className="flex items-center gap-4">
-            <ScoreRing value={Math.round(metrics.wcr ?? 0)} label="WCR" />
-            <div className="text-sm text-muted-foreground">
-              <p>{pct(metrics.wcr)}</p>
-              <p className="text-xs">Σ(w_i·C_i)/Σw_i</p>
+          <CardContent className="space-y-3">
+            <div className="flex items-center gap-4">
+              <ScoreRing value={Math.round(metrics.wcr ?? 0)} label="WCR" />
+              <div className="text-sm text-muted-foreground">
+                <p className="font-semibold text-foreground">
+                  {pct(metrics.wcr)}
+                </p>
+                <p className="text-xs">Σ(w_i·C_i)/Σw_i</p>
+              </div>
             </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Persentase kesesuaian modul terhadap kebutuhan pekerjaan ini
+              dengan mempertimbangkan tingkat kepentingan tiap kompetensi
+              (kompetensi yang lebih penting berbobot lebih besar). Maksimal
+              sementara 75% sebelum divalidasi pakar.
+            </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader>
             <CardTitle className="text-sm">Cakupan tanpa bobot</CardTitle>
           </CardHeader>
-          <CardContent>
-            <p className="text-3xl font-bold">{pct(metrics.coverageRate)}</p>
-            <p className="text-xs text-muted-foreground">
-              {metrics.coverageCount} dari {metrics.assessedCount} dinilai (C_i
-              &gt; 0)
+          <CardContent className="space-y-3">
+            <div>
+              <p className="text-3xl font-bold">{pct(metrics.coverageRate)}</p>
+              <p className="text-xs text-muted-foreground">
+                {metrics.coverageCount} dari {metrics.assessedCount} dinilai (C_i
+                &gt; 0)
+              </p>
+            </div>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Persentase murni jumlah kompetensi pekerjaan yang sudah tercakup
+              oleh modul Anda, dihitung sama rata tanpa membedakan tingkat
+              kepentingannya.
             </p>
           </CardContent>
         </Card>
@@ -263,16 +274,124 @@ function Report() {
         </Card>
       </div>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-1">
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm">Kedalaman kurang</CardTitle>
+            <div className="flex items-center justify-between gap-2">
+              <CardTitle className="text-sm">
+                Tugas Utama Pekerjaan (R5)
+              </CardTitle>
+              <Badge variant="outline">
+                {criticalTaskItems.filter((t) => t.covered).length}/
+                {swrl.counts.CriticalTask} tercakup
+              </Badge>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Daftar tugas pekerjaan yang paling penting dan paling sering
+              dilakukan di dunia kerja. Status &ldquo;Tercakup&rdquo; berarti
+              tugas tersebut sudah masuk dalam modul Anda.
+            </p>
           </CardHeader>
           <CardContent>
-            <AssessmentTable
-              rows={depthGaps}
-              empty="Semua kompetensi tercakup memenuhi target kedalaman."
-            />
+            {criticalTaskItems.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                Tidak ada tugas utama yang memenuhi kriteria untuk pekerjaan
+                ini.
+              </p>
+            ) : (
+              <div className="max-h-80 overflow-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Tugas Pekerjaan</TableHead>
+                      <TableHead className="text-right">Penting</TableHead>
+                      <TableHead className="text-right">Relevansi</TableHead>
+                      <TableHead>Status</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {criticalTaskItems.map((t) => (
+                      <TableRow key={t.id}>
+                        <TableCell className="text-xs font-medium">
+                          {t.label}
+                        </TableCell>
+                        <TableCell className="text-right text-xs">
+                          {t.importance == null
+                            ? "—"
+                            : fmt.format(t.importance)}
+                        </TableCell>
+                        <TableCell className="text-right text-xs">
+                          {t.relevance == null
+                            ? "—"
+                            : `${fmt.format(t.relevance)}%`}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={t.covered ? "default" : "outline"}>
+                            {t.covered ? "Tercakup" : "Belum"}
+                          </Badge>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <div className="flex items-center justify-between gap-2">
+              <CardTitle className="text-sm">
+                Teknologi &amp; Software yang Dibutuhkan (R6)
+              </CardTitle>
+              <Badge variant="outline">
+                {hotTechItems.filter((s) => s.covered).length}/
+                {swrl.counts.RequiredHotTechnology} dipakai
+              </Badge>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Daftar aplikasi atau tools yang paling sering dicari di lowongan
+              kerja untuk profesi ini. Status &ldquo;Dipakai&rdquo; berarti
+              tools tersebut sudah diajarkan di modul Anda.
+            </p>
+          </CardHeader>
+          <CardContent>
+            {hotTechItems.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                Tidak ada software khusus yang menjadi syarat utama pada
+                pekerjaan ini.
+              </p>
+            ) : (
+              <div className="max-h-80 overflow-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Software / Tools</TableHead>
+                      <TableHead>Kategori</TableHead>
+                      <TableHead>Status</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {hotTechItems.map((s) => (
+                      <TableRow key={s.id}>
+                        <TableCell className="text-xs font-medium">
+                          {s.label}
+                        </TableCell>
+                        <TableCell className="text-xs text-muted-foreground">
+                          {s.category || "—"}
+                        </TableCell>
+                        <TableCell>
+                          <Badge variant={s.covered ? "default" : "outline"}>
+                            {s.covered ? "Dipakai" : "Belum"}
+                          </Badge>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            )}
           </CardContent>
         </Card>
       </div>
@@ -280,6 +399,12 @@ function Report() {
       <Card className="mt-6">
         <CardHeader>
           <CardTitle className="text-sm">Rekomendasi</CardTitle>
+          <p className="text-xs text-muted-foreground">
+            Saran perbaikan yang diurutkan dari prioritas paling tinggi (High →
+            Medium → Low), berdasarkan kompetensi penting yang belum tercakup,
+            materi yang perlu diperdalam, serta tugas dan tools utama yang belum
+            ada di modul.
+          </p>
         </CardHeader>
         <CardContent>
           {recommendations.length === 0 ? (
@@ -321,22 +446,38 @@ function Report() {
             Seluruh kompetensi ({covered.length} tercakup dari{" "}
             {assessments.length})
           </CardTitle>
+          <div className="mt-2 grid gap-2 rounded-xl border border-border/70 bg-muted/30 p-3 text-xs text-muted-foreground md:grid-cols-3">
+            <div>
+              <span className="font-semibold text-foreground">
+                R1 · Belum tercakup (C_i = 0)
+              </span>
+              <p className="mt-0.5 leading-relaxed">
+                Tidak ada tugas atau materi di modul yang berkaitan dengan
+                kompetensi ini.
+              </p>
+            </div>
+            <div>
+              <span className="font-semibold text-foreground">
+                R2 · Sebagian (C_i = 0,25–0,5)
+              </span>
+              <p className="mt-0.5 leading-relaxed">
+                Sudah disentuh di modul, tetapi belum lengkap (misalnya belum
+                memakai tools atau level praktik masih di bawah 4).
+              </p>
+            </div>
+            <div>
+              <span className="font-semibold text-foreground">
+                R3 · Tercakup (C_i = 0,75)
+              </span>
+              <p className="mt-0.5 leading-relaxed">
+                Sudah diajarkan lewat tugas yang relevan, memakai tools, dan
+                minimal pada level praktik terbimbing (≥ 4).
+              </p>
+            </div>
+          </div>
         </CardHeader>
         <CardContent>
           <AssessmentTable rows={assessments} empty="Tidak ada kompetensi." />
-        </CardContent>
-      </Card>
-
-      <Card className="mt-6">
-        <CardHeader>
-          <CardTitle className="text-sm">Provenance</CardTitle>
-        </CardHeader>
-        <CardContent className="text-xs text-muted-foreground">
-          <p>Status validasi pemetaan: {provenance.mappingValidation}</p>
-          <p>Rilis O*NET: {provenance.onetRelease ?? "—"}</p>
-          <p>Skor: {provenance.scoring}</p>
-          <p>Penalaran: {provenance.reasoning}</p>
-          <p>Graf hasil: {swrl.graph}</p>
         </CardContent>
       </Card>
     </AppShell>

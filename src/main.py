@@ -3,7 +3,7 @@
 Data pekerjaan dibaca dari ``src/data/index.json`` (dibangun ``build_index.py``
 dari Fuseki). Inferensi task->kompetensi dan asesmen IM/LV dibaca langsung dari
 Fuseki. Skor memakai rubrik WCR (port ``frontend`` A); kedalaman/gap memakai
-SWRL R1-R4 (Pellet, dengan fallback deterministik).
+SWRL R1-R6 (Pellet, dengan fallback deterministik).
 """
 
 from __future__ import annotations
@@ -90,8 +90,22 @@ def load_swrl_sample() -> dict:
     results = []
     course = None
     target = None
-    for subject, _, inferred_type in inferred:
-        type_name = str(inferred_type).rsplit("#", 1)[-1]
+    counts: dict[str, int] = {}
+    tool_requirements = []
+    coverage_types = {"MeetsDepthRequirement", "DepthGap", "CriticalGap"}
+    for subject, predicate, obj in inferred:
+        if predicate == ONET.requiresHotTool:
+            tool_requirements.append({
+                "occupation": str(subject).rsplit("#", 1)[-1],
+                "tool": str(ontology.value(obj, RDFS.label) or obj).rsplit("#", 1)[-1],
+                "toolId": str(obj).rsplit("#", 1)[-1],
+            })
+            continue
+        if predicate != RDF.type:
+            continue
+
+        type_name = str(obj).rsplit("#", 1)[-1]
+        counts[type_name] = counts.get(type_name, 0) + 1
         if type_name == "AddressesCriticalCompetency":
             course = {
                 "individual": str(subject).rsplit("#", 1)[-1],
@@ -104,6 +118,8 @@ def load_swrl_sample() -> dict:
                     "code": str(ontology.value(target_node, ONET.hasOccupationCode) or ""),
                     "label": str(ontology.value(target_node, RDFS.label) or ""),
                 }
+            continue
+        if type_name not in coverage_types:
             continue
 
         element = ontology.value(subject, ONET.coverageFor)
@@ -118,6 +134,7 @@ def load_swrl_sample() -> dict:
             "type": type_name,
         })
     results.sort(key=lambda row: row["label"])
+    tool_requirements.sort(key=lambda row: row["tool"].lower())
 
     return {
         "available": True,
@@ -125,6 +142,8 @@ def load_swrl_sample() -> dict:
         "target": target,
         "rules": rules,
         "results": results,
+        "counts": counts,
+        "toolRequirements": tool_requirements,
     }
 
 
@@ -335,13 +354,86 @@ def evaluate(evaluation: EvaluationRequest, request: Request):
         requirements,
         resolved_tasks,
         assessments,
+        index["tasks"].get(occupation_code, []),
+        index["software"].get(occupation_code, []),
     )
     classes = swrl_result["classes"]
+    mapped_task_ids = {
+        t["ontology_task_id"] for t in resolved_tasks if t.get("ontology_task_id")
+    }
+    used_tool_ids = {
+        tool.get("ontology_tool_id")
+        for t in resolved_tasks
+        for tool in t.get("tools", [])
+        if tool.get("ontology_tool_id")
+    }
+    tasks_by_id = {t["id"]: t for t in index["tasks"].get(occupation_code, [])}
+    software_by_id = {s["id"]: s for s in index["software"].get(occupation_code, [])}
+
+    assessments_by_key: dict[str, dict] = {}
+    for a in assessments:
+        assessments_by_key[a["id"]] = a
+    for req in requirements:
+        if req.get("element_iri") and req["id"] in assessments_by_key:
+            local = req["element_iri"].rstrip("#/").rsplit("/", 1)[-1].rsplit("#", 1)[-1]
+            assessments_by_key[local] = assessments_by_key[req["id"]]
+
+    def _comp_detail(key: str) -> dict | None:
+        a = assessments_by_key.get(key)
+        if not a:
+            return None
+        return {
+            "id": a["id"],
+            "label": a["label"],
+            "kindLabel": a["kindLabel"],
+            "importance": a.get("importance"),
+            "curriculum_level": a.get("curriculum_level"),
+            "required_level": a.get("required_level"),
+        }
+
+    meets_details = [d for k in classes.get("MeetsDepthRequirement", []) if (d := _comp_detail(k))]
+    depth_gap_details = [d for k in classes.get("DepthGap", []) if (d := _comp_detail(k))]
+    critical_gap_details = [d for k in classes.get("CriticalGap", []) if (d := _comp_detail(k))]
+    addressed_critical_details = [
+        {
+            "id": a["id"],
+            "label": a["label"],
+            "kindLabel": a["kindLabel"],
+            "importance": a.get("importance"),
+            "curriculum_level": a.get("curriculum_level"),
+            "required_level": a.get("required_level"),
+        }
+        for a in assessments
+        if (a.get("coverage") or 0) >= 0.5 and (a.get("importance") or 0) >= 4.0
+    ]
+
+    critical_task_details = [
+        {
+            "id": tid,
+            "label": (tasks_by_id.get(tid) or {}).get("label") or tid,
+            "importance": (tasks_by_id.get(tid) or {}).get("importance"),
+            "relevance": (tasks_by_id.get(tid) or {}).get("relevance"),
+            "covered": tid in mapped_task_ids,
+        }
+        for tid in classes.get("CriticalTask", [])
+    ]
+    hot_tech_details = [
+        {
+            "id": sid,
+            "label": (software_by_id.get(sid) or {}).get("label") or sid,
+            "category": (software_by_id.get(sid) or {}).get("category") or "",
+            "covered": sid in used_tool_ids,
+        }
+        for sid in classes.get("RequiredHotTechnology", [])
+    ]
+
     swrl_counts = {
         "MeetsDepthRequirement": len(classes.get("MeetsDepthRequirement", [])),
         "DepthGap": len(classes.get("DepthGap", [])),
         "CriticalGap": len(classes.get("CriticalGap", [])),
         "AddressesCriticalCompetency": bool(classes.get("AddressesCriticalCompetency", False)),
+        "CriticalTask": len(classes.get("CriticalTask", [])),
+        "RequiredHotTechnology": len(classes.get("RequiredHotTechnology", [])),
     }
 
     result = {
@@ -360,6 +452,14 @@ def evaluate(evaluation: EvaluationRequest, request: Request):
             "graph": swrl_result["graph"],
             "counts": swrl_counts,
             "classes": classes,
+            "details": {
+                "MeetsDepthRequirement": meets_details,
+                "DepthGap": depth_gap_details,
+                "CriticalGap": critical_gap_details,
+                "AddressesCriticalCompetency": addressed_critical_details,
+                "CriticalTask": critical_task_details,
+                "RequiredHotTechnology": hot_tech_details,
+            },
         },
         "recommendations": recommendations,
         "provenance": {
@@ -367,7 +467,7 @@ def evaluate(evaluation: EvaluationRequest, request: Request):
             "mappingValidation": "UNVERIFIED",
             "onetRelease": index["meta"].get("onetRelease"),
             "scoring": "WCR (port frontend A: coverage.ts/weights.ts/metrics.ts)",
-            "reasoning": f"SWRL R1-R4 via {swrl_result['engine']}",
+            "reasoning": f"SWRL R1-R6 via {swrl_result['engine']}",
         },
     }
     request.app.state.evaluations[eval_id] = result

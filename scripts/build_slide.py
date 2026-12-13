@@ -387,35 +387,38 @@ rules = [
     ("R2", "confirmed  ∧  coverageLevel < LV", "DepthGap"),
     ("R3", "notFound  ∧  Importance ≥ 4,0", "CriticalGap"),
     ("R4", "confirmed  ∧  IM ≥ 4,0", "AddressesCriticalCompetency"),
+    ("R5", "Task  ∧  IM ≥ 4,0  ∧  RT ≥ 60", "CriticalTask"),
+    ("R6", "inDemand ∧ isHotTechnology", "RequiredHotTechnology"),
 ]
-ry = BODY_Y + 0.46
+ry = BODY_Y + 0.44
 for code, premise, concl in rules:
-    add_shape(slide, C3_X + 0.14, ry, 0.36, 0.30, fill=TEAL_DARK,
+    add_shape(slide, C3_X + 0.14, ry, 0.34, 0.24, fill=TEAL_DARK,
               shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.18)
-    add_text(slide, C3_X + 0.14, ry + 0.045, 0.36, 0.22, [
-        {"text": code, "size": 7, "bold": True, "color": WHITE,
+    add_text(slide, C3_X + 0.14, ry + 0.035, 0.34, 0.18, [
+        {"text": code, "size": 6.6, "bold": True, "color": WHITE,
          "align": PP_ALIGN.CENTER, "space_after": 0},
     ], margin=0)
-    add_text(slide, C3_X + 0.54, ry - 0.01, C3_W - 0.68, 0.34, [
-        {"runs": [(premise, {"font": MONO, "size": 6.8, "color": MUTED}),
-                  ("  →  ", {"size": 7, "bold": True, "color": TEAL}),
-                  (concl, {"size": 7, "bold": True, "color": NAVY})],
-         "size": 7, "space_after": 0},
+    add_text(slide, C3_X + 0.52, ry - 0.02, C3_W - 0.66, 0.28, [
+        {"runs": [(premise, {"font": MONO, "size": 6.4, "color": MUTED}),
+                  ("  →  ", {"size": 6.8, "bold": True, "color": TEAL}),
+                  (concl, {"size": 6.6, "bold": True, "color": NAVY})],
+         "size": 6.6, "space_after": 0},
     ], margin=0.02)
-    ry += 0.35
+    ry += 0.26
 
-add_shape(slide, C3_X + 0.14, BODY_Y + 1.93, C3_W - 0.28, 0.008,
+add_shape(slide, C3_X + 0.14, BODY_Y + 2.02, C3_W - 0.28, 0.008,
           fill=CARD_LINE, shape=MSO_SHAPE.RECTANGLE)
-add_text(slide, C3_X + 0.14, BODY_Y + 1.99, C3_W - 0.28, 0.56, [
-    {"runs": [("Aturan disimpan terpisah dari TBox", {"bold": True, "color": NAVY}),
-              ("; dibaca dari pasangan OccupationalAssessment berskala LV / IM, "
-               "dieksekusi ", {}),
+add_text(slide, C3_X + 0.14, BODY_Y + 2.07, C3_W - 0.28, 0.34, [
+    {"runs": [("R1–R6 disimpan terpisah dari TBox", {"bold": True, "color": NAVY}),
+              ("; R5 membaca IM+RT task, R6 menautkan tool hot lewat ", {}),
+              ("requiresHotTool", {"font": MONO}),
+              ("; dieksekusi ", {}),
               ("owlready2 + Pellet", {"bold": True}),
               (" → ", {}), ("swrl/inferred.ttl", {"font": MONO}), (".", {})],
-     "size": 7, "space_after": 0},
+     "size": 6.7, "space_after": 0},
 ], margin=0.02)
 
-add_text(slide, C3_X + 0.14, BODY_Y + 2.40, C3_W - 0.28, 0.20, [
+add_text(slide, C3_X + 0.14, BODY_Y + 2.44, C3_W - 0.28, 0.18, [
     {"text": "Batas: SWRL bukan kalkulator; WCR di SPARQL/Python; tanpa negasi closed-world.",
      "size": 6.6, "italic": True, "color": MUTED, "space_after": 0},
 ], margin=0.02)
@@ -491,7 +494,7 @@ add_text(slide, C3_X + 0.14, ROW2_Y + 2.04, C3_W - 0.28, 0.34, [
 add_text(slide, C3_X + 0.14, ROW2_Y + 2.38, C3_W - 0.28, 0.20, [
     {"runs": [("R4 aktif", {"bold": True, "color": NAVY}),
               (" → AddressesCriticalCompetency  ·  WCR 2,12%  ·  16 gap kritis  ·  "
-               "4/4 aturan", {"color": MUTED})],
+               "6/6 aturan", {"color": MUTED})],
      "size": 6.2, "space_after": 0},
 ], margin=0.02)
 

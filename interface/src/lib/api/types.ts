@@ -205,6 +205,41 @@ export interface SwrlCounts {
   DepthGap: number;
   CriticalGap: number;
   AddressesCriticalCompetency: boolean;
+  CriticalTask: number;
+  RequiredHotTechnology: number;
+}
+
+export interface SwrlCompetencyDetail {
+  id: string;
+  label: string;
+  kindLabel: string;
+  importance: number | null;
+  curriculum_level: number | null;
+  required_level: number | null;
+}
+
+export interface SwrlCriticalTaskDetail {
+  id: string;
+  label: string;
+  importance: number | null;
+  relevance: number | null;
+  covered: boolean;
+}
+
+export interface SwrlHotTechDetail {
+  id: string;
+  label: string;
+  category: string;
+  covered: boolean;
+}
+
+export interface SwrlDetails {
+  MeetsDepthRequirement?: SwrlCompetencyDetail[];
+  DepthGap?: SwrlCompetencyDetail[];
+  CriticalGap?: SwrlCompetencyDetail[];
+  AddressesCriticalCompetency?: SwrlCompetencyDetail[];
+  CriticalTask: SwrlCriticalTaskDetail[];
+  RequiredHotTechnology: SwrlHotTechDetail[];
 }
 
 export interface Swrl {
@@ -212,6 +247,7 @@ export interface Swrl {
   graph: string;
   counts: SwrlCounts;
   classes: Record<string, string[] | boolean>;
+  details?: SwrlDetails;
 }
 
 export interface Provenance {

@@ -59,6 +59,14 @@ const rules = [
     "R4 AddressesCriticalCompetency",
     "Course memiliki coverage confirmed pada kompetensi Importance ≥ 4.0.",
   ],
+  [
+    "R5 CriticalTask",
+    "Task dengan Importance ≥ 4.0 dan Relevance of Task ≥ 60 — wajib menjadi modul praktik/asesmen.",
+  ],
+  [
+    "R6 RequiredHotTechnology",
+    "Tool yang in-demand dan berstatus hot technology — wajib disiapkan di lab/silabus, ditautkan lewat requiresHotTool.",
+  ],
 ];
 
 const rubric = [
@@ -161,7 +169,7 @@ function Methodology() {
 
       <section className="px-5 pb-16 md:px-10">
         <SectionHeading sub="Kedalaman dan gap dihitung oleh aturan SWRL yang dievaluasi Pellet.">
-          <Ink>Aturan</Ink> SWRL <Ink>R1–R4</Ink>
+          <Ink>Aturan</Ink> SWRL <Ink>R1–R6</Ink>
         </SectionHeading>
         <div className="mx-auto mt-10 max-w-3xl space-y-3">
           {rules.map(([t, d]) => (

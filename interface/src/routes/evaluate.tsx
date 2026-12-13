@@ -213,7 +213,7 @@ function Wizard() {
             New <span className="text-primary">Evaluation</span>
           </>
         }
-        sub="Petakan modul ke task dan tools O*NET, lalu lihat cakupan kompetensi serta rekomendasinya."
+        sub="Petakan modul ke task dan tools pekerjaan, lalu lihat cakupan kompetensi serta rekomendasinya."
       />
 
       <ol className="mb-6 grid grid-cols-2 gap-3">
@@ -290,9 +290,10 @@ function Wizard() {
               {LEVEL_HINT}
             </p>
 
-            {drafts.map((d) => (
+            {drafts.map((d, index) => (
               <TaskEditor
                 key={d.key}
+                index={index}
                 draft={d}
                 taskItems={taskItems}
                 softwareItems={softwareItems}
@@ -362,6 +363,7 @@ function Wizard() {
 }
 
 function TaskEditor({
+  index,
   draft,
   taskItems,
   softwareItems,
@@ -371,6 +373,7 @@ function TaskEditor({
   onRemoveTool,
   onRemove,
 }: {
+  index: number;
   draft: TaskDraft;
   taskItems: ComboboxItem[];
   softwareItems: ComboboxItem[];
@@ -401,12 +404,12 @@ function TaskEditor({
     <div className="rounded-2xl border border-border bg-surface p-4">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <Label>Task O*NET (opsional)</Label>
+          <Label>Task {index + 1}</Label>
           <Combobox
             items={taskItems}
             value={draft.ontologyTaskId}
             onChange={onPickTask}
-            placeholder="Pilih dari ontologi…"
+            placeholder="Pilih task pekerjaan…"
             emptyText="Tidak ada task yang cocok."
             allowClear
             className="mt-2"
@@ -461,15 +464,11 @@ function TaskEditor({
                 className="flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-1.5 text-sm"
               >
                 {t.name}
-                {t.ontologyToolId ? (
-                  <Badge variant="success" className="px-1.5 py-0 text-[9px]">
-                    O*NET
-                  </Badge>
-                ) : (
+                {!t.ontologyToolId ? (
                   <Badge variant="muted" className="px-1.5 py-0 text-[9px]">
                     custom
                   </Badge>
-                )}
+                ) : null}
                 <button
                   type="button"
                   onClick={() => onRemoveTool(t.key)}
@@ -488,7 +487,7 @@ function TaskEditor({
             items={softwareItems}
             value={null}
             onChange={pickTool}
-            placeholder="Pilih software O*NET…"
+            placeholder="Pilih software…"
             emptyText="Tidak ada software yang cocok."
           />
           <Input

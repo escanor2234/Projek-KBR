@@ -6,6 +6,7 @@ from typing import Any
 
 CRITICAL_IMPORTANCE = 4.0
 RELEVANT_IMPORTANCE = 3.5
+IMPACT_ORDER = {"High": 0, "Medium": 1, "Low": 2}
 
 
 def recommend(
@@ -15,7 +16,7 @@ def recommend(
     resolved_tasks: list[dict[str, Any]],
     limit: int = 6,
 ) -> list[dict[str, Any]]:
-    recommendations: list[dict[str, Any]] = []
+    recommendations: list[tuple[int, float, dict[str, Any]]] = []
 
     for a in assessments:
         importance = a.get("importance") or 0
@@ -23,22 +24,48 @@ def recommend(
         if coverage is None:
             continue
         if coverage < 0.5 and importance >= RELEVANT_IMPORTANCE:
-            recommendations.append({
-                "kind": "add",
-                "title": f"Tambahkan modul/task untuk {a['label']}",
-                "detail": f"Importance O*NET {importance:.1f}/5 — target level {a.get('required_level') if a.get('required_level') is not None else '-'}/7.",
-                "impact": "High" if importance >= CRITICAL_IMPORTANCE else "Medium",
-                "competencyId": a["id"],
-            })
+            impact = "High" if importance >= CRITICAL_IMPORTANCE else "Medium"
+            req_level = a.get("required_level")
+            target_text = (
+                f" hingga mencapai target level {req_level:.1f} dari 7"
+                if req_level is not None
+                else ""
+            )
+            recommendations.append((
+                IMPACT_ORDER[impact],
+                -float(importance),
+                {
+                    "kind": "add",
+                    "title": f"Tambahkan materi atau tugas untuk {a['label']}",
+                    "detail": (
+                        f"Kompetensi ini sangat dibutuhkan pada profesi ini "
+                        f"(tingkat kepentingan {importance:.1f} dari 5), tetapi belum "
+                        f"tercakup di modul Anda. Disarankan menambah pembahasan"
+                        f"{target_text}."
+                    ),
+                    "impact": impact,
+                    "competencyId": a["id"],
+                },
+            ))
         elif coverage >= 0.5 and a.get("curriculum_level") is not None and a.get("required_level") is not None:
             if a["curriculum_level"] < a["required_level"]:
-                recommendations.append({
-                    "kind": "deepen",
-                    "title": f"Perdalam {a['label']}",
-                    "detail": f"Diajarkan pada level {a['curriculum_level']:.1f}, pekerjaan menuntut {a['required_level']:.1f}.",
-                    "impact": "High" if importance >= CRITICAL_IMPORTANCE else "Medium",
-                    "competencyId": a["id"],
-                })
+                impact = "High" if importance >= CRITICAL_IMPORTANCE else "Medium"
+                recommendations.append((
+                    IMPACT_ORDER[impact],
+                    -float(importance),
+                    {
+                        "kind": "deepen",
+                        "title": f"Perdalam materi {a['label']}",
+                        "detail": (
+                            f"Modul Anda baru mengajarkan di level {a['curriculum_level']:.1f}, "
+                            f"sedangkan kebutuhan di dunia kerja mencapai level {a['required_level']:.1f} "
+                            f"(tingkat kepentingan {importance:.1f} dari 5). Tambahkan latihan "
+                            f"atau praktik lanjutan agar lebih siap kerja."
+                        ),
+                        "impact": impact,
+                        "competencyId": a["id"],
+                    },
+                ))
 
     mapped_ids = {
         task["ontology_task_id"]
@@ -49,15 +76,31 @@ def recommend(
         row for row in index["tasks"].get(occupation_code, [])
         if row["id"] not in mapped_ids
     ]
-    missing_tasks.sort(key=lambda row: (-(row.get("relevance") or 0), row.get("label") or ""))
+    missing_tasks.sort(
+        key=lambda row: (
+            not ((row.get("importance") or 0) >= CRITICAL_IMPORTANCE and (row.get("relevance") or 0) >= 60),
+            -(row.get("relevance") or 0),
+            row.get("label") or "",
+        )
+    )
     for task in missing_tasks[:2]:
-        recommendations.append({
-            "kind": "project",
-            "title": "Tambahkan proyek/task baru",
-            "detail": task.get("label") or task["id"],
-            "impact": "High" if (task.get("importance") or 0) >= 4.2 else "Medium",
-            "taskId": task["id"],
-        })
+        task_im = task.get("importance") or 0
+        impact = "High" if task_im >= 4.2 else "Medium"
+        task_label = task.get("label") or task["id"]
+        recommendations.append((
+            IMPACT_ORDER[impact],
+            -float(task_im),
+            {
+                "kind": "project",
+                "title": "Tambahkan proyek atau tugas praktik baru",
+                "detail": (
+                    f"Tugas ini merupakan pekerjaan nyata yang sering dilakukan di industri, "
+                    f"tetapi belum ada di modul Anda: {task_label}"
+                ),
+                "impact": impact,
+                "taskId": task["id"],
+            },
+        ))
 
     used_tools = {
         tool.get("ontology_tool_id")
@@ -69,13 +112,22 @@ def recommend(
         row for row in index["software"].get(occupation_code, [])
         if row.get("hot") and row["id"] not in used_tools
     ]
+    missing_hot.sort(key=lambda row: (not bool(row.get("inDemand")), row.get("label") or ""))
     if missing_hot:
         names = ", ".join(row.get("label") or row["id"] for row in missing_hot[:3])
-        recommendations.append({
-            "kind": "tool",
-            "title": f"Kenalkan {names}",
-            "detail": "Teknologi hot yang sering muncul pada lowongan pekerjaan ini.",
-            "impact": "Low",
-        })
+        recommendations.append((
+            IMPACT_ORDER["Low"],
+            0.0,
+            {
+                "kind": "tool",
+                "title": f"Kenalkan tools {names}",
+                "detail": (
+                    "Aplikasi atau tools ini sedang banyak dicari di lowongan kerja "
+                    "untuk profesi ini dan belum digunakan pada tugas di modul Anda."
+                ),
+                "impact": "Low",
+            },
+        ))
 
-    return recommendations[:limit]
+    recommendations.sort(key=lambda item: (item[0], item[1], item[2]["title"]))
+    return [item[2] for item in recommendations[:limit]]
