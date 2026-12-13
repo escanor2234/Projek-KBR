@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/curri/AppShell";
+import { RequireAuth } from "@/components/curri/RequireAuth";
 import { ScoreRing } from "@/components/curri/ScoreRing";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,8 +19,16 @@ import type { EvaluationResult } from "@/lib/api/types";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({ meta: [{ title: "Dashboard — KBR" }] }),
-  component: Dashboard,
+  component: DashboardRoute,
 });
+
+function DashboardRoute() {
+  return (
+    <RequireAuth>
+      <Dashboard />
+    </RequireAuth>
+  );
+}
 
 const fmt = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 });
 

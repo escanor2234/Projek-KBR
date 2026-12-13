@@ -11,6 +11,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { AppShell, PageHeader } from "@/components/curri/AppShell";
+import { RequireAuth } from "@/components/curri/RequireAuth";
 import { Combobox, type ComboboxItem } from "@/components/curri/Combobox";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,8 +29,16 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/evaluate")({
   validateSearch: (s: Record<string, unknown>): { occupation?: string } =>
     typeof s.occupation === "string" ? { occupation: s.occupation } : {},
-  component: Wizard,
+  component: EvaluateRoute,
 });
+
+function EvaluateRoute() {
+  return (
+    <RequireAuth>
+      <Wizard />
+    </RequireAuth>
+  );
+}
 
 const STEPS = ["Module & occupation", "Tasks & tools"];
 const uid = () => Math.random().toString(36).slice(2, 10);

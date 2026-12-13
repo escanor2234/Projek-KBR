@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Printer } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AppShell, PageHeader } from "@/components/curri/AppShell";
+import { RequireAuth } from "@/components/curri/RequireAuth";
 import { ScoreRing } from "@/components/curri/ScoreRing";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,8 +21,16 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/report/$id")({
   head: () => ({ meta: [{ title: "Hasil Evaluasi — KBR" }] }),
-  component: Report,
+  component: ReportRoute,
 });
+
+function ReportRoute() {
+  return (
+    <RequireAuth>
+      <Report />
+    </RequireAuth>
+  );
+}
 
 const fmt = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 });
 const pct = (value: number | null | undefined) =>

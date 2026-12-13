@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
+import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/lib/auth";
 import { Logo } from "./Logo";
 
 const items = [
@@ -10,6 +12,8 @@ const items = [
 ] as const;
 
 export function SiteNav() {
+  const { ready, user, signOut } = useAuth();
+
   return (
     <header className="flex items-center justify-between gap-4 px-5 py-5 md:px-10">
       <Logo />
@@ -20,19 +24,39 @@ export function SiteNav() {
             to={it.to}
             activeOptions={{ exact: true }}
             className="rounded-full px-5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            activeProps={{ className: "bg-primary text-primary-foreground shadow-glow hover:text-primary-foreground" }}
+            activeProps={{
+              className:
+                "bg-primary text-primary-foreground shadow-glow hover:text-primary-foreground",
+            }}
           >
             {it.label}
           </Link>
         ))}
       </nav>
       <div className="flex items-center gap-2">
-        <Button asChild variant="outlineBlue" size="sm" className="hidden sm:inline-flex">
-          <Link to="/dashboard">Login</Link>
-        </Button>
-        <Button asChild variant="hero" size="sm">
-          <Link to="/evaluate">Evaluate a Curriculum</Link>
-        </Button>
+        {ready && user ? (
+          <>
+            <span className="hidden items-center gap-2 rounded-full border border-border bg-card/80 py-1 pl-1 pr-3 text-sm font-medium shadow-soft sm:inline-flex">
+              <span className="grid size-6 place-items-center rounded-full bg-primary-soft text-[11px] font-bold text-accent-foreground">
+                {user.name.slice(0, 1).toUpperCase()}
+              </span>
+              <span className="max-w-[10rem] truncate">{user.name}</span>
+            </span>
+            <Button
+              type="button"
+              variant="outlineBlue"
+              size="sm"
+              onClick={() => signOut()}
+            >
+              <LogOut className="size-3.5" />
+              <span className="hidden sm:inline">Keluar</span>
+            </Button>
+          </>
+        ) : (
+          <Button asChild variant="outlineBlue" size="sm">
+            <Link to="/login">Login</Link>
+          </Button>
+        )}
       </div>
     </header>
   );

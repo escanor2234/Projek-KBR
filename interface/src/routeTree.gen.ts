@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EvaluateRouteImport } from './routes/evaluate'
 import { Route as ExplorerRouteImport } from './routes/explorer'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as ExplorerIndexRouteImport } from './routes/explorer.index'
 import { Route as ExplorerCodeRouteImport } from './routes/explorer.$code'
@@ -36,6 +37,11 @@ const EvaluateRoute = EvaluateRouteImport.update({
 const ExplorerRoute = ExplorerRouteImport.update({
   id: '/explorer',
   path: '/explorer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MethodologyRoute = MethodologyRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/evaluate': typeof EvaluateRoute
   '/explorer': typeof ExplorerRouteWithChildren
+  '/login': typeof LoginRoute
   '/methodology': typeof MethodologyRoute
   '/explorer/$code': typeof ExplorerCodeRoute
   '/report/$id': typeof ReportIdRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/evaluate': typeof EvaluateRoute
+  '/login': typeof LoginRoute
   '/methodology': typeof MethodologyRoute
   '/explorer/$code': typeof ExplorerCodeRoute
   '/report/$id': typeof ReportIdRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/evaluate': typeof EvaluateRoute
   '/explorer': typeof ExplorerRouteWithChildren
+  '/login': typeof LoginRoute
   '/methodology': typeof MethodologyRoute
   '/explorer/$code': typeof ExplorerCodeRoute
   '/report/$id': typeof ReportIdRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/evaluate'
     | '/explorer'
+    | '/login'
     | '/methodology'
     | '/explorer/$code'
     | '/report/$id'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
     | '/'
     | '/dashboard'
     | '/evaluate'
+    | '/login'
     | '/methodology'
     | '/explorer/$code'
     | '/report/$id'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/evaluate'
     | '/explorer'
+    | '/login'
     | '/methodology'
     | '/explorer/$code'
     | '/report/$id'
@@ -126,6 +138,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   EvaluateRoute: typeof EvaluateRoute
   ExplorerRoute: typeof ExplorerRouteWithChildren
+  LoginRoute: typeof LoginRoute
   MethodologyRoute: typeof MethodologyRoute
   ReportIdRoute: typeof ReportIdRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       path: '/explorer'
       fullPath: '/explorer'
       preLoaderRoute: typeof ExplorerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/methodology': {
@@ -210,6 +230,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   EvaluateRoute: EvaluateRoute,
   ExplorerRoute: ExplorerRouteWithChildren,
+  LoginRoute: LoginRoute,
   MethodologyRoute: MethodologyRoute,
   ReportIdRoute: ReportIdRoute,
 }
