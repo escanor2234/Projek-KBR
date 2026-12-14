@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  Loader2,
   Plus,
   Sparkles,
   Trash2,
@@ -19,7 +18,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api/client";
-import { DEMO_COURSE } from "@/lib/demo-course";
 import type {
   EvaluationRequest,
   OccupationSummary,
@@ -80,9 +78,7 @@ function Wizard() {
   const [moduleName, setModuleName] = useState("");
   const [drafts, setDrafts] = useState<TaskDraft[]>([newTask()]);
   const [loadingOcc, setLoadingOcc] = useState(false);
-  const [detailOccupation, setDetailOccupation] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [demoPending, setDemoPending] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -109,57 +105,12 @@ function Wizard() {
       .then((res) => {
         setTasks(res.tasks);
         setSoftware(res.software);
-        setDetailOccupation(occupationCode);
       })
       .catch((err) =>
         setError(err instanceof Error ? err.message : String(err)),
       )
       .finally(() => setLoadingOcc(false));
   }, [occupationCode]);
-
-  // Isi form dengan modul contoh setelah data pekerjaan (task & software) siap.
-  useEffect(() => {
-    if (!demoPending) return;
-    if (occupationCode !== DEMO_COURSE.occupation) return;
-    if (detailOccupation !== DEMO_COURSE.occupation) return;
-    if (!tasks.length || !software.length) return;
-
-    const taskById = new Map(tasks.map((task) => [task.id, task]));
-    const softwareById = new Map(software.map((tool) => [tool.id, tool]));
-
-    const loaded: TaskDraft[] = DEMO_COURSE.tasks.map((item) => {
-      const task = taskById.get(item.taskId);
-      return {
-        key: uid(),
-        text: task?.label ?? "",
-        ontologyTaskId: task ? item.taskId : null,
-        level: item.level,
-        tools: item.toolIds.map((toolId) => ({
-          key: uid(),
-          ontologyToolId: softwareById.has(toolId) ? toolId : null,
-          name: softwareById.get(toolId)?.label ?? toolId,
-        })),
-      };
-    });
-
-    setDrafts(loaded.length ? loaded : [newTask()]);
-    setDemoPending(false);
-    const unresolved = loaded.filter((draft) => !draft.ontologyTaskId).length;
-    if (unresolved) {
-      toast.warning(
-        `Contoh dimuat, tetapi ${unresolved} task tidak dikenali di data O*NET.`,
-      );
-    } else {
-      toast.success(`Contoh dimuat: ${loaded.length} task`);
-    }
-  }, [demoPending, occupationCode, detailOccupation, tasks, software]);
-
-  function loadDemo() {
-    setError("");
-    setModuleName(DEMO_COURSE.name);
-    setOccupationCode(DEMO_COURSE.occupation);
-    setDemoPending(true);
-  }
 
   const occupationItems: ComboboxItem[] = useMemo(
     () =>
@@ -307,57 +258,32 @@ function Wizard() {
 
       <div className="rounded-3xl border border-border bg-card p-5 shadow-soft md:p-8">
         {step === 0 && (
-          <div className="space-y-5">
-            <div className="flex flex-col gap-3 rounded-2xl border border-primary/25 bg-primary-soft/60 p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-sm font-semibold">Demo cepat</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  Muat {DEMO_COURSE.name} — {DEMO_COURSE.tasks.length} task
-                  untuk profesi {DEMO_COURSE.occupationLabel}.
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="md:col-span-2">
+              <Label htmlFor="occupation">Pekerjaan target</Label>
+              <Combobox
+                items={occupationItems}
+                value={occupationCode}
+                onChange={(value) => setOccupationCode(value)}
+                placeholder="Pilih pekerjaan O*NET…"
+                emptyText="Tidak ada pekerjaan."
+                className="mt-2"
+              />
+              {selectedOccupation?.description ? (
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {selectedOccupation.description}
                 </p>
-              </div>
-              <Button
-                type="button"
-                variant="soft"
-                size="sm"
-                onClick={loadDemo}
-                disabled={demoPending}
-              >
-                {demoPending ? (
-                  <Loader2 className="animate-spin" />
-                ) : (
-                  <Sparkles />
-                )}
-                Muat contoh
-              </Button>
+              ) : null}
             </div>
-            <div className="grid gap-5 md:grid-cols-2">
-              <div className="md:col-span-2">
-                <Label htmlFor="occupation">Pekerjaan target</Label>
-                <Combobox
-                  items={occupationItems}
-                  value={occupationCode}
-                  onChange={(value) => setOccupationCode(value)}
-                  placeholder="Pilih pekerjaan O*NET…"
-                  emptyText="Tidak ada pekerjaan."
-                  className="mt-2"
-                />
-                {selectedOccupation?.description ? (
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    {selectedOccupation.description}
-                  </p>
-                ) : null}
-              </div>
-              <div className="md:col-span-2">
-                <Label htmlFor="module-name">Nama modul / course</Label>
-                <Input
-                  id="module-name"
-                  value={moduleName}
-                  onChange={(e) => setModuleName(e.target.value)}
-                  placeholder="Mis. Data Visualization"
-                  className="mt-2"
-                />
-              </div>
+            <div className="md:col-span-2">
+              <Label htmlFor="module-name">Nama modul / course</Label>
+              <Input
+                id="module-name"
+                value={moduleName}
+                onChange={(e) => setModuleName(e.target.value)}
+                placeholder="Mis. Data Visualization"
+                className="mt-2"
+              />
             </div>
           </div>
         )}
