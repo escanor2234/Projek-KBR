@@ -262,8 +262,11 @@ def classify_pellet(graph: Graph) -> dict[str, Any] | None:
                 debug=0,
             )
         result: dict[str, Any] = {}
+        classes_by_name = {cls.name: cls for cls in onto.classes()}
         for name in INFERRED_CLASSES:
-            cls = getattr(onto, name)
+            cls = classes_by_name.get(name)
+            if cls is None:
+                continue
             result[name] = sorted(
                 local_name(individual.iri)
                 for individual in cls.instances()
@@ -299,10 +302,13 @@ def run(
 
     pelleted = classify_pellet(graph)
     if pelleted is not None:
+        # R1–R4 berasal dari Pellet; R5/R6 (task & tools) dihitung di pipeline
+        # karena tidak didefinisikan sebagai kelas SWRL di TBox.
+        deterministic = classify_deterministic(assessments, occupation_tasks, software)
         return {
             "engine": "pellet",
             "graph": str(destination),
-            "classes": pelleted,
+            "classes": {**deterministic, **pelleted},
         }
     return {
         "engine": "fallback",

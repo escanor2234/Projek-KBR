@@ -8,4 +8,7 @@ export default defineConfig({
       },
     },
   },
+  // Azure Static Web Apps hanya melayani file statis, jadi UI dibangun sebagai SPA.
+  tanstackStart: { spa: { enabled: true } },
+  nitro: false,
 });
